@@ -65,7 +65,7 @@
       "role": "Controle & Automação",
       "phase": "Fase 1 — Loop Autônomo",
       "status": "shipped",
-      "version": "v0.3.0",
+      "version": "v0.3.1",
       "language": "Rust no_std no PS5 (MCP Streamable HTTP nativo)",
       "port": "9096 (/mcp + Web UI + TCP)",
       "repo": "https://github.com/renan-marcel/ps5-input-mcp",
