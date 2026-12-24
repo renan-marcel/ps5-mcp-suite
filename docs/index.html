@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PS5 MCP Suite — Roadmap &amp; Arquitetura</title>
-  <meta name="description" content="Suíte modular de servidores MCP e payloads nativos para desenvolvimento, depuração e automação assistida por IA no PS5." />
+  <title>PS5 MCP Suite — Roadmap &amp; Architecture</title>
+  <meta name="description" id="meta-desc" content="Modular suite of MCP servers and native payloads for AI-assisted PS5 homebrew and game development." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -17,10 +17,15 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">PS5 <strong>MCP Suite</strong></span>
       </a>
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#loop">Arquitetura</a>
-        <a href="#catalogo">Catálogo &amp; Roadmap</a>
-        <a href="#padroes">Padrões</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#loop" data-i18n="navLoop">Architecture</a>
+        <a href="#catalogo" data-i18n="navCatalog">Catalog &amp; Roadmap</a>
+        <a href="#padroes" data-i18n="navStandards">Standards</a>
+        <label class="lang-picker" for="lang-select">
+          <span class="sr-only" data-i18n="langLabel">Language</span>
+          <span class="lang-globe" aria-hidden="true">🌐</span>
+          <select id="lang-select" aria-label="Language"></select>
+        </label>
         <a class="nav-cta" href="https://github.com/renan-marcel/ps5-mcp-suite" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
@@ -31,39 +36,36 @@
       <div class="container">
         <div class="pill">
           <span class="pill-dot"></span>
-          Model Context Protocol + Payloads Nativos PS5
+          <span data-i18n="heroPill">Model Context Protocol + Native PS5 Payloads</span>
         </div>
-        <h1>Controle, enxergue e depure o PS5 direto pelo seu agente de IA.</h1>
+        <h1 data-i18n="heroTitle">Control, see, and debug your PS5 straight from your AI agent.</h1>
         <p class="hero-lead">
-          Uma suíte aberta de servidores MCP e daemons leves (C e Rust sobre
-          <a href="https://github.com/renan-marcel/PS5_PayloadSDK" target="_blank" rel="noopener">PS5_PayloadSDK</a>)
-          projetados para dar a agentes como Claude, Codex e Antigravity um ciclo completo de
-          desenvolvimento e teste em hardware real.
+          <span data-i18n="heroLeadPrefix">An open suite of MCP servers and lightweight daemons (C and Rust on </span><a href="https://github.com/renan-marcel/PS5_PayloadSDK" target="_blank" rel="noopener">PS5_PayloadSDK</a><span data-i18n="heroLeadSuffix">) designed to give agents like Claude, Codex, and Antigravity a complete real-hardware development and testing loop.</span>
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#catalogo">Explorar Roadmap</a>
-          <a class="btn btn-secondary" href="https://github.com/renan-marcel/ps5-input-mcp" target="_blank" rel="noopener">
-            Novo: ps5-input-mcp (v0.3.1 · MCP nativo no PS5!)
+          <a class="btn btn-primary" href="#catalogo" data-i18n="ctaExplore">Explore Roadmap</a>
+          <a class="btn btn-secondary" href="https://github.com/renan-marcel/ps5-input-mcp" target="_blank" rel="noopener" data-i18n="ctaLatest">
+            New: ps5-input-mcp (v0.3.1 · Native MCP on PS5!)
           </a>
         </div>
 
         <div class="stats-grid" id="stats-grid" aria-live="polite">
           <div class="stat-card">
             <span class="stat-value" id="stat-shipped">4</span>
-            <span class="stat-label">MCPs Disponíveis</span>
+            <span class="stat-label" data-i18n="statShipped">Available MCPs</span>
           </div>
           <div class="stat-card">
             <span class="stat-value" id="stat-planned">6</span>
-            <span class="stat-label">No Roadmap</span>
+            <span class="stat-label" data-i18n="statPlanned">On Roadmap</span>
           </div>
           <div class="stat-card">
             <span class="stat-value">4.xx–13.xx</span>
-            <span class="stat-label">Foco Multi-Firmware</span>
+            <span class="stat-label" data-i18n="statFw">Multi-Firmware Focus</span>
           </div>
           <div class="stat-card">
             <span class="stat-value">C + Rust</span>
-            <span class="stat-label">Payloads Nativos</span>
+            <span class="stat-label" data-i18n="statLang">Native Payloads</span>
           </div>
         </div>
       </div>
@@ -72,33 +74,32 @@
     <section class="section" id="loop">
       <div class="container">
         <div class="section-head">
-          <h2>O Loop Autônomo de Desenvolvimento</h2>
-          <p>
-            Com os 4 pilares da Fase 1 concluídos, um agente de IA consegue executar um homebrew,
-            navegar por menus, observar o resultado visual e depurar falhas sem intervenção manual.
+          <h2 data-i18n="loopTitle">The Autonomous Development Loop</h2>
+          <p data-i18n="loopLead">
+            With all 4 Phase 1 pillars complete, an AI agent can launch a homebrew, navigate menus, inspect visual output, and debug issues with zero manual intervention.
           </p>
         </div>
 
         <div class="loop-grid">
           <article class="loop-node">
-            <span class="loop-step">01 · EXECUTAR</span>
+            <span class="loop-step" data-i18n="loop1Step">01 · EXECUTE</span>
             <h3>ps5launcher</h3>
-            <p>Faz deploy do payload ou abre o título instalado e acompanha os processos ativos.</p>
+            <p data-i18n="loop1Desc">Deploys payloads or launches installed titles and tracks active processes.</p>
           </article>
           <article class="loop-node">
-            <span class="loop-step">02 · CONTROLAR</span>
+            <span class="loop-step" data-i18n="loop2Step">02 · CONTROL</span>
             <h3>ps5-input-mcp</h3>
-            <p>Envia botões, analógicos, touchpad, giroscópio e macros via DualSense virtual em Rust.</p>
+            <p data-i18n="loop2Desc">Runs MCP Streamable HTTP right on the PS5 with a native virtual DualSense over /dev/hid.</p>
           </article>
           <article class="loop-node">
-            <span class="loop-step">03 · ENXERGAR</span>
+            <span class="loop-step" data-i18n="loop3Step">03 · SEE</span>
             <h3>ps5-screen-mcp</h3>
-            <p>Captura frames live, crops, bursts e vídeos MP4 com áudio direto de <code>libSceAvcap2</code>.</p>
+            <p data-i18n="loop3Desc">Captures live frames, crops, bursts, and MP4 clips with audio straight from libSceAvcap2.</p>
           </article>
           <article class="loop-node">
-            <span class="loop-step">04 · DEPURAR</span>
+            <span class="loop-step" data-i18n="loop4Step">04 · DEBUG</span>
             <h3>ps5debug-mcp</h3>
-            <p>Inspeciona memória, threads e estado interno em tempo real quando algo diverge.</p>
+            <p data-i18n="loop4Desc">Inspects memory, threads, and live internal game state whenever behavior diverges.</p>
           </article>
         </div>
       </div>
@@ -108,13 +109,13 @@
       <div class="container">
         <div class="section-head catalog-head">
           <div>
-            <h2>Catálogo &amp; Roadmap</h2>
-            <p>Filtre pelos módulos já publicados ou planejados para as próximas fases.</p>
+            <h2 data-i18n="catalogTitle">Catalog &amp; Roadmap</h2>
+            <p data-i18n="catalogLead">Filter by already shipped modules or upcoming phases.</p>
           </div>
-          <div class="filter-bar" role="tablist" aria-label="Filtrar projetos">
-            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos</button>
-            <button class="filter-btn" data-filter="shipped" role="tab" aria-selected="false">Disponíveis</button>
-            <button class="filter-btn" data-filter="planned" role="tab" aria-selected="false">Planejados</button>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all" data-i18n="filterAll" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" data-filter="shipped" data-i18n="filterShipped" role="tab" aria-selected="false">Available</button>
+            <button class="filter-btn" data-filter="planned" data-i18n="filterPlanned" role="tab" aria-selected="false">Planned</button>
           </div>
         </div>
 
@@ -125,26 +126,28 @@
     <section class="section" id="padroes">
       <div class="container">
         <div class="section-head">
-          <h2>Padrões de Engenharia da Suíte</h2>
-          <p>Decisões arquiteturais replicadas em todos os repositórios para segurança e previsibilidade no console.</p>
+          <h2 data-i18n="standardsTitle">Suite Engineering Standards</h2>
+          <p data-i18n="standardsLead">Architectural guarantees shared across every repository for safety and predictability on real hardware.</p>
         </div>
 
         <div class="principles-grid">
           <div class="principle-card">
-            <h3>Autenticação por PIN + Lockout</h3>
-            <p>PIN aleatório de 6 dígitos persistido em <code>/data/.../pin.txt</code> (<code>0600</code>), comparação em tempo constante e bloqueio de 30s após 5 erros.</p>
+            <h3 data-i18n="std1Title">PIN Auth + 30s Lockout</h3>
+            <p data-i18n="std1Desc">Random 6-digit PIN persisted at /data/.../pin.txt (0600), constant-time verification, and 30s lockout after 5 wrong attempts.</p>
           </div>
           <div class="principle-card">
-            <h3>Teardown Garantido</h3>
-            <p>Recursos nativos (<code>ResourceArbitrator</code> 180/182, <code>/dev/hid</code> virtual pad) são sempre liberados em desconexão, erro ou <code>SIGTERM</code>.</p>
+            <h3 data-i18n="std2Title">Guaranteed Teardown</h3>
+            <p data-i18n="std2Desc">Native resources (ResourceArbitrator 180/182, /dev/hid virtual pad) are always released on disconnect, error, or SIGTERM.</p>
           </div>
           <div class="principle-card">
-            <h3>Multi-Console Opcional</h3>
-            <p>Modo padrão simples com <code>PS5_HOST</code> + PIN, ou múltiplos consoles parametrizados via <code>PS5_TARGETS</code> sem quebrar configurações existentes.</p>
+            <h3 data-i18n="std3Title">Optional Multi-Console</h3>
+            <p data-i18n="std3Desc">Simple PS5_HOST + PIN defaults, with optional parameterized multi-console routing via PS5_TARGETS without breaking existing setups.</p>
           </div>
           <div class="principle-card">
-            <h3>Rust + PS5_PayloadSDK</h3>
-            <p>Novos projetos adotam payloads <code>no_std</code> em Rust sobre <a href="https://github.com/renan-marcel/PS5_PayloadSDK" target="_blank" rel="noopener">PS5_PayloadSDK</a> e servidores MCP em binário nativo com CI/CD completo.</p>
+            <h3 data-i18n="std4Title">Rust + PS5_PayloadSDK</h3>
+            <p>
+              <span data-i18n="std4DescPrefix">New payloads adopt memory-safe no_std Rust on </span><a href="https://github.com/renan-marcel/PS5_PayloadSDK" target="_blank" rel="noopener">PS5_PayloadSDK</a><span data-i18n="std4DescSuffix">, including running Streamable HTTP MCP directly on the console.</span>
+            </p>
           </div>
         </div>
       </div>
@@ -154,8 +157,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>
-        Mantido por <a href="https://github.com/renan-marcel" target="_blank" rel="noopener">@renan-marcel</a> ·
-        Licença <strong>GPL-3.0-only</strong> · Construído para a comunidade PS5 Homebrew &amp; Dev.
+        <span data-i18n="footerPrefix">Maintained by </span><a href="https://github.com/renan-marcel" target="_blank" rel="noopener">@renan-marcel</a><span data-i18n="footerMid"> · License </span><strong>GPL-3.0-only</strong><span data-i18n="footerSuffix"> · Built for the PS5 Homebrew &amp; Dev community.</span>
       </p>
       <p class="footer-note" id="footer-updated"></p>
     </div>

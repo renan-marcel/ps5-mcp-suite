@@ -140,6 +140,53 @@ code {
   background: rgba(0, 112, 209, 0.18);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.lang-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+}
+
+.lang-globe {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.lang-picker select {
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang-picker select option {
+  background: #0d1424;
+  color: var(--text);
+}
+
+html[dir="rtl"] .card-list {
+  padding-left: 0;
+  padding-right: 1.15rem;
+}
+
 .hero {
   padding: 4.5rem 0 3rem;
 }
