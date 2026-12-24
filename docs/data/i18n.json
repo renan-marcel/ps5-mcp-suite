@@ -592,12 +592,12 @@
       "ps5-fs-mcp": {
         "role": "Filesystem Access",
         "phase": "Phase 2 — Observability",
-        "summary": "Safe browsing, atomic upload, checksums, and incremental reads for configs, shaders, saves, and homebrew logs on the PS5 SSD.",
+        "summary": "Native no_std Rust MCP server on PS5 (ps5-fsd.elf, :9097) with safe logical roots (data/temp/homebrew/downloads), atomic writes, pure-Rust SHA-256, pin.txt/traversal guardrails, and Web File Browser.",
         "highlights": [
-          "Atomic read/write in /data and homebrew directories",
-          "Fast shader/asset sync without manual FTP",
-          "Pattern search, SHA-256 hashes, and save inspection",
-          "Path guardrails and confirmation for destructive ops"
+          "Native MCP Streamable HTTP on PS5 (http://<ip>:9097/mcp) + Web File Browser",
+          "Atomic writes (tmp + fsync + rename), UTF-8/Base64 reads & pure-Rust SHA-256",
+          "Strict guardrails: 4 logical roots, '..' & pin.txt permanently blocked",
+          "Delete confirmation (confirm=true) & recursive search up to depth 3"
         ]
       },
       "ps5-crash-mcp": {
@@ -636,23 +636,23 @@
       "ps5-log-mcp": {
         "role": "Real-Time Logs",
         "phase": "Phase 3 — Telemetry & Build",
-        "summary": "Structured stdout/stderr, klog, and diagnostic stream with in-memory ring buffer and regex/PID filtering.",
+        "summary": "Native no_std Rust MCP server on PS5 (ps5-logd.elf, :9100) draining /dev/klog in O_NONBLOCK into a 256-line BSS ring buffer (zero SSD writes) with incremental since_seq cursors and timeline markers.",
         "highlights": [
-          "Zero-SSD lightweight circular buffer",
-          "Filter by PID, severity, and regex",
-          "Time correlation with captures and inputs",
-          "Incremental tailing that preserves LLM context"
+          "Native MCP Streamable HTTP on PS5 (http://<ip>:9100/mcp) + Web Live Tail",
+          "256-line BSS circular ring buffer (zero heap, zero SSD writes)",
+          "Incremental since_seq cursors & severity filtering (info/warn/error)",
+          "Injectable [MARK] markers to correlate logs with screenshots and inputs"
         ]
       },
       "ps5-pkg-mcp": {
         "role": "Homebrew Packaging",
         "phase": "Phase 3 — Telemetry & Build",
-        "summary": "Manifest validation (param.json), reproducible homebrew packaging, and direct console install in one agent-friendly workflow.",
+        "summary": "100% pure-Rust MCP server (:8799/mcp + Web UI + stdio) for PS5 param.json linting, ELF64/x86_64 & PNG inspection, deterministic MANIFEST.sha256 staging, build diffing, and direct passive-FTP deploy.",
         "highlights": [
-          "param.json, icon, and asset layout linting",
-          "Reproducible dev package builds",
-          "Direct PS5 install and version check",
-          "Tight integration with ps5launcher for smoke tests"
+          "Single native Rust binary (Windows/Linux), Streamable HTTP + Web UI + stdio",
+          "Full param.json linter + ELF64/x86_64 & PNG header auditing",
+          "Deterministic staging with MANIFEST.sha256 & SHA-256 build diffing",
+          "Pure-Rust passive-FTP uploader straight to PS5 (ftpsrv.elf)"
         ]
       },
       "ps5-mcp-core": {
@@ -663,7 +663,7 @@
           "Zero-dep no_std Rust MCP Streamable HTTP 2025-03-26 engine",
           "PS5 daemon runtime with PIN, TV toast, --quiet, and anti-preconnect",
           "Native TextContent and zero-copy Base64 ImageContent support",
-          "Shared foundation powering ps5-input-mcp, ps5launcher, ps5-perf-mcp, ps5-visual-diff-mcp & ps5-crash-mcp"
+          "Shared foundation powering every new Rust MCP server in the suite"
         ]
       }
     },
