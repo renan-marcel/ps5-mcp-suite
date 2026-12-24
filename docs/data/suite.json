@@ -1,0 +1,189 @@
+{
+  "suiteName": "PS5 MCP Suite",
+  "owner": "renan-marcel",
+  "tagline": "Ecossistema modular de servidores MCP e payloads nativos para desenvolvimento, debug e automação assistida por IA no PS5.",
+  "updatedAt": "2026-04",
+  "sdkUrl": "https://github.com/renan-marcel/PS5_PayloadSDK",
+  "projects": [
+    {
+      "id": "ps5launcher",
+      "name": "ps5launcher",
+      "role": "Execução & Ciclo de Vida",
+      "phase": "Fase 1 — Loop Autônomo",
+      "status": "shipped",
+      "version": "v0.1.x",
+      "language": "C + Python",
+      "port": "9021 / daemon",
+      "repo": "https://github.com/renan-marcel/ps5launcher",
+      "summary": "Inicia, encerra e monitora payloads ELF e títulos instalados no PS5, com autenticação por PIN, eventos recentes e controle completo via MCP.",
+      "highlights": [
+        "Upload e execução de payloads nativos",
+        "Start / stop de títulos por Title ID",
+        "Listagem de processos e stream de eventos",
+        "PIN de 6 dígitos com lockout de 30s"
+      ]
+    },
+    {
+      "id": "ps5-screen-mcp",
+      "name": "ps5-screen-mcp",
+      "role": "Visão & Áudio",
+      "phase": "Fase 1 — Loop Autônomo",
+      "status": "shipped",
+      "version": "v0.3.0",
+      "language": "C (libSceAvcap2) + Python",
+      "port": "9095",
+      "repo": "https://github.com/renan-marcel/ps5-screen-mcp",
+      "summary": "Captura screenshots live, bursts e vídeos MP4 (720p a 4K, H.264/HEVC + áudio AAC) sem exibir menus na TV, com suporte a FW 4.xx–13.xx e crop.",
+      "highlights": [
+        "Captura direta de keyframe via libSceAvcap2 (recurso 180)",
+        "Gravação assíncrona MP4, burst 1–3s e inspeção temporal",
+        "Perfis 720p / 1080p / 1440p / 4K + H.264 / HEVC + áudio",
+        "Crop opcional, modo --quiet e multi-console parametrizado"
+      ]
+    },
+    {
+      "id": "ps5debug-mcp",
+      "name": "ps5debug-mcp",
+      "role": "Debug em Tempo Real",
+      "phase": "Fase 1 — Loop Autônomo",
+      "status": "shipped",
+      "version": "v0.1.x",
+      "language": "C + Python",
+      "port": "ps5debug",
+      "repo": "https://github.com/renan-marcel/ps5debug-mcp",
+      "summary": "Conecta agentes de IA diretamente ao debugger do PS5 para inspecionar processos, memória, threads e estado de jogos em tempo real.",
+      "highlights": [
+        "Inspeção de processos e mapeamentos de memória",
+        "Leitura e escrita de memória em tempo real",
+        "Análise assistida de bugs e estado interno do jogo",
+        "Integração direta com o fluxo de desenvolvimento"
+      ]
+    },
+    {
+      "id": "ps5-input-mcp",
+      "name": "ps5-input-mcp",
+      "role": "Controle & Automação",
+      "phase": "Fase 1 — Loop Autônomo",
+      "status": "shipped",
+      "version": "v0.1.0",
+      "language": "Rust (PS5_PayloadSDK + MCP nativo)",
+      "port": "9096",
+      "repo": "https://github.com/renan-marcel/ps5-input-mcp",
+      "summary": "Injeta um DualSense virtual nativo via /dev/hid sem janela de seleção de usuário. 100% escrito em Rust (payload no_std + servidor MCP binário nativo).",
+      "highlights": [
+        "Payload no_std em Rust sobre renan-marcel/PS5_PayloadSDK",
+        "Botões, combos, analógicos, gatilhos, touchpad e sensores IMU",
+        "Macros determinísticas com hold/wait e deadman anti-travamento",
+        "Teardown garantido do dispositivo /dev/hid em desconexão/sinal"
+      ]
+    },
+    {
+      "id": "ps5-fs-mcp",
+      "name": "ps5-fs-mcp",
+      "role": "Sistema de Arquivos",
+      "phase": "Fase 2 — Observabilidade",
+      "status": "planned",
+      "version": "Planejado",
+      "language": "Rust (PS5_PayloadSDK)",
+      "port": "9097",
+      "repo": null,
+      "summary": "Acesso seguro a arquivos, configs, shaders, saves e logs no SSD do console com upload atômico, checksums e leitura incremental (tail).",
+      "highlights": [
+        "Leitura e escrita atômica em /data e diretórios de homebrew",
+        "Upload rápido de shaders e assets sem FTP manual",
+        "Busca por padrões, hashes SHA-256 e inspeção de saves",
+        "Limites de diretório e confirmação para ações destrutivas"
+      ]
+    },
+    {
+      "id": "ps5-crash-mcp",
+      "name": "ps5-crash-mcp",
+      "role": "Triagem de Crashes",
+      "phase": "Fase 2 — Observabilidade",
+      "status": "planned",
+      "version": "Planejado",
+      "language": "Rust",
+      "port": "9098",
+      "repo": null,
+      "summary": "Captura relatórios de crash, endereços e registradores do PS5 e simboliza automaticamente contra os ELFs com DWARF na máquina local.",
+      "highlights": [
+        "Coleta automática de crash dumps e backtraces",
+        "Simbolização local com llvm-symbolizer / addr2line",
+        "Correlação direta com código-fonte e linha exata da falha",
+        "Histórico comparativo entre builds"
+      ]
+    },
+    {
+      "id": "ps5-visual-diff-mcp",
+      "name": "ps5-visual-diff-mcp",
+      "role": "Regressão Visual",
+      "phase": "Fase 2 — Observabilidade",
+      "status": "planned",
+      "version": "Planejado",
+      "language": "Rust / Python",
+      "port": "Host (local)",
+      "repo": null,
+      "summary": "Motor de regressão visual com SSIM, PSNR, máscaras de HUD e golden screenshots integrado ao ps5-screen-mcp para validar gráficos e Vulkan/RADV.",
+      "highlights": [
+        "Comparação perceptual (SSIM) e mapa de calor de diferenças",
+        "Máscaras de região para ignorar contadores de FPS/relógio",
+        "Suítes de golden images versionadas por cena",
+        "Detecção automática de flicker e artefatos em bursts"
+      ]
+    },
+    {
+      "id": "ps5-perf-mcp",
+      "name": "ps5-perf-mcp",
+      "role": "Performance & Telemetria",
+      "phase": "Fase 3 — Telemetria & Build",
+      "status": "planned",
+      "version": "Planejado",
+      "language": "Rust (PS5_PayloadSDK)",
+      "port": "9099",
+      "repo": null,
+      "summary": "Telemetria contínua de memória direta/flexível (ps5_memory_info_query), frame time, temperatura e gargalos durante sessões de teste.",
+      "highlights": [
+        "Uso de RAM direta, flexível e picos de alocação em tempo real",
+        "Amostragem de frame time (p50 / p95 / p99) e stutters",
+        "Alertas automáticos de vazamento de memória entre cenas",
+        "Exportação JSON para comparação entre commits"
+      ]
+    },
+    {
+      "id": "ps5-log-mcp",
+      "name": "ps5-log-mcp",
+      "role": "Logs em Tempo Real",
+      "phase": "Fase 3 — Telemetria & Build",
+      "status": "planned",
+      "version": "Planejado",
+      "language": "Rust",
+      "port": "9100",
+      "repo": null,
+      "summary": "Stream estruturado de stdout/stderr, klog e mensagens de diagnóstico com ring-buffer em memória e filtros por título ou expressão regular.",
+      "highlights": [
+        "Buffer circular leve sem escrita em SSD",
+        "Filtragem por PID, severidade e regex",
+        "Correlação temporal com capturas e inputs",
+        "Consulta incremental sem estourar contexto do LLM"
+      ]
+    },
+    {
+      "id": "ps5-pkg-mcp",
+      "name": "ps5-pkg-mcp",
+      "role": "Empacotamento Homebrew",
+      "phase": "Fase 3 — Telemetria & Build",
+      "status": "planned",
+      "version": "Planejado",
+      "language": "Rust",
+      "port": "Host + PS5",
+      "repo": null,
+      "summary": "Validação de manifesto (param.json), empacotamento de homebrews e instalação direta no console em um fluxo único controlado por agentes.",
+      "highlights": [
+        "Lint de param.json, ícones e estrutura de assets",
+        "Build reprodutível de pacotes de desenvolvimento",
+        "Instalação e verificação de versão diretamente no PS5",
+        "Integração direta com ps5launcher para smoke tests"
+      ]
+    }
+  ]
+}

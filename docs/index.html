@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS5 MCP Suite — Roadmap &amp; Arquitetura</title>
+  <meta name="description" content="Suíte modular de servidores MCP e payloads nativos para desenvolvimento, depuração e automação assistida por IA no PS5." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">PS5 <strong>MCP Suite</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#loop">Arquitetura</a>
+        <a href="#catalogo">Catálogo &amp; Roadmap</a>
+        <a href="#padroes">Padrões</a>
+        <a class="nav-cta" href="https://github.com/renan-marcel/ps5-mcp-suite" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          Model Context Protocol + Payloads Nativos PS5
+        </div>
+        <h1>Controle, enxergue e depure o PS5 direto pelo seu agente de IA.</h1>
+        <p class="hero-lead">
+          Uma suíte aberta de servidores MCP e daemons leves (C e Rust sobre
+          <a href="https://github.com/renan-marcel/PS5_PayloadSDK" target="_blank" rel="noopener">PS5_PayloadSDK</a>)
+          projetados para dar a agentes como Claude, Codex e Antigravity um ciclo completo de
+          desenvolvimento e teste em hardware real.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogo">Explorar Roadmap</a>
+          <a class="btn btn-secondary" href="https://github.com/renan-marcel/ps5-input-mcp" target="_blank" rel="noopener">
+            Novo: ps5-input-mcp (Rust v0.1.0)
+          </a>
+        </div>
+
+        <div class="stats-grid" id="stats-grid" aria-live="polite">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-shipped">4</span>
+            <span class="stat-label">MCPs Disponíveis</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-planned">6</span>
+            <span class="stat-label">No Roadmap</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">4.xx–13.xx</span>
+            <span class="stat-label">Foco Multi-Firmware</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">C + Rust</span>
+            <span class="stat-label">Payloads Nativos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="loop">
+      <div class="container">
+        <div class="section-head">
+          <h2>O Loop Autônomo de Desenvolvimento</h2>
+          <p>
+            Com os 4 pilares da Fase 1 concluídos, um agente de IA consegue executar um homebrew,
+            navegar por menus, observar o resultado visual e depurar falhas sem intervenção manual.
+          </p>
+        </div>
+
+        <div class="loop-grid">
+          <article class="loop-node">
+            <span class="loop-step">01 · EXECUTAR</span>
+            <h3>ps5launcher</h3>
+            <p>Faz deploy do payload ou abre o título instalado e acompanha os processos ativos.</p>
+          </article>
+          <article class="loop-node">
+            <span class="loop-step">02 · CONTROLAR</span>
+            <h3>ps5-input-mcp</h3>
+            <p>Envia botões, analógicos, touchpad, giroscópio e macros via DualSense virtual em Rust.</p>
+          </article>
+          <article class="loop-node">
+            <span class="loop-step">03 · ENXERGAR</span>
+            <h3>ps5-screen-mcp</h3>
+            <p>Captura frames live, crops, bursts e vídeos MP4 com áudio direto de <code>libSceAvcap2</code>.</p>
+          </article>
+          <article class="loop-node">
+            <span class="loop-step">04 · DEPURAR</span>
+            <h3>ps5debug-mcp</h3>
+            <p>Inspeciona memória, threads e estado interno em tempo real quando algo diverge.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="section-head catalog-head">
+          <div>
+            <h2>Catálogo &amp; Roadmap</h2>
+            <p>Filtre pelos módulos já publicados ou planejados para as próximas fases.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filtrar projetos">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+            <button class="filter-btn" data-filter="shipped" role="tab" aria-selected="false">Disponíveis</button>
+            <button class="filter-btn" data-filter="planned" role="tab" aria-selected="false">Planejados</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cards-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="padroes">
+      <div class="container">
+        <div class="section-head">
+          <h2>Padrões de Engenharia da Suíte</h2>
+          <p>Decisões arquiteturais replicadas em todos os repositórios para segurança e previsibilidade no console.</p>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <h3>Autenticação por PIN + Lockout</h3>
+            <p>PIN aleatório de 6 dígitos persistido em <code>/data/.../pin.txt</code> (<code>0600</code>), comparação em tempo constante e bloqueio de 30s após 5 erros.</p>
+          </div>
+          <div class="principle-card">
+            <h3>Teardown Garantido</h3>
+            <p>Recursos nativos (<code>ResourceArbitrator</code> 180/182, <code>/dev/hid</code> virtual pad) são sempre liberados em desconexão, erro ou <code>SIGTERM</code>.</p>
+          </div>
+          <div class="principle-card">
+            <h3>Multi-Console Opcional</h3>
+            <p>Modo padrão simples com <code>PS5_HOST</code> + PIN, ou múltiplos consoles parametrizados via <code>PS5_TARGETS</code> sem quebrar configurações existentes.</p>
+          </div>
+          <div class="principle-card">
+            <h3>Rust + PS5_PayloadSDK</h3>
+            <p>Novos projetos adotam payloads <code>no_std</code> em Rust sobre <a href="https://github.com/renan-marcel/PS5_PayloadSDK" target="_blank" rel="noopener">PS5_PayloadSDK</a> e servidores MCP em binário nativo com CI/CD completo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Mantido por <a href="https://github.com/renan-marcel" target="_blank" rel="noopener">@renan-marcel</a> ·
+        Licença <strong>GPL-3.0-only</strong> · Construído para a comunidade PS5 Homebrew &amp; Dev.
+      </p>
+      <p class="footer-note" id="footer-updated"></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
