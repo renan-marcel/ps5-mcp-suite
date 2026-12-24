@@ -1,14 +1,59 @@
 {
   "languages": [
-    { "code": "en", "label": "English", "short": "EN", "dir": "ltr" },
-    { "code": "pt", "label": "Português", "short": "PT", "dir": "ltr" },
-    { "code": "es", "label": "Español", "short": "ES", "dir": "ltr" },
-    { "code": "zh", "label": "简体中文", "short": "中文", "dir": "ltr" },
-    { "code": "hi", "label": "हिन्दी", "short": "हिन्दी", "dir": "ltr" },
-    { "code": "ar", "label": "العربية", "short": "AR", "dir": "rtl" },
-    { "code": "fr", "label": "Français", "short": "FR", "dir": "ltr" },
-    { "code": "ja", "label": "日本語", "short": "日本語", "dir": "ltr" },
-    { "code": "ru", "label": "Русский", "short": "RU", "dir": "ltr" }
+    {
+      "code": "en",
+      "label": "English",
+      "short": "EN",
+      "dir": "ltr"
+    },
+    {
+      "code": "pt",
+      "label": "Português",
+      "short": "PT",
+      "dir": "ltr"
+    },
+    {
+      "code": "es",
+      "label": "Español",
+      "short": "ES",
+      "dir": "ltr"
+    },
+    {
+      "code": "zh",
+      "label": "简体中文",
+      "short": "中文",
+      "dir": "ltr"
+    },
+    {
+      "code": "hi",
+      "label": "हिन्दी",
+      "short": "हिन्दी",
+      "dir": "ltr"
+    },
+    {
+      "code": "ar",
+      "label": "العربية",
+      "short": "AR",
+      "dir": "rtl"
+    },
+    {
+      "code": "fr",
+      "label": "Français",
+      "short": "FR",
+      "dir": "ltr"
+    },
+    {
+      "code": "ja",
+      "label": "日本語",
+      "short": "日本語",
+      "dir": "ltr"
+    },
+    {
+      "code": "ru",
+      "label": "Русский",
+      "short": "RU",
+      "dir": "ltr"
+    }
   ],
   "ui": {
     "en": {
@@ -23,7 +68,7 @@
       "heroLeadPrefix": "An open suite of MCP servers and lightweight daemons (C and Rust on ",
       "heroLeadSuffix": ") designed to give agents like Claude, Codex, and Antigravity a complete real-hardware development and testing loop.",
       "ctaExplore": "Explore Roadmap",
-      "ctaLatest": "New: ps5-input-mcp (v0.3.1 · Native MCP on PS5!)",
+      "ctaLatest": "New: ps5-input-mcp (v0.4.0 · Native MCP on PS5!)",
       "statShipped": "Available MCPs",
       "statPlanned": "On Roadmap",
       "statFw": "Multi-Firmware Focus",
@@ -77,7 +122,7 @@
       "heroLeadPrefix": "Uma suíte aberta de servidores MCP e daemons leves (C e Rust sobre ",
       "heroLeadSuffix": ") projetados para dar a agentes como Claude, Codex e Antigravity um ciclo completo de desenvolvimento e teste em hardware real.",
       "ctaExplore": "Explorar Roadmap",
-      "ctaLatest": "Novo: ps5-input-mcp (v0.3.1 · MCP nativo no PS5!)",
+      "ctaLatest": "Novo: ps5-input-mcp (v0.4.0 · MCP nativo no PS5!)",
       "statShipped": "MCPs Disponíveis",
       "statPlanned": "No Roadmap",
       "statFw": "Foco Multi-Firmware",
@@ -131,7 +176,7 @@
       "heroLeadPrefix": "Una suite abierta de servidores MCP y daemons ligeros (C y Rust sobre ",
       "heroLeadSuffix": ") diseñada para ofrecer a agentes como Claude, Codex y Antigravity un ciclo completo de desarrollo y pruebas en hardware real.",
       "ctaExplore": "Explorar Roadmap",
-      "ctaLatest": "Nuevo: ps5-input-mcp (v0.3.1 · ¡MCP nativo en PS5!)",
+      "ctaLatest": "Nuevo: ps5-input-mcp (v0.4.0 · ¡MCP nativo en PS5!)",
       "statShipped": "MCPs Disponibles",
       "statPlanned": "En Roadmap",
       "statFw": "Enfoque Multi-Firmware",
@@ -185,7 +230,7 @@
       "heroLeadPrefix": "一套开源 MCP 服务器与轻量级守护进程（基于 C 与 Rust / ",
       "heroLeadSuffix": "），让 Claude、Codex、Antigravity 等智能体在真实 PS5 硬件上拥有完整的开发与测试闭环。",
       "ctaExplore": "浏览路线图",
-      "ctaLatest": "新品：ps5-input-mcp (v0.3.1 · PS5 原生 MCP!)",
+      "ctaLatest": "新品：ps5-input-mcp (v0.4.0 · PS5 原生 MCP!)",
       "statShipped": "可用 MCP",
       "statPlanned": "规划中",
       "statFw": "多固件兼容",
@@ -239,7 +284,7 @@
       "heroLeadPrefix": "MCP सर्वर और हल्के डेमॉन का एक ओपन सूट (C और Rust, ",
       "heroLeadSuffix": " पर आधारित), जो Claude, Codex और Antigravity जैसे एजेंटों को वास्तविक हार्डवेयर पर पूर्ण डेवलपमेंट और टेस्टिंग लूप देता है।",
       "ctaExplore": "रोडमैप देखें",
-      "ctaLatest": "नया: ps5-input-mcp (v0.3.1 · PS5 पर नेटिव MCP!)",
+      "ctaLatest": "नया: ps5-input-mcp (v0.4.0 · PS5 पर नेटिव MCP!)",
       "statShipped": "उपलब्ध MCP",
       "statPlanned": "रोडमैप में",
       "statFw": "मल्टी-फ़र्मवेयर फोकस",
@@ -293,7 +338,7 @@
       "heroLeadPrefix": "حزمة مفتوحة المصدر من خوادم MCP وبرامج خفيفة (بلغة C وRust فوق ",
       "heroLeadSuffix": ") تمنح وكلاء مثل Claude وCodex وAntigravity دورة تطوير واختبار كاملة على العتاد الحقيقي.",
       "ctaExplore": "استكشف خارطة الطريق",
-      "ctaLatest": "جديد: ps5-input-mcp (v0.3.1 · خادم MCP أصلي على PS5!)",
+      "ctaLatest": "جديد: ps5-input-mcp (v0.4.0 · خادم MCP أصلي على PS5!)",
       "statShipped": "خوادم MCP متاحة",
       "statPlanned": "في خارطة الطريق",
       "statFw": "دعم متعدد الإصدارات",
@@ -347,7 +392,7 @@
       "heroLeadPrefix": "Une suite open-source de serveurs MCP et de daemons légers (C et Rust sur ",
       "heroLeadSuffix": ") offrant à Claude, Codex et Antigravity une boucle complète de développement et de test sur matériel réel.",
       "ctaExplore": "Explorer la Roadmap",
-      "ctaLatest": "Nouveau : ps5-input-mcp (v0.3.1 · MCP natif sur PS5 !)",
+      "ctaLatest": "Nouveau : ps5-input-mcp (v0.4.0 · MCP natif sur PS5 !)",
       "statShipped": "MCPs Disponibles",
       "statPlanned": "Sur la Roadmap",
       "statFw": "Support Multi-Firmware",
@@ -401,7 +446,7 @@
       "heroLeadPrefix": "オープンソースの MCP サーバーと軽量デーモン群（C および Rust / ",
       "heroLeadSuffix": "）により、Claude・Codex・Antigravity などのエージェントに実機での完全な開発・テストループを提供します。",
       "ctaExplore": "ロードマップを見る",
-      "ctaLatest": "新着: ps5-input-mcp (v0.3.1 · PS5 ネイティブ MCP!)",
+      "ctaLatest": "新着: ps5-input-mcp (v0.4.0 · PS5 ネイティブ MCP!)",
       "statShipped": "公開済み MCP",
       "statPlanned": "計画中",
       "statFw": "マルチ FW 対応",
@@ -455,7 +500,7 @@
       "heroLeadPrefix": "Открытый набор MCP-серверов и лёгких демонов (C и Rust на базе ",
       "heroLeadSuffix": "), дающий агентам вроде Claude, Codex и Antigravity полный цикл разработки и тестирования на реальной консоли.",
       "ctaExplore": "Открыть Roadmap",
-      "ctaLatest": "Новое: ps5-input-mcp (v0.3.1 · MCP прямо на PS5!)",
+      "ctaLatest": "Новое: ps5-input-mcp (v0.4.0 · MCP прямо на PS5!)",
       "statShipped": "Доступных MCP",
       "statPlanned": "В планах",
       "statFw": "Мульти-прошивка",
@@ -503,147 +548,523 @@
       "ps5launcher": {
         "role": "Execution & Lifecycle",
         "phase": "Phase 1 — Autonomous Loop",
-        "summary": "Starts, stops, and monitors ELF payloads and installed titles on PS5 with PIN auth, event history, and full MCP control.",
-        "highlights": ["Native ELF payload upload and launch", "Title start/stop by Title ID", "Process listing and recent event feed", "6-digit PIN with 30s lockout"]
+        "summary": "Starts, stops, and monitors ELF payloads and titles on PS5 with a native Rust Streamable HTTP MCP server (/mcp, zero PC install via ps5-mcp-core) plus embedded Web UI.",
+        "highlights": [
+          "Native MCP Streamable HTTP directly on PS5 (http://<ip>:8744/mcp)",
+          "Title & payload start/stop plus Web UI ELF upload",
+          "Process listing and recent event stream",
+          "6-digit PIN with separate lockout counters for /mcp and web"
+        ]
       },
       "ps5-screen-mcp": {
         "role": "Vision & Audio",
         "phase": "Phase 1 — Autonomous Loop",
         "summary": "Live zero-UI screenshots, bursts, and MP4 recordings (720p to 4K, H.264/HEVC + AAC audio) via libSceAvcap2 across FW 4.xx–13.xx with crop.",
-        "highlights": ["Direct keyframe capture via libSceAvcap2 (resource 180)", "Async MP4 recording, 1–3s burst, and range inspection", "720p / 1080p / 1440p / 4K + H.264 / HEVC + audio", "Optional crop, --quiet mode, and multi-console targets"]
+        "highlights": [
+          "Direct keyframe capture via libSceAvcap2 (resource 180)",
+          "Async MP4 recording, 1–3s burst, and range inspection",
+          "720p / 1080p / 1440p / 4K + H.264 / HEVC + audio",
+          "Optional crop, --quiet mode, and multi-console targets"
+        ]
       },
       "ps5debug-mcp": {
         "role": "Live Debugging",
         "phase": "Phase 1 — Autonomous Loop",
         "summary": "Connects AI agents directly to the PS5 debugger to inspect processes, live memory, threads, breakpoints, and game state.",
-        "highlights": ["Process inspection and ASLR memory maps", "Real-time memory read/write and AOB scans", "Breakpoints, watchpoints, and stack walking", "Kernel log (klog) streaming"]
+        "highlights": [
+          "Process inspection and ASLR memory maps",
+          "Real-time memory read/write and AOB scans",
+          "Breakpoints, watchpoints, and stack walking",
+          "Kernel log (klog) streaming"
+        ]
       },
       "ps5-input-mcp": {
         "role": "Control & Automation",
         "phase": "Phase 1 — Autonomous Loop",
         "summary": "Runs a native MCP Streamable HTTP server (/mcp) right inside the PS5 in no_std Rust on PS5_PayloadSDK — zero PC install — plus a Web DualSense UI and /dev/hid injection.",
-        "highlights": ["Native MCP Streamable HTTP directly on PS5 (http://<ip>:9096/mcp)", "no_std Rust payload on renan-marcel/PS5_PayloadSDK (zero PC proxy)", "Embedded Web DualSense controller at http://<ip>:9096/", "Buttons, sticks, triggers, touchpad, IMU, on-console macros, 30s deadman"]
+        "highlights": [
+          "Native MCP Streamable HTTP directly on PS5 (http://<ip>:9096/mcp)",
+          "no_std Rust payload on renan-marcel/PS5_PayloadSDK (zero PC proxy)",
+          "Embedded Web DualSense controller at http://<ip>:9096/",
+          "Buttons, sticks, triggers, touchpad, IMU, on-console macros, 30s deadman"
+        ]
       },
       "ps5-fs-mcp": {
         "role": "Filesystem Access",
         "phase": "Phase 2 — Observability",
         "summary": "Safe browsing, atomic upload, checksums, and incremental reads for configs, shaders, saves, and homebrew logs on the PS5 SSD.",
-        "highlights": ["Atomic read/write in /data and homebrew directories", "Fast shader/asset sync without manual FTP", "Pattern search, SHA-256 hashes, and save inspection", "Path guardrails and confirmation for destructive ops"]
+        "highlights": [
+          "Atomic read/write in /data and homebrew directories",
+          "Fast shader/asset sync without manual FTP",
+          "Pattern search, SHA-256 hashes, and save inspection",
+          "Path guardrails and confirmation for destructive ops"
+        ]
       },
       "ps5-crash-mcp": {
         "role": "Crash Triage",
         "phase": "Phase 2 — Observability",
         "summary": "Collects PS5 crash dumps, fault addresses, and backtraces, symbolizing them locally against DWARF ELFs with llvm-symbolizer.",
-        "highlights": ["Automatic crash dump and backtrace collection", "Local symbolization via llvm-symbolizer / addr2line", "Direct file-and-line source correlation", "Regression tracking across builds"]
+        "highlights": [
+          "Automatic crash dump and backtrace collection",
+          "Local symbolization via llvm-symbolizer / addr2line",
+          "Direct file-and-line source correlation",
+          "Regression tracking across builds"
+        ]
       },
       "ps5-visual-diff-mcp": {
         "role": "Visual Regression",
         "phase": "Phase 2 — Observability",
         "summary": "Perceptual diff engine (SSIM, PSNR, HUD masks, golden images) layered over ps5-screen-mcp to validate graphics and Vulkan/RADV.",
-        "highlights": ["Perceptual SSIM scoring and diff heatmaps", "Region masks to ignore FPS counters/clocks", "Versioned golden image suites per scene", "Automatic flicker and artifact detection in bursts"]
+        "highlights": [
+          "Perceptual SSIM scoring and diff heatmaps",
+          "Region masks to ignore FPS counters/clocks",
+          "Versioned golden image suites per scene",
+          "Automatic flicker and artifact detection in bursts"
+        ]
       },
       "ps5-perf-mcp": {
         "role": "Performance & Telemetry",
         "phase": "Phase 3 — Telemetry & Build",
         "summary": "Lightweight telemetry of direct/flexible RAM (ps5_memory_info_query), frame time percentiles, temperatures, and GPU bottlenecks.",
-        "highlights": ["Real-time direct/flexible RAM and peak allocations", "Frame time sampling (p50 / p95 / p99) and stutters", "Automated memory leak alerts across scenes", "JSON export for commit-to-commit benchmarks"]
+        "highlights": [
+          "Real-time direct/flexible RAM and peak allocations",
+          "Frame time sampling (p50 / p95 / p99) and stutters",
+          "Automated memory leak alerts across scenes",
+          "JSON export for commit-to-commit benchmarks"
+        ]
       },
       "ps5-log-mcp": {
         "role": "Real-Time Logs",
         "phase": "Phase 3 — Telemetry & Build",
         "summary": "Structured stdout/stderr, klog, and diagnostic stream with in-memory ring buffer and regex/PID filtering.",
-        "highlights": ["Zero-SSD lightweight circular buffer", "Filter by PID, severity, and regex", "Time correlation with captures and inputs", "Incremental tailing that preserves LLM context"]
+        "highlights": [
+          "Zero-SSD lightweight circular buffer",
+          "Filter by PID, severity, and regex",
+          "Time correlation with captures and inputs",
+          "Incremental tailing that preserves LLM context"
+        ]
       },
       "ps5-pkg-mcp": {
         "role": "Homebrew Packaging",
         "phase": "Phase 3 — Telemetry & Build",
         "summary": "Manifest validation (param.json), reproducible homebrew packaging, and direct console install in one agent-friendly workflow.",
-        "highlights": ["param.json, icon, and asset layout linting", "Reproducible dev package builds", "Direct PS5 install and version check", "Tight integration with ps5launcher for smoke tests"]
+        "highlights": [
+          "param.json, icon, and asset layout linting",
+          "Reproducible dev package builds",
+          "Direct PS5 install and version check",
+          "Tight integration with ps5launcher for smoke tests"
+        ]
+      },
+      "ps5-mcp-core": {
+        "role": "Shared Rust no_std MCP SDK",
+        "phase": "Phase 1 — Autonomous Loop",
+        "summary": "Reusable no_std Rust foundation for running native MCP Streamable HTTP (2025-03-26) servers directly on PS5, with HTTP/1.1, zero-alloc JSON-RPC, PIN + 30s lockout, and TextContent/ImageContent.",
+        "highlights": [
+          "Zero-dep no_std Rust MCP Streamable HTTP 2025-03-26 engine",
+          "PS5 daemon runtime with PIN, TV toast, --quiet, and anti-preconnect",
+          "Native TextContent and zero-copy Base64 ImageContent support",
+          "Shared foundation powering ps5-input-mcp and ps5launcher"
+        ]
       }
     },
     "es": {
-      "ps5launcher": { "role": "Ejecución y Ciclo de Vida", "phase": "Fase 1 — Bucle Autónomo", "summary": "Inicia, detiene y supervisa payloads ELF y títulos instalados en PS5 con autenticación PIN, eventos y control MCP." },
-      "ps5-screen-mcp": { "role": "Visión y Audio", "phase": "Fase 1 — Bucle Autónomo", "summary": "Capturas en vivo sin UI, ráfagas y grabación MP4 (720p a 4K, H.264/HEVC + audio AAC) vía libSceAvcap2 en FW 4.xx–13.xx con recorte." },
-      "ps5debug-mcp": { "role": "Depuración en Vivo", "phase": "Fase 1 — Bucle Autónomo", "summary": "Conecta agentes de IA al depurador de PS5 para inspeccionar procesos, memoria, hilos, breakpoints y estado en tiempo real." },
-      "ps5-input-mcp": { "role": "Control y Automatización", "phase": "Fase 1 — Bucle Autónomo", "summary": "Ejecuta un servidor MCP Streamable HTTP nativo (/mcp) dentro de la propia PS5 en Rust no_std (cero instalación en PC), más DualSense Web y /dev/hid." },
-      "ps5-fs-mcp": { "role": "Sistema de Archivos", "phase": "Fase 2 — Observabilidad", "summary": "Acceso seguro, subida atómica y lectura de configs, shaders, partidas y logs en el SSD de la PS5 sin FTP manual." },
-      "ps5-crash-mcp": { "role": "Análisis de Crashes", "phase": "Fase 2 — Observabilidad", "summary": "Recopila informes de fallos y trazas de PS5 y los simboliza localmente con llvm-symbolizer usando tus ELFs con DWARF." },
-      "ps5-visual-diff-mcp": { "role": "Regresión Visual", "phase": "Fase 2 — Observabilidad", "summary": "Comparación perceptual (SSIM, PSNR, máscaras de HUD) sobre ps5-screen-mcp para validar gráficos y Vulkan/RADV." },
-      "ps5-perf-mcp": { "role": "Rendimiento y Telemetría", "phase": "Fase 3 — Telemetría y Build", "summary": "Telemetría en vivo de memoria directa/flexible, frame times (p50/p95/p99), temperaturas y cuellos de botella." },
-      "ps5-log-mcp": { "role": "Logs en Tiempo Real", "phase": "Fase 3 — Telemetría y Build", "summary": "Flujo estructurado de stdout/stderr y klog con búfer circular en memoria y filtros por PID o regex." },
-      "ps5-pkg-mcp": { "role": "Empaquetado Homebrew", "phase": "Fase 3 — Telemetría y Build", "summary": "Validación de param.json, empaquetado reproducible e instalación directa en la consola en un solo flujo." }
+      "ps5launcher": {
+        "role": "Ejecución y Ciclo de Vida",
+        "phase": "Fase 1 — Bucle Autónomo",
+        "summary": "Inicia, detiene y supervisa payloads ELF y títulos instalados en PS5 con autenticación PIN, eventos y control MCP."
+      },
+      "ps5-screen-mcp": {
+        "role": "Visión y Audio",
+        "phase": "Fase 1 — Bucle Autónomo",
+        "summary": "Capturas en vivo sin UI, ráfagas y grabación MP4 (720p a 4K, H.264/HEVC + audio AAC) vía libSceAvcap2 en FW 4.xx–13.xx con recorte."
+      },
+      "ps5debug-mcp": {
+        "role": "Depuración en Vivo",
+        "phase": "Fase 1 — Bucle Autónomo",
+        "summary": "Conecta agentes de IA al depurador de PS5 para inspeccionar procesos, memoria, hilos, breakpoints y estado en tiempo real."
+      },
+      "ps5-input-mcp": {
+        "role": "Control y Automatización",
+        "phase": "Fase 1 — Bucle Autónomo",
+        "summary": "Ejecuta un servidor MCP Streamable HTTP nativo (/mcp) dentro de la propia PS5 en Rust no_std (cero instalación en PC), más DualSense Web y /dev/hid."
+      },
+      "ps5-fs-mcp": {
+        "role": "Sistema de Archivos",
+        "phase": "Fase 2 — Observabilidad",
+        "summary": "Acceso seguro, subida atómica y lectura de configs, shaders, partidas y logs en el SSD de la PS5 sin FTP manual."
+      },
+      "ps5-crash-mcp": {
+        "role": "Análisis de Crashes",
+        "phase": "Fase 2 — Observabilidad",
+        "summary": "Recopila informes de fallos y trazas de PS5 y los simboliza localmente con llvm-symbolizer usando tus ELFs con DWARF."
+      },
+      "ps5-visual-diff-mcp": {
+        "role": "Regresión Visual",
+        "phase": "Fase 2 — Observabilidad",
+        "summary": "Comparación perceptual (SSIM, PSNR, máscaras de HUD) sobre ps5-screen-mcp para validar gráficos y Vulkan/RADV."
+      },
+      "ps5-perf-mcp": {
+        "role": "Rendimiento y Telemetría",
+        "phase": "Fase 3 — Telemetría y Build",
+        "summary": "Telemetría en vivo de memoria directa/flexible, frame times (p50/p95/p99), temperaturas y cuellos de botella."
+      },
+      "ps5-log-mcp": {
+        "role": "Logs en Tiempo Real",
+        "phase": "Fase 3 — Telemetría y Build",
+        "summary": "Flujo estructurado de stdout/stderr y klog con búfer circular en memoria y filtros por PID o regex."
+      },
+      "ps5-pkg-mcp": {
+        "role": "Empaquetado Homebrew",
+        "phase": "Fase 3 — Telemetría y Build",
+        "summary": "Validación de param.json, empaquetado reproducible e instalación directa en la consola en un solo flujo."
+      },
+      "ps5-mcp-core": {
+        "role": "SDK Base MCP en Rust no_std",
+        "phase": "Fase 1 — Bucle Autónomo",
+        "summary": "Base reutilizable en Rust no_std para ejecutar servidores MCP Streamable HTTP (2025-03-26) directamente en la PS5, con HTTP/1.1, JSON-RPC, PIN + bloqueo 30s y TextContent/ImageContent."
+      }
     },
     "zh": {
-      "ps5launcher": { "role": "执行与生命周期", "phase": "阶段 1 — 自主闭环", "summary": "通过 PIN 鉴权、事件流和完整 MCP 工具在 PS5 上启动、停止和监控 ELF Payload 及已安装应用。" },
-      "ps5-screen-mcp": { "role": "视觉与音频", "phase": "阶段 1 — 自主闭环", "summary": "基于 libSceAvcap2 的无弹窗实时截图、连拍与 MP4 录像（720p–4K、H.264/HEVC + AAC 音频），支持 FW 4.xx–13.xx 与区域裁剪。" },
-      "ps5debug-mcp": { "role": "实时调试", "phase": "阶段 1 — 自主闭环", "summary": "将 AI 智能体直接接入 PS5 调试器，实时检查进程、内存读写、线程、断点与内核日志。" },
-      "ps5-input-mcp": { "role": "控制与自动化", "phase": "阶段 1 — 自主闭环", "summary": "基于 PS5_PayloadSDK 的 no_std Rust Payload，在 PS5 本机直接提供 MCP Streamable HTTP（/mcp）与网页虚拟 DualSense，电脑零安装。" },
-      "ps5-fs-mcp": { "role": "文件系统", "phase": "阶段 2 — 可观测性", "summary": "安全访问控制台 SSD 中的配置、着色器、存档与日志，支持原子上传、校验和与增量读取。" },
-      "ps5-crash-mcp": { "role": "崩溃分析", "phase": "阶段 2 — 可观测性", "summary": "自动收集 PS5 崩溃转储与调用栈，结合本地 DWARF ELF 通过 llvm-symbolizer 还原源码行号。" },
-      "ps5-visual-diff-mcp": { "role": "视觉回归测试", "phase": "阶段 2 — 可观测性", "summary": "结合 ps5-screen-mcp 提供 SSIM/PSNR 感知比对、HUD 遮罩与基准图对比，验证图形与 Vulkan/RADV 渲染。" },
-      "ps5-perf-mcp": { "role": "性能与遥测", "phase": "阶段 3 — 遥测与构建", "summary": "采集直接/弹性内存占用、帧时间分位、温度和渲染瓶颈指标。" },
-      "ps5-log-mcp": { "role": "实时日志流", "phase": "阶段 3 — 遥测与构建", "summary": "基于内存环形缓冲区的结构化 stdout/stderr 与 klog 日志流，支持 PID 与正则过滤。" },
-      "ps5-pkg-mcp": { "role": "Homebrew 打包", "phase": "阶段 3 — 遥测与构建", "summary": "校验 param.json、可复现打包并一键安装至 PS5 进行冒烟测试。" }
+      "ps5launcher": {
+        "role": "执行与生命周期",
+        "phase": "阶段 1 — 自主闭环",
+        "summary": "通过 PIN 鉴权、事件流和完整 MCP 工具在 PS5 上启动、停止和监控 ELF Payload 及已安装应用。"
+      },
+      "ps5-screen-mcp": {
+        "role": "视觉与音频",
+        "phase": "阶段 1 — 自主闭环",
+        "summary": "基于 libSceAvcap2 的无弹窗实时截图、连拍与 MP4 录像（720p–4K、H.264/HEVC + AAC 音频），支持 FW 4.xx–13.xx 与区域裁剪。"
+      },
+      "ps5debug-mcp": {
+        "role": "实时调试",
+        "phase": "阶段 1 — 自主闭环",
+        "summary": "将 AI 智能体直接接入 PS5 调试器，实时检查进程、内存读写、线程、断点与内核日志。"
+      },
+      "ps5-input-mcp": {
+        "role": "控制与自动化",
+        "phase": "阶段 1 — 自主闭环",
+        "summary": "基于 PS5_PayloadSDK 的 no_std Rust Payload，在 PS5 本机直接提供 MCP Streamable HTTP（/mcp）与网页虚拟 DualSense，电脑零安装。"
+      },
+      "ps5-fs-mcp": {
+        "role": "文件系统",
+        "phase": "阶段 2 — 可观测性",
+        "summary": "安全访问控制台 SSD 中的配置、着色器、存档与日志，支持原子上传、校验和与增量读取。"
+      },
+      "ps5-crash-mcp": {
+        "role": "崩溃分析",
+        "phase": "阶段 2 — 可观测性",
+        "summary": "自动收集 PS5 崩溃转储与调用栈，结合本地 DWARF ELF 通过 llvm-symbolizer 还原源码行号。"
+      },
+      "ps5-visual-diff-mcp": {
+        "role": "视觉回归测试",
+        "phase": "阶段 2 — 可观测性",
+        "summary": "结合 ps5-screen-mcp 提供 SSIM/PSNR 感知比对、HUD 遮罩与基准图对比，验证图形与 Vulkan/RADV 渲染。"
+      },
+      "ps5-perf-mcp": {
+        "role": "性能与遥测",
+        "phase": "阶段 3 — 遥测与构建",
+        "summary": "采集直接/弹性内存占用、帧时间分位、温度和渲染瓶颈指标。"
+      },
+      "ps5-log-mcp": {
+        "role": "实时日志流",
+        "phase": "阶段 3 — 遥测与构建",
+        "summary": "基于内存环形缓冲区的结构化 stdout/stderr 与 klog 日志流，支持 PID 与正则过滤。"
+      },
+      "ps5-pkg-mcp": {
+        "role": "Homebrew 打包",
+        "phase": "阶段 3 — 遥测与构建",
+        "summary": "校验 param.json、可复现打包并一键安装至 PS5 进行冒烟测试。"
+      },
+      "ps5-mcp-core": {
+        "role": "Rust no_std MCP 基础库",
+        "phase": "阶段 1 — 自主闭环",
+        "summary": "面向 PS5 的可复用 no_std Rust 基础框架，直接在主机运行 MCP Streamable HTTP (2025-03-26)、HTTP/1.1、零分配 JSON-RPC 与 PIN 鉴权。"
+      }
     },
     "hi": {
-      "ps5launcher": { "role": "निष्पादन और जीवनचक्र", "phase": "चरण 1 — स्वायत्त लूप", "summary": "PIN सुरक्षा और MCP नियंत्रण के साथ PS5 पर ELF पेलोड और इंस्टॉल किए गए गेम/ऐप्स को शुरू, बंद और मॉनिटर करता है।" },
-      "ps5-screen-mcp": { "role": "विज़न और ऑडियो", "phase": "चरण 1 — स्वायत्त लूप", "summary": "FW 4.xx–13.xx पर libSceAvcap2 के माध्यम से बिना किसी पॉपअप के लाइव स्क्रीनशॉट, बर्स्ट, क्रॉप और ऑडियो सहित MP4 रिकॉर्डिंग।" },
-      "ps5debug-mcp": { "role": "लाइव डीबगिंग", "phase": "चरण 1 — स्वायत्त लूप", "summary": "मेमोरी, थ्रेड, ब्रेकपॉइंट और लाइव गेम स्टेट की जांच के लिए AI एजेंट को सीधे PS5 डीबगर से जोड़ता है।" },
-      "ps5-input-mcp": { "role": "नियंत्रण और ऑटोमेशन", "phase": "चरण 1 — स्वायत्त लूप", "summary": "PS5 पर सीधे no_std Rust में नेटिव MCP Streamable HTTP (/mcp), वेब DualSense और /dev/hid वर्चुअल कंट्रोलर चलाता है — PC पर कुछ इंस्टॉल नहीं करना।" },
-      "ps5-fs-mcp": { "role": "फ़ाइल सिस्टम", "phase": "चरण 2 — अवलोकनशीलता", "summary": "PS5 SSD पर कॉन्फ़िग, शेडर, सेव और लॉग्स के लिए सुरक्षित ब्राउज़िंग, एटॉमिक अपलोड और चेकसम।" },
-      "ps5-crash-mcp": { "role": "क्रैश विश्लेषण", "phase": "चरण 2 — अवलोकनशीलता", "summary": "क्रैश डंप और बैकट्रेस एकत्र करता है और स्थानीय DWARF ELF से llvm-symbolizer द्वारा सटीक कोड लाइन दिखाता है।" },
-      "ps5-visual-diff-mcp": { "role": "विज़ुअल रिग्रेशन", "phase": "चरण 2 — अवलोकनशीलता", "summary": "ग्राफ़िक्स और Vulkan/RADV को सत्यापित करने के लिए SSIM, PSNR और गोल्डन इमेज तुलना।" },
-      "ps5-perf-mcp": { "role": "प्रदर्शन और टेलीमेट्री", "phase": "चरण 3 — टेलीमेट्री और बिल्ड", "summary": "डायरेक्ट/फ्लेक्सिबल RAM, फ़्रेम टाइम और तापमान की लाइव टेलीमेट्री।" },
-      "ps5-log-mcp": { "role": "रियल-टाइम लॉग्स", "phase": "चरण 3 — टेलीमेट्री और बिल्ड", "summary": "PID और regex फ़िल्टर के साथ मेमोरी रिंग-बफ़र में stdout/stderr और klog स्ट्रीम।" },
-      "ps5-pkg-mcp": { "role": "होमब्रू पैकेजिंग", "phase": "चरण 3 — टेलीमेट्री और बिल्ड", "summary": "param.json सत्यापन, पैकेज बिल्ड और सीधे PS5 पर इंस्टॉलेशन।" }
+      "ps5launcher": {
+        "role": "निष्पादन और जीवनचक्र",
+        "phase": "चरण 1 — स्वायत्त लूप",
+        "summary": "PIN सुरक्षा और MCP नियंत्रण के साथ PS5 पर ELF पेलोड और इंस्टॉल किए गए गेम/ऐप्स को शुरू, बंद और मॉनिटर करता है।"
+      },
+      "ps5-screen-mcp": {
+        "role": "विज़न और ऑडियो",
+        "phase": "चरण 1 — स्वायत्त लूप",
+        "summary": "FW 4.xx–13.xx पर libSceAvcap2 के माध्यम से बिना किसी पॉपअप के लाइव स्क्रीनशॉट, बर्स्ट, क्रॉप और ऑडियो सहित MP4 रिकॉर्डिंग।"
+      },
+      "ps5debug-mcp": {
+        "role": "लाइव डीबगिंग",
+        "phase": "चरण 1 — स्वायत्त लूप",
+        "summary": "मेमोरी, थ्रेड, ब्रेकपॉइंट और लाइव गेम स्टेट की जांच के लिए AI एजेंट को सीधे PS5 डीबगर से जोड़ता है।"
+      },
+      "ps5-input-mcp": {
+        "role": "नियंत्रण और ऑटोमेशन",
+        "phase": "चरण 1 — स्वायत्त लूप",
+        "summary": "PS5 पर सीधे no_std Rust में नेटिव MCP Streamable HTTP (/mcp), वेब DualSense और /dev/hid वर्चुअल कंट्रोलर चलाता है — PC पर कुछ इंस्टॉल नहीं करना।"
+      },
+      "ps5-fs-mcp": {
+        "role": "फ़ाइल सिस्टम",
+        "phase": "चरण 2 — अवलोकनशीलता",
+        "summary": "PS5 SSD पर कॉन्फ़िग, शेडर, सेव और लॉग्स के लिए सुरक्षित ब्राउज़िंग, एटॉमिक अपलोड और चेकसम।"
+      },
+      "ps5-crash-mcp": {
+        "role": "क्रैश विश्लेषण",
+        "phase": "चरण 2 — अवलोकनशीलता",
+        "summary": "क्रैश डंप और बैकट्रेस एकत्र करता है और स्थानीय DWARF ELF से llvm-symbolizer द्वारा सटीक कोड लाइन दिखाता है।"
+      },
+      "ps5-visual-diff-mcp": {
+        "role": "विज़ुअल रिग्रेशन",
+        "phase": "चरण 2 — अवलोकनशीलता",
+        "summary": "ग्राफ़िक्स और Vulkan/RADV को सत्यापित करने के लिए SSIM, PSNR और गोल्डन इमेज तुलना।"
+      },
+      "ps5-perf-mcp": {
+        "role": "प्रदर्शन और टेलीमेट्री",
+        "phase": "चरण 3 — टेलीमेट्री और बिल्ड",
+        "summary": "डायरेक्ट/फ्लेक्सिबल RAM, फ़्रेम टाइम और तापमान की लाइव टेलीमेट्री।"
+      },
+      "ps5-log-mcp": {
+        "role": "रियल-टाइम लॉग्स",
+        "phase": "चरण 3 — टेलीमेट्री और बिल्ड",
+        "summary": "PID और regex फ़िल्टर के साथ मेमोरी रिंग-बफ़र में stdout/stderr और klog स्ट्रीम।"
+      },
+      "ps5-pkg-mcp": {
+        "role": "होमब्रू पैकेजिंग",
+        "phase": "चरण 3 — टेलीमेट्री और बिल्ड",
+        "summary": "param.json सत्यापन, पैकेज बिल्ड और सीधे PS5 पर इंस्टॉलेशन।"
+      },
+      "ps5-mcp-core": {
+        "role": "साझा Rust no_std MCP SDK",
+        "phase": "चरण 1 — स्वायत्त लूप",
+        "summary": "PS5 पर सीधे नेटिव MCP Streamable HTTP (2025-03-26) सर्वर चलाने के लिए पुन: प्रयोज्य no_std Rust आधार, HTTP/1.1, JSON-RPC और PIN लॉकआउट के साथ।"
+      }
     },
     "ar": {
-      "ps5launcher": { "role": "التشغيل ودورة الحياة", "phase": "المرحلة 1 — الدورة الذاتية", "summary": "تشغيل وإيقاف ومراقبة حمولات ELF والألعاب المثبتة على PS5 مع حماية PIN وسجل الأحداث عبر MCP." },
-      "ps5-screen-mcp": { "role": "الرؤية والصوت", "phase": "المرحلة 1 — الدورة الذاتية", "summary": "التقاط لقطات حية بدون قوائم وتسجيل MP4 (720p–4K مع H.264/HEVC وصوت AAC) عبر libSceAvcap2 على إصدارات 4.xx–13.xx." },
-      "ps5debug-mcp": { "role": "التصحيح المباشر", "phase": "المرحلة 1 — الدورة الذاتية", "summary": "ربط وكلاء الذكاء الاصطناعي بمصحح PS5 لفحص العمليات والذاكرة والخيوط ونقاط التوقف مباشرة." },
-      "ps5-input-mcp": { "role": "التحكم والأتمتة", "phase": "المرحلة 1 — الدورة الذاتية", "summary": "يشغّل خادم MCP Streamable HTTP (/mcp) مباشرة على PS5 بلغة Rust no_std دون تثبيت أي برنامج على الحاسوب، مع DualSense ويب وحقن /dev/hid." },
-      "ps5-fs-mcp": { "role": "نظام الملفات", "phase": "المرحلة 2 — المراقبة", "summary": "تصفح آمن ورفع ذري وقراءة للملفات والتظليلات والحفظ والسجلات على قرص PS5." },
-      "ps5-crash-mcp": { "role": "تحليل الانهيارات", "phase": "المرحلة 2 — المراقبة", "summary": "جمع تقارير الانهيار وتتبع المكدس وربطها محلياً بسطور الشيفرة عبر llvm-symbolizer." },
-      "ps5-visual-diff-mcp": { "role": "الانحدار البصري", "phase": "المرحلة 2 — المراقبة", "summary": "مقارنة الإطارات بالصور المرجعية عبر SSIM وPSNR للتحقق من الرسوميات وVulkan/RADV." },
-      "ps5-perf-mcp": { "role": "الأداء والقياس", "phase": "المرحلة 3 — القياس والبناء", "summary": "قياس فوري للذاكرة المباشرة والمرنة وأزمنة الإطارات والحرارة." },
-      "ps5-log-mcp": { "role": "السجلات الفورية", "phase": "المرحلة 3 — القياس والبناء", "summary": "بث منظم لسجلات stdout/stderr وklog مع تصفية بالعملية والتعبيرات النمطية." },
-      "ps5-pkg-mcp": { "role": "تحزيم البرامج", "phase": "المرحلة 3 — القياس والبناء", "summary": "التحقق من param.json وبناء الحزم وتثبيتها مباشرة على الجهاز." }
+      "ps5launcher": {
+        "role": "التشغيل ودورة الحياة",
+        "phase": "المرحلة 1 — الدورة الذاتية",
+        "summary": "تشغيل وإيقاف ومراقبة حمولات ELF والألعاب المثبتة على PS5 مع حماية PIN وسجل الأحداث عبر MCP."
+      },
+      "ps5-screen-mcp": {
+        "role": "الرؤية والصوت",
+        "phase": "المرحلة 1 — الدورة الذاتية",
+        "summary": "التقاط لقطات حية بدون قوائم وتسجيل MP4 (720p–4K مع H.264/HEVC وصوت AAC) عبر libSceAvcap2 على إصدارات 4.xx–13.xx."
+      },
+      "ps5debug-mcp": {
+        "role": "التصحيح المباشر",
+        "phase": "المرحلة 1 — الدورة الذاتية",
+        "summary": "ربط وكلاء الذكاء الاصطناعي بمصحح PS5 لفحص العمليات والذاكرة والخيوط ونقاط التوقف مباشرة."
+      },
+      "ps5-input-mcp": {
+        "role": "التحكم والأتمتة",
+        "phase": "المرحلة 1 — الدورة الذاتية",
+        "summary": "يشغّل خادم MCP Streamable HTTP (/mcp) مباشرة على PS5 بلغة Rust no_std دون تثبيت أي برنامج على الحاسوب، مع DualSense ويب وحقن /dev/hid."
+      },
+      "ps5-fs-mcp": {
+        "role": "نظام الملفات",
+        "phase": "المرحلة 2 — المراقبة",
+        "summary": "تصفح آمن ورفع ذري وقراءة للملفات والتظليلات والحفظ والسجلات على قرص PS5."
+      },
+      "ps5-crash-mcp": {
+        "role": "تحليل الانهيارات",
+        "phase": "المرحلة 2 — المراقبة",
+        "summary": "جمع تقارير الانهيار وتتبع المكدس وربطها محلياً بسطور الشيفرة عبر llvm-symbolizer."
+      },
+      "ps5-visual-diff-mcp": {
+        "role": "الانحدار البصري",
+        "phase": "المرحلة 2 — المراقبة",
+        "summary": "مقارنة الإطارات بالصور المرجعية عبر SSIM وPSNR للتحقق من الرسوميات وVulkan/RADV."
+      },
+      "ps5-perf-mcp": {
+        "role": "الأداء والقياس",
+        "phase": "المرحلة 3 — القياس والبناء",
+        "summary": "قياس فوري للذاكرة المباشرة والمرنة وأزمنة الإطارات والحرارة."
+      },
+      "ps5-log-mcp": {
+        "role": "السجلات الفورية",
+        "phase": "المرحلة 3 — القياس والبناء",
+        "summary": "بث منظم لسجلات stdout/stderr وklog مع تصفية بالعملية والتعبيرات النمطية."
+      },
+      "ps5-pkg-mcp": {
+        "role": "تحزيم البرامج",
+        "phase": "المرحلة 3 — القياس والبناء",
+        "summary": "التحقق من param.json وبناء الحزم وتثبيتها مباشرة على الجهاز."
+      },
+      "ps5-mcp-core": {
+        "role": "مكتبة Rust no_std MCP الأساسية",
+        "phase": "المرحلة 1 — الدورة الذاتية",
+        "summary": "أساس مشترك بلغة Rust no_std لتشغيل خوادم MCP Streamable HTTP (2025-03-26) مباشرة على PS5 مع HTTP/1.1 وJSON-RPC وPIN."
+      }
     },
     "fr": {
-      "ps5launcher": { "role": "Exécution & Cycle de vie", "phase": "Phase 1 — Boucle Autonome", "summary": "Lance, arrête et surveille payloads ELF et titres installés sur PS5 avec PIN, journal d'événements et contrôle MCP." },
-      "ps5-screen-mcp": { "role": "Vision & Audio", "phase": "Phase 1 — Boucle Autonome", "summary": "Captures live sans UI, rafales et enregistrements MP4 (720p à 4K, H.264/HEVC + audio AAC) via libSceAvcap2 sur FW 4.xx–13.xx." },
-      "ps5debug-mcp": { "role": "Débogage Live", "phase": "Phase 1 — Boucle Autonome", "summary": "Connecte les agents IA au débogueur PS5 pour inspecter processus, mémoire, threads et breakpoints en temps réel." },
-      "ps5-input-mcp": { "role": "Contrôle & Automatisation", "phase": "Phase 1 — Boucle Autonome", "summary": "Héberge le serveur MCP Streamable HTTP (/mcp) directement sur la PS5 en Rust no_std (zéro installation PC), avec DualSense Web et /dev/hid." },
-      "ps5-fs-mcp": { "role": "Système de fichiers", "phase": "Phase 2 — Observabilité", "summary": "Accès sécurisé, envoi atomique et lecture de configs, shaders, sauvegardes et logs sur le SSD de la PS5." },
-      "ps5-crash-mcp": { "role": "Analyse de Crashs", "phase": "Phase 2 — Observabilité", "summary": "Collecte les crash dumps et backtraces PS5 avec symbolisation locale via llvm-symbolizer et vos ELFs DWARF." },
-      "ps5-visual-diff-mcp": { "role": "Régression Visuelle", "phase": "Phase 2 — Observabilité", "summary": "Comparaison perceptuelle (SSIM, PSNR, masques HUD) au-dessus de ps5-screen-mcp pour valider Vulkan/RADV et les shaders." },
-      "ps5-perf-mcp": { "role": "Performance & Télémétrie", "phase": "Phase 3 — Télémétrie & Build", "summary": "Télémétrie continue de la RAM directe/flexible, temps de frame et température." },
-      "ps5-log-mcp": { "role": "Logs en Temps Réel", "phase": "Phase 3 — Télémétrie & Build", "summary": "Flux structuré stdout/stderr et klog en tampon circulaire avec filtres PID et regex." },
-      "ps5-pkg-mcp": { "role": "Empaquetage Homebrew", "phase": "Phase 3 — Télémétrie & Build", "summary": "Validation de param.json, packaging reproductible et installation directe sur la console." }
+      "ps5launcher": {
+        "role": "Exécution & Cycle de vie",
+        "phase": "Phase 1 — Boucle Autonome",
+        "summary": "Lance, arrête et surveille payloads ELF et titres installés sur PS5 avec PIN, journal d'événements et contrôle MCP."
+      },
+      "ps5-screen-mcp": {
+        "role": "Vision & Audio",
+        "phase": "Phase 1 — Boucle Autonome",
+        "summary": "Captures live sans UI, rafales et enregistrements MP4 (720p à 4K, H.264/HEVC + audio AAC) via libSceAvcap2 sur FW 4.xx–13.xx."
+      },
+      "ps5debug-mcp": {
+        "role": "Débogage Live",
+        "phase": "Phase 1 — Boucle Autonome",
+        "summary": "Connecte les agents IA au débogueur PS5 pour inspecter processus, mémoire, threads et breakpoints en temps réel."
+      },
+      "ps5-input-mcp": {
+        "role": "Contrôle & Automatisation",
+        "phase": "Phase 1 — Boucle Autonome",
+        "summary": "Héberge le serveur MCP Streamable HTTP (/mcp) directement sur la PS5 en Rust no_std (zéro installation PC), avec DualSense Web et /dev/hid."
+      },
+      "ps5-fs-mcp": {
+        "role": "Système de fichiers",
+        "phase": "Phase 2 — Observabilité",
+        "summary": "Accès sécurisé, envoi atomique et lecture de configs, shaders, sauvegardes et logs sur le SSD de la PS5."
+      },
+      "ps5-crash-mcp": {
+        "role": "Analyse de Crashs",
+        "phase": "Phase 2 — Observabilité",
+        "summary": "Collecte les crash dumps et backtraces PS5 avec symbolisation locale via llvm-symbolizer et vos ELFs DWARF."
+      },
+      "ps5-visual-diff-mcp": {
+        "role": "Régression Visuelle",
+        "phase": "Phase 2 — Observabilité",
+        "summary": "Comparaison perceptuelle (SSIM, PSNR, masques HUD) au-dessus de ps5-screen-mcp pour valider Vulkan/RADV et les shaders."
+      },
+      "ps5-perf-mcp": {
+        "role": "Performance & Télémétrie",
+        "phase": "Phase 3 — Télémétrie & Build",
+        "summary": "Télémétrie continue de la RAM directe/flexible, temps de frame et température."
+      },
+      "ps5-log-mcp": {
+        "role": "Logs en Temps Réel",
+        "phase": "Phase 3 — Télémétrie & Build",
+        "summary": "Flux structuré stdout/stderr et klog en tampon circulaire avec filtres PID et regex."
+      },
+      "ps5-pkg-mcp": {
+        "role": "Empaquetage Homebrew",
+        "phase": "Phase 3 — Télémétrie & Build",
+        "summary": "Validation de param.json, packaging reproductible et installation directe sur la console."
+      },
+      "ps5-mcp-core": {
+        "role": "SDK Base MCP Rust no_std",
+        "phase": "Phase 1 — Boucle Autonome",
+        "summary": "Base réutilisable en Rust no_std pour exécuter des serveurs MCP Streamable HTTP (2025-03-26) directement sur PS5, avec HTTP/1.1, JSON-RPC et PIN."
+      }
     },
     "ja": {
-      "ps5launcher": { "role": "実行・ライフサイクル", "phase": "フェーズ 1 — 自律ループ", "summary": "PIN 認証とイベント履歴を備え、PS5 上の ELF ペイロードやタイトルの起動・停止・プロセス監視を MCP から制御します。" },
-      "ps5-screen-mcp": { "role": "視覚・音声キャプチャ", "phase": "フェーズ 1 — 自律ループ", "summary": "FW 4.xx–13.xx の libSceAvcap2 により、UI なしでライブ撮影・連写・音声付き MP4 録画（720p〜4K、H.264/HEVC）とクロップを実現。" },
-      "ps5debug-mcp": { "role": "リアルタイムデバッグ", "phase": "フェーズ 1 — 自律ループ", "summary": "AI エージェントを PS5 デバッガに直接接続し、プロセス・メモリ・スレッド・ブレークポイントをリアルタイム解析。" },
-      "ps5-input-mcp": { "role": "入力制御・自動化", "phase": "フェーズ 1 — 自律ループ", "summary": "PS5_PayloadSDK 上の no_std Rust で PS5 本体が MCP Streamable HTTP（/mcp）と Web DualSense を直接配信（PC 側インストール不要）。" },
-      "ps5-fs-mcp": { "role": "ファイルシステム", "phase": "フェーズ 2 — 可観測性", "summary": "PS5 SSD 上の設定・シェーダー・セーブ・ログへの安全なアクセス、アトミック転送とハッシュ検証。" },
-      "ps5-crash-mcp": { "role": "クラッシュ解析", "phase": "フェーズ 2 — 可観測性", "summary": "クラッシュダンプとバックトレースを自動収集し、ローカルの DWARF ELF と llvm-symbolizer で原因行を特定。" },
-      "ps5-visual-diff-mcp": { "role": "ビジュアル回帰テスト", "phase": "フェーズ 2 — 可観測性", "summary": "ps5-screen-mcp 上で SSIM・PSNR・HUD マスク比較を行い、Vulkan/RADV や描画品質の回帰を検出。" },
-      "ps5-perf-mcp": { "role": "性能・テレメトリ", "phase": "フェーズ 3 — テレメトリ＆ビルド", "summary": "ダイレクト/フレキシブルメモリ、フレームタイム、温度の軽量テレメトリ収集。" },
-      "ps5-log-mcp": { "role": "リアルタイムログ", "phase": "フェーズ 3 — テレメトリ＆ビルド", "summary": "リングバッファによる stdout/stderr・klog の構造化ストリームと PID/正規表現フィルタ。" },
-      "ps5-pkg-mcp": { "role": "Homebrew パッケージング", "phase": "フェーズ 3 — テレメトリ＆ビルド", "summary": "param.json 検証・再現ビルド・PS5 実機へのワンステップ導入。" }
+      "ps5launcher": {
+        "role": "実行・ライフサイクル",
+        "phase": "フェーズ 1 — 自律ループ",
+        "summary": "PIN 認証とイベント履歴を備え、PS5 上の ELF ペイロードやタイトルの起動・停止・プロセス監視を MCP から制御します。"
+      },
+      "ps5-screen-mcp": {
+        "role": "視覚・音声キャプチャ",
+        "phase": "フェーズ 1 — 自律ループ",
+        "summary": "FW 4.xx–13.xx の libSceAvcap2 により、UI なしでライブ撮影・連写・音声付き MP4 録画（720p〜4K、H.264/HEVC）とクロップを実現。"
+      },
+      "ps5debug-mcp": {
+        "role": "リアルタイムデバッグ",
+        "phase": "フェーズ 1 — 自律ループ",
+        "summary": "AI エージェントを PS5 デバッガに直接接続し、プロセス・メモリ・スレッド・ブレークポイントをリアルタイム解析。"
+      },
+      "ps5-input-mcp": {
+        "role": "入力制御・自動化",
+        "phase": "フェーズ 1 — 自律ループ",
+        "summary": "PS5_PayloadSDK 上の no_std Rust で PS5 本体が MCP Streamable HTTP（/mcp）と Web DualSense を直接配信（PC 側インストール不要）。"
+      },
+      "ps5-fs-mcp": {
+        "role": "ファイルシステム",
+        "phase": "フェーズ 2 — 可観測性",
+        "summary": "PS5 SSD 上の設定・シェーダー・セーブ・ログへの安全なアクセス、アトミック転送とハッシュ検証。"
+      },
+      "ps5-crash-mcp": {
+        "role": "クラッシュ解析",
+        "phase": "フェーズ 2 — 可観測性",
+        "summary": "クラッシュダンプとバックトレースを自動収集し、ローカルの DWARF ELF と llvm-symbolizer で原因行を特定。"
+      },
+      "ps5-visual-diff-mcp": {
+        "role": "ビジュアル回帰テスト",
+        "phase": "フェーズ 2 — 可観測性",
+        "summary": "ps5-screen-mcp 上で SSIM・PSNR・HUD マスク比較を行い、Vulkan/RADV や描画品質の回帰を検出。"
+      },
+      "ps5-perf-mcp": {
+        "role": "性能・テレメトリ",
+        "phase": "フェーズ 3 — テレメトリ＆ビルド",
+        "summary": "ダイレクト/フレキシブルメモリ、フレームタイム、温度の軽量テレメトリ収集。"
+      },
+      "ps5-log-mcp": {
+        "role": "リアルタイムログ",
+        "phase": "フェーズ 3 — テレメトリ＆ビルド",
+        "summary": "リングバッファによる stdout/stderr・klog の構造化ストリームと PID/正規表現フィルタ。"
+      },
+      "ps5-pkg-mcp": {
+        "role": "Homebrew パッケージング",
+        "phase": "フェーズ 3 — テレメトリ＆ビルド",
+        "summary": "param.json 検証・再現ビルド・PS5 実機へのワンステップ導入。"
+      },
+      "ps5-mcp-core": {
+        "role": "共通 Rust no_std MCP SDK",
+        "phase": "フェーズ 1 — 自律ループ",
+        "summary": "PS5 本体でネイティブ MCP Streamable HTTP (2025-03-26) を直接稼働させる再利用可能な no_std Rust 基盤（HTTP/1.1・ゼロ確保 JSON-RPC・PIN 認証）。"
+      }
     },
     "ru": {
-      "ps5launcher": { "role": "Запуск и жизненный цикл", "phase": "Фаза 1 — Автономный цикл", "summary": "Запускает, останавливает и отслеживает ELF-payload и установленные тайтлы на PS5 с PIN-защитой и лентой событий." },
-      "ps5-screen-mcp": { "role": "Зрение и аудио", "phase": "Фаза 1 — Автономный цикл", "summary": "Скриншоты без UI, серии и запись MP4 (720p–4K, H.264/HEVC + AAC) через libSceAvcap2 для FW 4.xx–13.xx с кропом." },
-      "ps5debug-mcp": { "role": "Отладка в реальном времени", "phase": "Фаза 1 — Автономный цикл", "summary": "Подключает ИИ-агентов к отладчику PS5 для инспекции процессов, памяти, потоков, брейкпоинтов и klog." },
-      "ps5-input-mcp": { "role": "Управление и автоматизация", "phase": "Фаза 1 — Автономный цикл", "summary": "Запускает нативный MCP Streamable HTTP сервер (/mcp) прямо на PS5 на no_std Rust (без установки на ПК), плюс Web DualSense и /dev/hid." },
-      "ps5-fs-mcp": { "role": "Файловая система", "phase": "Фаза 2 — Наблюдаемость", "summary": "Безопасный доступ, атомарная загрузка и чтение конфигов, шейдеров, сохранений и логов на SSD PS5." },
-      "ps5-crash-mcp": { "role": "Анализ сбоев", "phase": "Фаза 2 — Наблюдаемость", "summary": "Сбор краш-дампов и бэктрейсов PS5 с локальной символизацией через llvm-symbolizer по DWARF ELF." },
-      "ps5-visual-diff-mcp": { "role": "Визуальная регрессия", "phase": "Фаза 2 — Наблюдаемость", "summary": "Сравнение кадров (SSIM, PSNR, маски HUD) поверх ps5-screen-mcp для проверки графики и Vulkan/RADV." },
-      "ps5-perf-mcp": { "role": "Производительность", "phase": "Фаза 3 — Телеметрия и сборка", "summary": "Телеметрия прямой/гибкой памяти, времени кадра (p50/p95/p99) и температур." },
-      "ps5-log-mcp": { "role": "Логи в реальном времени", "phase": "Фаза 3 — Телеметрия и сборка", "summary": "Структурированный поток stdout/stderr и klog в кольцевом буфере с фильтрами по PID и regex." },
-      "ps5-pkg-mcp": { "role": "Упаковка Homebrew", "phase": "Фаза 3 — Телеметрия и сборка", "summary": "Валидация param.json, воспроизводимая сборка пакетов и установка прямо на консоль." }
+      "ps5launcher": {
+        "role": "Запуск и жизненный цикл",
+        "phase": "Фаза 1 — Автономный цикл",
+        "summary": "Запускает, останавливает и отслеживает ELF-payload и установленные тайтлы на PS5 с PIN-защитой и лентой событий."
+      },
+      "ps5-screen-mcp": {
+        "role": "Зрение и аудио",
+        "phase": "Фаза 1 — Автономный цикл",
+        "summary": "Скриншоты без UI, серии и запись MP4 (720p–4K, H.264/HEVC + AAC) через libSceAvcap2 для FW 4.xx–13.xx с кропом."
+      },
+      "ps5debug-mcp": {
+        "role": "Отладка в реальном времени",
+        "phase": "Фаза 1 — Автономный цикл",
+        "summary": "Подключает ИИ-агентов к отладчику PS5 для инспекции процессов, памяти, потоков, брейкпоинтов и klog."
+      },
+      "ps5-input-mcp": {
+        "role": "Управление и автоматизация",
+        "phase": "Фаза 1 — Автономный цикл",
+        "summary": "Запускает нативный MCP Streamable HTTP сервер (/mcp) прямо на PS5 на no_std Rust (без установки на ПК), плюс Web DualSense и /dev/hid."
+      },
+      "ps5-fs-mcp": {
+        "role": "Файловая система",
+        "phase": "Фаза 2 — Наблюдаемость",
+        "summary": "Безопасный доступ, атомарная загрузка и чтение конфигов, шейдеров, сохранений и логов на SSD PS5."
+      },
+      "ps5-crash-mcp": {
+        "role": "Анализ сбоев",
+        "phase": "Фаза 2 — Наблюдаемость",
+        "summary": "Сбор краш-дампов и бэктрейсов PS5 с локальной символизацией через llvm-symbolizer по DWARF ELF."
+      },
+      "ps5-visual-diff-mcp": {
+        "role": "Визуальная регрессия",
+        "phase": "Фаза 2 — Наблюдаемость",
+        "summary": "Сравнение кадров (SSIM, PSNR, маски HUD) поверх ps5-screen-mcp для проверки графики и Vulkan/RADV."
+      },
+      "ps5-perf-mcp": {
+        "role": "Производительность",
+        "phase": "Фаза 3 — Телеметрия и сборка",
+        "summary": "Телеметрия прямой/гибкой памяти, времени кадра (p50/p95/p99) и температур."
+      },
+      "ps5-log-mcp": {
+        "role": "Логи в реальном времени",
+        "phase": "Фаза 3 — Телеметрия и сборка",
+        "summary": "Структурированный поток stdout/stderr и klog в кольцевом буфере с фильтрами по PID и regex."
+      },
+      "ps5-pkg-mcp": {
+        "role": "Упаковка Homebrew",
+        "phase": "Фаза 3 — Телеметрия и сборка",
+        "summary": "Валидация param.json, воспроизводимая сборка пакетов и установка прямо на консоль."
+      },
+      "ps5-mcp-core": {
+        "role": "Общий Rust no_std MCP SDK",
+        "phase": "Фаза 1 — Автономный цикл",
+        "summary": "Переиспользуемая библиотека no_std Rust для запуска нативных серверов MCP Streamable HTTP (2025-03-26) прямо на PS5 с HTTP/1.1, JSON-RPC и PIN."
+      }
     }
   }
 }

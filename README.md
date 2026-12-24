@@ -27,10 +27,11 @@
 
 | Projeto | Domínio | Stack | Versão | Status | Repositório |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ps5launcher** | Ciclo de vida de títulos e payloads (deploy, start, stop, eventos) | C + Python MCP | `v0.1.x` | ✅ Disponível | [renan-marcel/ps5launcher](https://github.com/renan-marcel/ps5launcher) |
+| **ps5-mcp-core** | Biblioteca base compartilhada: motor MCP Streamable HTTP (`2025-03-26`), HTTP/1.1, JSON-RPC, PIN + lockout e runtime PS5 | **Rust `no_std`** (`PS5_PayloadSDK`) | `v0.1.0` | ✅ Disponível | [renan-marcel/ps5-mcp-core](https://github.com/renan-marcel/ps5-mcp-core) |
+| **ps5launcher** | Ciclo de vida de títulos e payloads com **MCP Streamable HTTP nativo no PS5 (`/mcp`)** + página web | **C + Rust** (`ps5-mcp-core`) | `v0.3.0` | ✅ Disponível | [renan-marcel/ps5launcher](https://github.com/renan-marcel/ps5launcher) |
 | **ps5-screen-mcp** | Screenshots live, burst, gravação MP4 (720p–4K, H.264/HEVC + áudio), crop e inspeção temporal | C (`libSceAvcap2`) + Python MCP | `v0.3.0` | ✅ Disponível | [renan-marcel/ps5-screen-mcp](https://github.com/renan-marcel/ps5-screen-mcp) |
 | **ps5debug-mcp** | Debug em tempo real: processos, registradores, memória, breakpoints e símbolos | C + Python MCP | `v0.1.x` | ✅ Disponível | [renan-marcel/ps5debug-mcp](https://github.com/renan-marcel/ps5debug-mcp) |
-| **ps5-input-mcp** | **Servidor MCP Streamable HTTP rodando direto no PS5** (`/mcp`) + DualSense Web (`/`) via `/dev/hid` (zero instalação no PC) | **Rust `no_std`** (`PS5_PayloadSDK`) | `v0.3.1` | ✅ Disponível | [renan-marcel/ps5-input-mcp](https://github.com/renan-marcel/ps5-input-mcp) |
+| **ps5-input-mcp** | **Servidor MCP Streamable HTTP rodando direto no PS5** (`/mcp`) + DualSense Web (`/`) via `/dev/hid` (zero instalação no PC) | **Rust `no_std`** (`ps5-mcp-core` + `PS5_PayloadSDK`) | `v0.4.0` | ✅ Disponível | [renan-marcel/ps5-input-mcp](https://github.com/renan-marcel/ps5-input-mcp) |
 | **ps5-fs-mcp** | Sistema de arquivos do console (logs, shaders, saves, configs, diff e tail) | Rust (`PS5_PayloadSDK`) | — | 🗺️ Planejado | *Em breve* |
 | **ps5-crash-mcp** | Triagem automática de crashes, dumps, callstacks e simbolização com `addr2line`/`llvm-symbolizer` | Rust | — | 🗺️ Planejado | *Em breve* |
 | **ps5-visual-diff-mcp** | Regressão visual (SSIM / perceptual diff / golden screenshots) sobre `ps5-screen-mcp` | Rust / Python | — | 🗺️ Planejado | *Em breve* |

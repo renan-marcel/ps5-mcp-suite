@@ -6,21 +6,39 @@
   "sdkUrl": "https://github.com/renan-marcel/PS5_PayloadSDK",
   "projects": [
     {
+      "id": "ps5-mcp-core",
+      "name": "ps5-mcp-core",
+      "role": "SDK Base MCP em Rust no_std",
+      "phase": "Fase 1 — Loop Autônomo",
+      "status": "shipped",
+      "version": "v0.1.0",
+      "language": "Rust no_std (PS5_PayloadSDK)",
+      "port": "Biblioteca compartilhada",
+      "repo": "https://github.com/renan-marcel/ps5-mcp-core",
+      "summary": "Fundação reutilizável em Rust no_std para rodar servidores MCP Streamable HTTP (2025-03-26) diretamente no PS5, com HTTP/1.1, JSON-RPC zero-allocation, PIN + lockout 30s e suporte a TextContent e ImageContent.",
+      "highlights": [
+        "Motor MCP Streamable HTTP 2025-03-26 em Rust no_std (0 deps)",
+        "Runtime PS5 com PIN, toast TV, --quiet e proteção anti-preconnect",
+        "Suporte nativo a TextContent e ImageContent Base64 zero-copy",
+        "Base compartilhada de ps5-input-mcp e ps5launcher"
+      ]
+    },
+    {
       "id": "ps5launcher",
       "name": "ps5launcher",
       "role": "Execução & Ciclo de Vida",
       "phase": "Fase 1 — Loop Autônomo",
       "status": "shipped",
-      "version": "v0.1.x",
-      "language": "C + Python",
-      "port": "9021 / daemon",
+      "version": "v0.3.0",
+      "language": "C + Rust (ps5-mcp-core)",
+      "port": "8744 (/mcp + Web UI)",
       "repo": "https://github.com/renan-marcel/ps5launcher",
-      "summary": "Inicia, encerra e monitora payloads ELF e títulos instalados no PS5, com autenticação por PIN, eventos recentes e controle completo via MCP.",
+      "summary": "Inicia, encerra e monitora payloads ELF e títulos no PS5 com servidor MCP Streamable HTTP nativo direto no console (Rust ps5-mcp-core, zero instalação no PC) + interface web.",
       "highlights": [
-        "Upload e execução de payloads nativos",
-        "Start / stop de títulos por Title ID",
-        "Listagem de processos e stream de eventos",
-        "PIN de 6 dígitos com lockout de 30s"
+        "MCP Streamable HTTP nativo no PS5 em http://<ip>:8744/mcp",
+        "Start / stop de títulos e payloads + upload ELF pela web",
+        "Listagem de processos e stream de eventos recentes",
+        "PIN de 6 dígitos com lockout separado para /mcp e web"
       ]
     },
     {
@@ -65,8 +83,8 @@
       "role": "Controle & Automação",
       "phase": "Fase 1 — Loop Autônomo",
       "status": "shipped",
-      "version": "v0.3.1",
-      "language": "Rust no_std no PS5 (MCP Streamable HTTP nativo)",
+      "version": "v0.4.0",
+      "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
       "port": "9096 (/mcp + Web UI + TCP)",
       "repo": "https://github.com/renan-marcel/ps5-input-mcp",
       "summary": "O próprio PS5 roda o servidor MCP Streamable HTTP (/mcp) em Rust no_std sobre PS5_PayloadSDK — zero instalação no PC — além de DualSense Web no navegador e injeção direta via /dev/hid.",

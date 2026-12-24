@@ -4,14 +4,15 @@ Este documento organiza a evolução da suíte de ferramentas MCP para desenvolv
 
 ---
 
-## Fase 1 — Fundação do Loop Autônomo (Concluída ✅)
+## Fase 1 — Fundação do Loop Autônomo & MCP Nativo no PS5 (Concluída ✅)
 
-Os quatro pilares que permitem a um agente de IA **executar**, **enxergar**, **depurar** e **controlar** um jogo no PS5 sem intervenção manual:
+A base compartilhada em Rust + os quatro pilares que permitem a um agente de IA **executar**, **enxergar**, **depurar** e **controlar** um jogo no PS5 sem intervenção manual:
 
-1. **`ps5launcher`** — Deploy de payloads ELF, controle de títulos (`start`/`stop`), listagem de processos e stream de eventos.
-2. **`ps5-screen-mcp`** (`v0.3.0`) — Captura live sem UI via `libSceAvcap2` (FW 4.xx–13.xx), screenshots, crop, burst, gravação assíncrona MP4 (720p/1080p/1440p/4K, H.264/HEVC + áudio AAC), inspeção temporal e multi-console opcional.
-3. **`ps5debug-mcp`** — Leitura/escrita de memória, inspeção de threads, registradores e breakpoints em tempo real.
-4. **`ps5-input-mcp`** (`v0.1.0`, **100% Rust sobre `PS5_PayloadSDK`**) — Controle DualSense virtual nativo via `/dev/hid` sem janela de seleção de usuário, suportando botões, combos, analógicos, gatilhos, touchpad multi-touch, sensores de movimento e macros determinísticas.
+0. **`ps5-mcp-core`** (`v0.1.0`, **Rust `#![no_std]` sobre `PS5_PayloadSDK`**) — Motor compartilhado de **MCP Streamable HTTP (`2025-03-26`)**, HTTP/1.1, JSON-RPC zero-allocation, `AuthGuard` (PIN + lockout 30s) e runtime de daemon PS5 usado por `ps5-input-mcp`, `ps5launcher` e todos os novos MCPs da suíte.
+1. **`ps5launcher`** (`v0.3.0`, **C + Rust `ps5-mcp-core`**) — Agora serve **MCP Streamable HTTP nativo direto no PS5 (`http://<ip>:8744/mcp`)** sem instalar Python no PC, mantendo a página web, controle de títulos (`start`/`stop`), payloads, processos e eventos.
+2. **`ps5-screen-mcp`** (`v0.3.0`) — Captura live sem UI via `libSceAvcap2` (FW 4.xx–13.xx), screenshots, crop, burst, gravação assíncrona MP4 (720p/1080p/1440p/4K, H.264/HEVC + áudio AAC), inspeção temporal e multi-console opcional. *(Próximo alvo de migração para `ps5-mcp-core` + `ImageContent` direto no PS5.)*
+3. **`ps5debug-mcp`** — Leitura/escrita de memória, inspeção de threads, registradores e breakpoints em tempo real. *(Próximo alvo para daemon Rust `ps5-mcp-core` + `iced-x86` direto no console.)*
+4. **`ps5-input-mcp`** (`v0.4.0`, **100% Rust sobre `ps5-mcp-core` + `PS5_PayloadSDK`**) — Servidor MCP Streamable HTTP nativo no PS5 (`http://<ip>:9096/mcp`) + Controle DualSense Web (`/`) + injeção `/dev/hid` sem popup de usuário.
 
 ---
 
