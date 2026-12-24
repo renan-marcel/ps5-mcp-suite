@@ -16,24 +16,23 @@ A base compartilhada em Rust + os quatro pilares que permitem a um agente de IA 
 
 ---
 
-## Fase 2 — Observabilidade, Arquivos e Regressão Visual (Próxima)
+## Fase 2 — Observabilidade, Arquivos e Regressão Visual (Em andamento — 2/3 concluídos ✅)
 
-5. **`ps5-fs-mcp`** *(Prioridade Alta)*
+5. **`ps5-fs-mcp`** *(Próximo)*
    - Listagem, leitura segura, upload atômico, checksums e busca em diretórios de dados (`/data`, `/user/temp`, pastas de saves e logs de homebrew).
    - Permite que a IA edite configs/shaders, envie assets incrementais e leia logs gerados pelo próprio título sem FTP manual.
-6. **`ps5-crash-mcp`** *(Prioridade Alta)*
-   - Coleta automática de relatórios de crash, endereços de falha e backtraces, integrando simbolização local com os `.elf`/`.dbg` compilados na máquina do desenvolvedor (`llvm-symbolizer`).
-   - Fecha o ciclo *"rodou -> crashou -> IA identifica arquivo e linha exatos -> corrige -> recompila"*.
-7. **`ps5-visual-diff-mcp`** *(Prioridade Média)*
-   - Comparação de frames contra *golden images* (SSIM, PSNR, diff de pixels com máscara de região/HUD e mapa de calor).
-   - Ideal para validar regressões em renderizadores Vulkan/RADV, shaders e interfaces.
+6. **`ps5-crash-mcp`** (`v0.1.0`, **100% Rust — `ps5-crashd.elf` + `ps5-crash-symbolizer`**) ✅
+   - Servidor MCP Streamable HTTP nativo no PS5 (`http://<ip>:9098/mcp` + Web Crash Viewer `/`) varrendo `/data/crash`, `/user/temp`, `/data/ps5-crash-mcp` e `/data/ps5launcher` + tail não-bloqueante de `/dev/klog` e extração de sinais/registradores/endereços com rebase ASLR.
+   - Companion host puro em Rust (`ps5-crash-symbolizer`, CLI + MCP) resolvendo endereços contra ELFs DWARF locais via `llvm-symbolizer` / `addr2line`.
+7. **`ps5-visual-diff-mcp`** (`v0.1.0`, **100% Rust puro — Streamable HTTP `:8797` + Web UI + stdio**) ✅
+   - Comparação de frames contra *golden images* (PSNR, SSIM 8x8 em luminância, `changed_bbox`, HUD `ignore_rects`), detector de flicker/black-frames em bursts, estatísticas RGB/luma por região e mapas de calor PNG retornados diretamente como MCP `ImageContent`.
 
 ---
 
-## Fase 3 — Performance, Logs em Tempo Real e Empacotamento
+## Fase 3 — Performance, Logs em Tempo Real e Empacotamento (Em andamento — 1/3 concluído ✅)
 
-8. **`ps5-perf-mcp`**
-   - Coleta leve de métricas via `PS5_PayloadSDK` (`ps5_memory_info_query`: RAM direta/flexível, picos de alocação), contadores de frame time, temperatura e estatísticas de GPU/present.
+8. **`ps5-perf-mcp`** (`v0.1.0`, **100% Rust `no_std` — `ps5-perfd.elf` `:9099`**) ✅
+   - Servidor MCP Streamable HTTP nativo no PS5 (`http://<ip>:9099/mcp`) + Web Dashboard (`/`) com RAM direta/flexível (`ps5_memory_info_query`), temperatura CPU/SoC, top processos por RSS (`sysctl KERN_PROC_PROC`), ring buffer de 64 amostras e diff de baseline com alerta de memory leak.
 9. **`ps5-log-mcp`**
    - Captura em tempo real de `stdout`/`stderr`, klog e canais de debug com ring-buffer e filtragem por PID/título para diagnóstico imediato pelo agente.
 10. **`ps5-pkg-mcp`**

@@ -603,34 +603,34 @@
       "ps5-crash-mcp": {
         "role": "Crash Triage",
         "phase": "Phase 2 — Observability",
-        "summary": "Collects PS5 crash dumps, fault addresses, and backtraces, symbolizing them locally against DWARF ELFs with llvm-symbolizer.",
+        "summary": "Native no_std Rust MCP server on PS5 (ps5-crashd.elf, :9098) scanning crash dumps and non-blocking /dev/klog + pure-Rust host DWARF symbolizer (llvm-symbolizer / addr2line).",
         "highlights": [
-          "Automatic crash dump and backtrace collection",
-          "Local symbolization via llvm-symbolizer / addr2line",
-          "Direct file-and-line source correlation",
-          "Regression tracking across builds"
+          "Native MCP Streamable HTTP on PS5 (http://<ip>:9098/mcp) + Web Crash Viewer",
+          "Safe crash report reads (/data/crash, /user/temp) & non-blocking /dev/klog tail",
+          "Signal, register (rip/rsp/rbp) & hex address extractor with ASLR rebasing",
+          "Pure-Rust host companion (ps5-crash-symbolizer) for Windows/Linux DWARF lookup"
         ]
       },
       "ps5-visual-diff-mcp": {
         "role": "Visual Regression",
         "phase": "Phase 2 — Observability",
-        "summary": "Perceptual diff engine (SSIM, PSNR, HUD masks, golden images) layered over ps5-screen-mcp to validate graphics and Vulkan/RADV.",
+        "summary": "100% pure-Rust visual regression MCP server (PSNR, windowed 8x8 SSIM, HUD ignore_rects, burst flicker detection, golden baselines) returning PNG diff heatmaps as MCP ImageContent.",
         "highlights": [
-          "Perceptual SSIM scoring and diff heatmaps",
-          "Region masks to ignore FPS counters/clocks",
-          "Versioned golden image suites per scene",
-          "Automatic flicker and artifact detection in bursts"
+          "Single native Rust binary (Windows/Linux), Streamable HTTP + Web UI + stdio",
+          "PSNR, 8x8 luminance SSIM, exact changed_bbox & HUD ignore_rects masking",
+          "Returns PNG diff heatmaps directly as MCP ImageContent + JSON metrics",
+          "Golden baseline library & burst black-frame / flicker detector"
         ]
       },
       "ps5-perf-mcp": {
         "role": "Performance & Telemetry",
         "phase": "Phase 3 — Telemetry & Build",
-        "summary": "Lightweight telemetry of direct/flexible RAM (ps5_memory_info_query), frame time percentiles, temperatures, and GPU bottlenecks.",
+        "summary": "Native no_std Rust MCP server on PS5 (ps5-perfd.elf, :9099) streaming direct/flexible RAM, CPU/SoC temperatures, top RSS processes, 64-sample ring history, and memory leak diffs.",
         "highlights": [
-          "Real-time direct/flexible RAM and peak allocations",
-          "Frame time sampling (p50 / p95 / p99) and stutters",
-          "Automated memory leak alerts across scenes",
-          "JSON export for commit-to-commit benchmarks"
+          "Native MCP Streamable HTTP on PS5 (http://<ip>:9099/mcp) + Web Dashboard",
+          "Live direct/flexible RAM (ps5_memory_info_query) & CPU/SoC temperatures",
+          "Top processes by RSS via sysctl KERN_PROC_PROC with streaming JSON output",
+          "64-sample ring buffer & baseline memory leak diff alerts"
         ]
       },
       "ps5-log-mcp": {
@@ -663,7 +663,7 @@
           "Zero-dep no_std Rust MCP Streamable HTTP 2025-03-26 engine",
           "PS5 daemon runtime with PIN, TV toast, --quiet, and anti-preconnect",
           "Native TextContent and zero-copy Base64 ImageContent support",
-          "Shared foundation powering ps5-input-mcp and ps5launcher"
+          "Shared foundation powering ps5-input-mcp, ps5launcher, ps5-perf-mcp, ps5-visual-diff-mcp & ps5-crash-mcp"
         ]
       }
     },

@@ -33,9 +33,9 @@
 | **ps5debug-mcp** | Debug em tempo real: processos, registradores, memória, breakpoints e símbolos | C + Python MCP | `v0.1.x` | ✅ Disponível | [renan-marcel/ps5debug-mcp](https://github.com/renan-marcel/ps5debug-mcp) |
 | **ps5-input-mcp** | **Servidor MCP Streamable HTTP rodando direto no PS5** (`/mcp`) + DualSense Web (`/`) via `/dev/hid` (zero instalação no PC) | **Rust `no_std`** (`ps5-mcp-core` + `PS5_PayloadSDK`) | `v0.4.0` | ✅ Disponível | [renan-marcel/ps5-input-mcp](https://github.com/renan-marcel/ps5-input-mcp) |
 | **ps5-fs-mcp** | Sistema de arquivos do console (logs, shaders, saves, configs, diff e tail) | Rust (`PS5_PayloadSDK`) | — | 🗺️ Planejado | *Em breve* |
-| **ps5-crash-mcp** | Triagem automática de crashes, dumps, callstacks e simbolização com `addr2line`/`llvm-symbolizer` | Rust | — | 🗺️ Planejado | *Em breve* |
-| **ps5-visual-diff-mcp** | Regressão visual (SSIM / perceptual diff / golden screenshots) sobre `ps5-screen-mcp` | Rust / Python | — | 🗺️ Planejado | *Em breve* |
-| **ps5-perf-mcp** | Telemetria de frame time, FPS, uso de RAM direta/flexível, temperatura e GPU/RADV | Rust (`PS5_PayloadSDK`) | — | 🗺️ Planejado | *Em breve* |
+| **ps5-crash-mcp** | **MCP nativo no PS5 (`ps5-crashd.elf`, `:9098`)** para dumps + `/dev/klog` não-bloqueante + simbolizador DWARF local em Rust (`ps5-crash-symbolizer`) | **Rust `no_std`** (`ps5-mcp-core`) + Host Rust | `v0.1.0` | ✅ Disponível | [renan-marcel/ps5-crash-mcp](https://github.com/renan-marcel/ps5-crash-mcp) |
+| **ps5-visual-diff-mcp** | Motor 100% Rust de regressão visual (PSNR, SSIM 8x8, `ignore_rects`, flicker em bursts, golden suite e heatmaps PNG em `ImageContent`) | **Rust puro** (`ps5-mcp-core` + `image`) | `v0.1.0` | ✅ Disponível | [renan-marcel/ps5-visual-diff-mcp](https://github.com/renan-marcel/ps5-visual-diff-mcp) |
+| **ps5-perf-mcp** | **MCP nativo no PS5 (`ps5-perfd.elf`, `:9099`)** + Web Dashboard com RAM direta/flexível, temperatura CPU/SoC, top processos RSS e detector de leaks | **Rust `no_std`** (`ps5-mcp-core` + `PS5_PayloadSDK`) | `v0.1.0` | ✅ Disponível | [renan-marcel/ps5-perf-mcp](https://github.com/renan-marcel/ps5-perf-mcp) |
 | **ps5-log-mcp** | Stream estruturado de logs (`stdout`/`stderr`, klog, syslog e filtros por título) | Rust | — | 🗺️ Planejado | *Em breve* |
 | **ps5-pkg-mcp** | Empacotamento, validação de manifesto (`param.json`), assinatura e instalação de homebrew `.pkg` | Rust | — | 🗺️ Planejado | *Em breve* |
 

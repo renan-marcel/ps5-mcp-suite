@@ -20,7 +20,7 @@
         "Motor MCP Streamable HTTP 2025-03-26 em Rust no_std (0 deps)",
         "Runtime PS5 com PIN, toast TV, --quiet e proteção anti-preconnect",
         "Suporte nativo a TextContent e ImageContent Base64 zero-copy",
-        "Base compartilhada de ps5-input-mcp e ps5launcher"
+        "Base compartilhada de ps5-input-mcp, ps5launcher, ps5-perf-mcp, ps5-visual-diff-mcp e ps5-crash-mcp"
       ]
     },
     {
@@ -118,17 +118,17 @@
       "name": "ps5-crash-mcp",
       "role": "Triagem de Crashes",
       "phase": "Fase 2 — Observabilidade",
-      "status": "planned",
-      "version": "Planejado",
-      "language": "Rust",
-      "port": "9098",
-      "repo": null,
-      "summary": "Captura relatórios de crash, endereços e registradores do PS5 e simboliza automaticamente contra os ELFs com DWARF na máquina local.",
+      "status": "shipped",
+      "version": "v0.1.0",
+      "language": "Rust no_std (ps5-mcp-core) + Host Rust Symbolizer",
+      "port": "9098 (/mcp + Web UI) + 8798",
+      "repo": "https://github.com/renan-marcel/ps5-crash-mcp",
+      "summary": "Servidor MCP Streamable HTTP nativo no PS5 (ps5-crashd.elf) para varrer dumps e /dev/klog em modo não-bloqueante + simbolizador DWARF local em Rust (llvm-symbolizer / addr2line).",
       "highlights": [
-        "Coleta automática de crash dumps e backtraces",
-        "Simbolização local com llvm-symbolizer / addr2line",
-        "Correlação direta com código-fonte e linha exata da falha",
-        "Histórico comparativo entre builds"
+        "MCP Streamable HTTP nativo no PS5 (http://<ip>:9098/mcp) + Crash Viewer Web",
+        "Leitura segura de dumps (/data/crash, /user/temp) e tail não-bloqueante de /dev/klog",
+        "Extração de sinais, registradores (rip/rsp/rbp) e endereços com rebase ASLR",
+        "Companion puro em Rust (ps5-crash-symbolizer) para Windows/Linux via DWARF"
       ]
     },
     {
@@ -136,17 +136,17 @@
       "name": "ps5-visual-diff-mcp",
       "role": "Regressão Visual",
       "phase": "Fase 2 — Observabilidade",
-      "status": "planned",
-      "version": "Planejado",
-      "language": "Rust / Python",
-      "port": "Host (local)",
-      "repo": null,
-      "summary": "Motor de regressão visual com SSIM, PSNR, máscaras de HUD e golden screenshots integrado ao ps5-screen-mcp para validar gráficos e Vulkan/RADV.",
+      "status": "shipped",
+      "version": "v0.1.0",
+      "language": "Rust puro (ps5-mcp-core + image)",
+      "port": "8797 (/mcp + Web UI + stdio)",
+      "repo": "https://github.com/renan-marcel/ps5-visual-diff-mcp",
+      "summary": "Motor 100% Rust de regressão visual (PSNR, SSIM 8x8, máscaras HUD ignore_rects, detecção de flicker em bursts e suíte de golden frames) retornando mapas de calor PNG via MCP ImageContent.",
       "highlights": [
-        "Comparação perceptual (SSIM) e mapa de calor de diferenças",
-        "Máscaras de região para ignorar contadores de FPS/relógio",
-        "Suítes de golden images versionadas por cena",
-        "Detecção automática de flicker e artefatos em bursts"
+        "Binário único em Rust (Windows/Linux), Streamable HTTP + Web UI + stdio",
+        "PSNR, SSIM 8x8 em luminância, bbox exato de regressão e máscaras ignore_rects",
+        "Retorna heatmap PNG direto como MCP ImageContent junto das métricas JSON",
+        "Biblioteca versionada de golden baselines e detector de black-frame/flicker"
       ]
     },
     {
@@ -154,17 +154,17 @@
       "name": "ps5-perf-mcp",
       "role": "Performance & Telemetria",
       "phase": "Fase 3 — Telemetria & Build",
-      "status": "planned",
-      "version": "Planejado",
-      "language": "Rust (PS5_PayloadSDK)",
-      "port": "9099",
-      "repo": null,
-      "summary": "Telemetria contínua de memória direta/flexível (ps5_memory_info_query), frame time, temperatura e gargalos durante sessões de teste.",
+      "status": "shipped",
+      "version": "v0.1.0",
+      "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
+      "port": "9099 (/mcp + Web Dashboard)",
+      "repo": "https://github.com/renan-marcel/ps5-perf-mcp",
+      "summary": "Payload Rust no_std nativo no PS5 (ps5-perfd.elf) servindo MCP Streamable HTTP com telemetria de RAM direta/flexível, temperatura CPU/SoC, top processos RSS, ring buffer e detector de leaks.",
       "highlights": [
-        "Uso de RAM direta, flexível e picos de alocação em tempo real",
-        "Amostragem de frame time (p50 / p95 / p99) e stutters",
-        "Alertas automáticos de vazamento de memória entre cenas",
-        "Exportação JSON para comparação entre commits"
+        "MCP Streamable HTTP nativo no PS5 (http://<ip>:9099/mcp) + Dashboard Web",
+        "RAM direta/flexível via ps5_memory_info_query + temperatura CPU/SoC",
+        "Top processos por RSS via sysctl KERN_PROC_PROC + streaming JSON sem truncar",
+        "Ring buffer de 64 amostras e diff de baseline com alerta automático de memory leak"
       ]
     },
     {
