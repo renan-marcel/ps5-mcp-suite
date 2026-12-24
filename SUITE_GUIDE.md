@@ -19,11 +19,12 @@ A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilh
 ┌─────────────────────────────────────────┐     ┌───────────────────────────────────────────┐
 │  PS5 — Payloads Nativos (.elf)          │     │  PC Host — Processamento & Build          │
 │  • ps5launcher      (:8744 /mcp + Web)  │     │  • ps5-screen-mcp      (PC <-> :9095 PS5) │
-│  • ps5-input-mcp    (:9096 /mcp + Web)  │     │  • ps5debug-mcp        (PC <-> ps5debug)  │
-│  • ps5-fs-mcp       (:9097 /mcp + Web)  │     │  • ps5-visual-diff-mcp (:8797 /mcp + Web) │
-│  • ps5-perf-mcp     (:9099 /mcp + Web)  │     │  • ps5-crash-symbolizer(:8798 /mcp + CLI) │
-│  • ps5-log-mcp      (:9100 /mcp + Web)  │     │  • ps5-pkg-mcp         (:8799 /mcp + Web) │
-│    ↳ dono único /dev/klog + crashes     │     └───────────────────────────────────────────┘
+│  • ps5debug-mcp     (:9094 /mcp + :2159)│     │  • ps5debug-dwarf-mcp  (:8794 /mcp DWARF) │
+│  • ps5-input-mcp    (:9096 /mcp + Web)  │     │  • ps5-visual-diff-mcp (:8797 /mcp + Web) │
+│  • ps5-fs-mcp       (:9097 /mcp + Web)  │     │  • ps5-crash-symbolizer(:8798 /mcp + CLI) │
+│  • ps5-perf-mcp     (:9099 /mcp + Web)  │     │  • ps5-pkg-mcp         (:8799 /mcp + Web) │
+│  • ps5-log-mcp      (:9100 /mcp + Web)  │     └───────────────────────────────────────────┘
+│    ↳ dono único /dev/klog + crashes     │
 └─────────────────────────────────────────┘
 ```
 
@@ -36,7 +37,7 @@ A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilh
 | 0 | **`ps5-mcp-core`** | SDK Base MCP | Rust `no_std` | Biblioteca | — | `v0.1.0` | [renan-marcel/ps5-mcp-core](https://github.com/renan-marcel/ps5-mcp-core) |
 | 1 | **`ps5launcher`** | Execução & Ciclo de Vida | C + Rust (`ps5-mcp-core`) | PS5 (`.elf`) | `:8744/mcp` + Web `/` | `v0.3.0` | [renan-marcel/ps5launcher](https://github.com/renan-marcel/ps5launcher) |
 | 2 | **`ps5-screen-mcp`** | Visão & Áudio | C (`libSceAvcap2`) + Python | PS5 (`.elf`) + PC | `:9095` (TCP) / MCP | `v0.3.0` | [renan-marcel/ps5-screen-mcp](https://github.com/renan-marcel/ps5-screen-mcp) |
-| 3 | **`ps5debug-mcp`** | Debug em Tempo Real | Python + `ps5debug-NG` | PC <-> PS5 | `:744 / :755 / :3232` | `v0.1.x` | [renan-marcel/ps5debug-mcp](https://github.com/renan-marcel/ps5debug-mcp) |
+| 3 | **`ps5debug-mcp`** | Debug em Tempo Real + GDBServer | Rust `no_std` (`ps5-mcp-core`) + Host DWARF | PS5 (`.elf`) + PC opcional | `:9094/mcp` + `:2159` GDB + `:8794` DWARF | `v0.2.0` | [renan-marcel/ps5debug-mcp](https://github.com/renan-marcel/ps5debug-mcp) |
 | 4 | **`ps5-input-mcp`** | Controle & Automação | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9096/mcp` + Web `/` | `v0.4.0` | [renan-marcel/ps5-input-mcp](https://github.com/renan-marcel/ps5-input-mcp) |
 | 5 | **`ps5-fs-mcp`** | Sistema de Arquivos | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9097/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-fs-mcp](https://github.com/renan-marcel/ps5-fs-mcp) |
 | 6 | **`ps5-crash-mcp`** | Simbolizador DWARF & Legacy Crash | Rust puro (`ps5-crash-symbolizer`) + `ps5-crashd` *(deprecated)* | PC (`.exe` / Linux) | `:8798/mcp` + CLI *(PS5 migrado p/ `:9100`)* | `v0.2.0` | [renan-marcel/ps5-crash-mcp](https://github.com/renan-marcel/ps5-crash-mcp) |
@@ -52,7 +53,7 @@ A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilh
 ### 0. `ps5-mcp-core` — Fundação Compartilhada em Rust `no_std`
 - **Repositório:** https://github.com/renan-marcel/ps5-mcp-core (`v0.1.0`)
 - **O que faz:** É a biblioteca compartilhada sem dependências externas que permite rodar servidores **MCP Streamable HTTP (`2025-03-26`)** diretamente dentro do PS5. Fornece parser HTTP/1.1, JSON-RPC 2.0 sem alocação dinâmica (*zero-heap*), autenticação por PIN de 6 dígitos com lockout de 30s após 5 erros, proteção contra *preconnect* de navegadores, toasts na TV, suporte a `--quiet` e envio de `TextContent` e `ImageContent`.
-- **Usado por:** `ps5-input-mcp`, `ps5launcher`, `ps5-fs-mcp`, `ps5-crash-mcp`, `ps5-perf-mcp`, `ps5-log-mcp`, `ps5-visual-diff-mcp` e `ps5-pkg-mcp`.
+- **Usado por:** `ps5-input-mcp`, `ps5launcher`, `ps5debug-mcp`, `ps5-fs-mcp`, `ps5-crash-mcp`, `ps5-perf-mcp`, `ps5-log-mcp`, `ps5-visual-diff-mcp` e `ps5-pkg-mcp`.
 
 ---
 
@@ -72,11 +73,11 @@ A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilh
 
 ---
 
-### 3. `ps5debug-mcp` — Depuração de Memória, Threads e Breakpoints em Tempo Real
-- **Repositório:** https://github.com/renan-marcel/ps5debug-mcp (`v0.1.x`)
-- **Arquitetura:** Servidor MCP Python zero-dependências conectado ao payload `ps5debug-NG` no console (`:744` / `:755` / `:3232`).
-- **O que faz:** Conecta agentes de IA ao debugger do PS5 para listar processos e mapas de memória (`PROC_MAPS`), traduzir endereços entre Binary Ninja/ELF e endereços live com ASLR, ler/escrever memória tipada, buscar padrões AOB, desmontar código (Zydis), configurar breakpoints de software/hardware watchpoints, inspecionar registradores e percorrer a pilha de chamadas.
-- **Principais Tools MCP:** `ps5_resolve_address`, `ps5_read_memory`, `ps5_write_memory`, `ps5_aob_scan`, `ps5_disasm_region`, `ps5_debug_attach`, `ps5_debug_read_stack`.
+### 3. `ps5debug-mcp` — Debugger Standalone em Rust + GDBServer (`:2159`) + DWARF
+- **Repositório:** https://github.com/renan-marcel/ps5debug-mcp (`v0.2.0`)
+- **Endpoint no PS5:** `http://IP_DO_PS5:9094/mcp` · **Web UI:** `http://IP_DO_PS5:9094/` · **GDBServer RSP:** `IP_DO_PS5:2159` · **Host DWARF (opcional):** `http://127.0.0.1:8794/mcp`
+- **O que faz:** Payload Rust `#![no_std]` 100% standalone (`ps5debugd.elf`, zero `ps5debug-NG`, zero injeção em `SceShellCore`, zero abertura de `/dev/klog`) com 25 tools MCP + **GDBServer RSP embutido** para conectar `gdb`/`lldb`/VS Code/IDA/Binary Ninja/Ghidra direto no PS5. Suporta disassembly x86-64 ao vivo (`yaxpeax-x86`), breakpoints condicionais (`0xCC`), data watchpoints de hardware (`DR0–DR3`), tracepoints não-bloqueantes em ring buffer BSS, Memory Inspector (hexdump, tipado, pointer-chain, AOB, snapshots & diff), Register Inspector (GP + RFLAGS decodificado + diff + `DR` + `FPU/XMM`), Crash Dumps automáticos e depuração source-level via `ps5debug-dwarf-mcp`.
+- **Principais Tools MCP:** `ps5_debug_status`, `ps5_debug_foreground_app`, `ps5_debug_proc_maps`, `ps5_debug_read_memory`, `ps5_debug_write_memory`, `ps5_debug_pointer_chain`, `ps5_debug_scan_aob`, `ps5_debug_mem_snapshot`, `ps5_debug_disassemble`, `ps5_debug_attach`, `ps5_debug_control`, `ps5_debug_registers`, `ps5_debug_set_breakpoint`, `ps5_debug_set_watchpoint`, `ps5_debug_tracepoints`, `ps5_debug_crash_dump`, `ps5_debug_gdb_server`.
 
 ---
 
