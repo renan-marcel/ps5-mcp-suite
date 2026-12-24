@@ -49,7 +49,7 @@ Todos os servidores da suíte seguem um conjunto consistente de garantias de seg
 - **Multi-console opcional e parametrizado** (`PS5_TARGETS` / `PS5_TARGETS_FILE`), mantendo o modo simples (`PS5_HOST` + PIN) por padrão.
 - **Builds reprodutíveis em Docker + GitHub Actions** com verificação automática de versão e `SHA256SUMS` nas releases.
 
-Veja o plano detalhado em [ROADMAP.md](ROADMAP.md).
+Veja o plano detalhado em [ROADMAP.md](ROADMAP.md) e o guia completo com explicação de todas as 11 ferramentas em [SUITE_GUIDE.md](SUITE_GUIDE.md).
 
 ## Licença
 

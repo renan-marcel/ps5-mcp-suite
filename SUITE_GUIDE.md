@@ -1,0 +1,146 @@
+# PS5 MCP Suite — Guia Completo de Referência das Ferramentas
+
+> **Ecossistema completo de servidores MCP (Model Context Protocol) e payloads nativos para desenvolvimento, depuração, validação visual, telemetria e automação assistida por IA em PS5 desbloqueado.**
+>
+> 🌐 **Portal Interativo (9 idiomas):** https://renan-marcel.github.io/ps5-mcp-suite/  
+> 🧰 **SDK Base:** https://github.com/renan-marcel/PS5_PayloadSDK
+
+---
+
+## Visão Geral da Arquitetura
+
+A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilhada + 10 servidores MCP) que permitem a agentes de IA (Claude Code, Codex, Antigravity, Cursor, VS Code) operar um ciclo completo de desenvolvimento e QA em hardware real do PS5:
+
+```text
+           [ Agente de IA: Claude / Codex / Antigravity / Cursor ]
+                                     │
+         ┌───────────────────────────┴───────────────────────────┐
+         ▼ (Streamable HTTP direto no PS5)                       ▼ (PC Host: Streamable HTTP / stdio)
+┌─────────────────────────────────────────┐     ┌───────────────────────────────────────────┐
+│  PS5 — Payloads Nativos (.elf)          │     │  PC Host — Processamento & Build          │
+│  • ps5launcher      (:8744 /mcp + Web)  │     │  • ps5-screen-mcp      (PC <-> :9095 PS5) │
+│  • ps5-input-mcp    (:9096 /mcp + Web)  │     │  • ps5debug-mcp        (PC <-> ps5debug)  │
+│  • ps5-fs-mcp       (:9097 /mcp + Web)  │     │  • ps5-visual-diff-mcp (:8797 /mcp + Web) │
+│  • ps5-crash-mcp    (:9098 /mcp + Web)  │     │  • ps5-crash-symbolizer(:8798 /mcp + CLI) │
+│  • ps5-perf-mcp     (:9099 /mcp + Web)  │     │  • ps5-pkg-mcp         (:8799 /mcp + Web) │
+│  • ps5-log-mcp      (:9100 /mcp + Web)  │     └───────────────────────────────────────────┘
+└─────────────────────────────────────────┘
+```
+
+---
+
+## Tabela Resumo (11 / 11 Projetos)
+
+| # | Projeto | Categoria | Stack | Onde roda | Porta / Endpoint | Versão | Repositório |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: | :--- |
+| 0 | **`ps5-mcp-core`** | SDK Base MCP | Rust `no_std` | Biblioteca | — | `v0.1.0` | [renan-marcel/ps5-mcp-core](https://github.com/renan-marcel/ps5-mcp-core) |
+| 1 | **`ps5launcher`** | Execução & Ciclo de Vida | C + Rust (`ps5-mcp-core`) | PS5 (`.elf`) | `:8744/mcp` + Web `/` | `v0.3.0` | [renan-marcel/ps5launcher](https://github.com/renan-marcel/ps5launcher) |
+| 2 | **`ps5-screen-mcp`** | Visão & Áudio | C (`libSceAvcap2`) + Python | PS5 (`.elf`) + PC | `:9095` (TCP) / MCP | `v0.3.0` | [renan-marcel/ps5-screen-mcp](https://github.com/renan-marcel/ps5-screen-mcp) |
+| 3 | **`ps5debug-mcp`** | Debug em Tempo Real | Python + `ps5debug-NG` | PC <-> PS5 | `:744 / :755 / :3232` | `v0.1.x` | [renan-marcel/ps5debug-mcp](https://github.com/renan-marcel/ps5debug-mcp) |
+| 4 | **`ps5-input-mcp`** | Controle & Automação | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9096/mcp` + Web `/` | `v0.4.0` | [renan-marcel/ps5-input-mcp](https://github.com/renan-marcel/ps5-input-mcp) |
+| 5 | **`ps5-fs-mcp`** | Sistema de Arquivos | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9097/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-fs-mcp](https://github.com/renan-marcel/ps5-fs-mcp) |
+| 6 | **`ps5-crash-mcp`** | Triagem de Crashes & DWARF | Rust `no_std` + Host Rust | PS5 (`.elf`) + PC (`.exe`) | `:9098/mcp` + `:8798/mcp` | `v0.1.0` | [renan-marcel/ps5-crash-mcp](https://github.com/renan-marcel/ps5-crash-mcp) |
+| 7 | **`ps5-visual-diff-mcp`** | Regressão Visual | Rust puro (`ps5-mcp-core`) | PC (`.exe` / Linux) | `:8797/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-visual-diff-mcp](https://github.com/renan-marcel/ps5-visual-diff-mcp) |
+| 8 | **`ps5-perf-mcp`** | Performance & Telemetria | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9099/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-perf-mcp](https://github.com/renan-marcel/ps5-perf-mcp) |
+| 9 | **`ps5-log-mcp`** | Logs em Tempo Real | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9100/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-log-mcp](https://github.com/renan-marcel/ps5-log-mcp) |
+| 10 | **`ps5-pkg-mcp`** | Empacotamento Homebrew | Rust puro (`ps5-mcp-core`) | PC (`.exe` / Linux) | `:8799/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-pkg-mcp](https://github.com/renan-marcel/ps5-pkg-mcp) |
+
+---
+
+## Descrição Detalhada de Cada Ferramenta
+
+### 0. `ps5-mcp-core` — Fundação Compartilhada em Rust `no_std`
+- **Repositório:** https://github.com/renan-marcel/ps5-mcp-core (`v0.1.0`)
+- **O que faz:** É a biblioteca compartilhada sem dependências externas que permite rodar servidores **MCP Streamable HTTP (`2025-03-26`)** diretamente dentro do PS5. Fornece parser HTTP/1.1, JSON-RPC 2.0 sem alocação dinâmica (*zero-heap*), autenticação por PIN de 6 dígitos com lockout de 30s após 5 erros, proteção contra *preconnect* de navegadores, toasts na TV, suporte a `--quiet` e envio de `TextContent` e `ImageContent`.
+- **Usado por:** `ps5-input-mcp`, `ps5launcher`, `ps5-fs-mcp`, `ps5-crash-mcp`, `ps5-perf-mcp`, `ps5-log-mcp`, `ps5-visual-diff-mcp` e `ps5-pkg-mcp`.
+
+---
+
+### 1. `ps5launcher` — Execução e Ciclo de Vida de Jogos e Payloads
+- **Repositório:** https://github.com/renan-marcel/ps5launcher (`v0.3.0`)
+- **Endpoint no PS5:** `http://IP_DO_PS5:8744/mcp` · **Web UI:** `http://IP_DO_PS5:8744/`
+- **O que faz:** Controla o ciclo de vida completo do console: envia novos payloads `.elf`, inicia ou encerra payloads e títulos instalados (jogos e homebrews por Title ID), lista processos ativos e mantém histórico recente de eventos — com MCP Streamable HTTP nativo no PS5 (via `ps5-mcp-core`) e interface web embarcada.
+- **Principais Tools MCP:** `ps5_status`, `ps5_list_processes`, `ps5_recent_events`, `ps5_start_payload`, `ps5_stop_payload`, `ps5_start_title`, `ps5_stop_title`.
+
+---
+
+### 2. `ps5-screen-mcp` — Captura de Tela, Burst e Gravação de Vídeo + Áudio
+- **Repositório:** https://github.com/renan-marcel/ps5-screen-mcp (`v0.3.0`)
+- **Payload no PS5:** `ps5-shotd.elf` (porta `:9095`) + Servidor MCP Python no PC.
+- **O que faz:** Captura screenshots ao vivo, rajadas curtas (*bursts* de 1–3s) e vídeos MP4 (720p, 1080p, 1440p e 4K em H.264/HEVC com áudio AAC) direto do encoder de hardware `libSceAvcap2` (FW 4.xx–13.xx), **sem exibir nenhum popup na TV** e liberando imediatamente o recurso 180. Permite recorte (*crop*) para focar em HUD/contadores de FPS e inspeção temporal de trechos de vídeo.
+- **Principais Tools MCP:** `ps5_take_screenshot`, `ps5_get_latest_screenshot`, `ps5_record_burst`, `ps5_start_recording`, `ps5_stop_recording`, `ps5_record_clip`, `ps5_inspect_clip_range`, `ps5_screenshot_status`.
+
+---
+
+### 3. `ps5debug-mcp` — Depuração de Memória, Threads e Breakpoints em Tempo Real
+- **Repositório:** https://github.com/renan-marcel/ps5debug-mcp (`v0.1.x`)
+- **Arquitetura:** Servidor MCP Python zero-dependências conectado ao payload `ps5debug-NG` no console (`:744` / `:755` / `:3232`).
+- **O que faz:** Conecta agentes de IA ao debugger do PS5 para listar processos e mapas de memória (`PROC_MAPS`), traduzir endereços entre Binary Ninja/ELF e endereços live com ASLR, ler/escrever memória tipada, buscar padrões AOB, desmontar código (Zydis), configurar breakpoints de software/hardware watchpoints, inspecionar registradores e percorrer a pilha de chamadas.
+- **Principais Tools MCP:** `ps5_resolve_address`, `ps5_read_memory`, `ps5_write_memory`, `ps5_aob_scan`, `ps5_disasm_region`, `ps5_debug_attach`, `ps5_debug_read_stack`.
+
+---
+
+### 4. `ps5-input-mcp` — Controle DualSense Virtual & Automação de Gameplay
+- **Repositório:** https://github.com/renan-marcel/ps5-input-mcp (`v0.4.0`)
+- **Endpoint no PS5:** `http://IP_DO_PS5:9096/mcp` · **DualSense Web:** `http://IP_DO_PS5:9096/`
+- **O que faz:** Injeta um controle DualSense virtual diretamente via `/dev/hid` no PS5 **sem exibir a janela de seleção de usuário**. Suporta botões, combos, analógicos, gatilhos L2/R2, touchpad (`1920x1080`), IMU (giroscópio/acelerômetro) e macros de até 64 passos executadas dentro do próprio PS5 (sem jitter de rede), com *deadman safety timer* de 30s e teardown garantido. Inclui um controle DualSense interativo no navegador.
+- **Principais Tools MCP:** `ps5_input_status`, `ps5_input_connect`, `ps5_input_disconnect`, `ps5_press`, `ps5_hold`, `ps5_release`, `ps5_stick`, `ps5_trigger`, `ps5_touch`, `ps5_motion`, `ps5_play_macro`.
+
+---
+
+### 5. `ps5-fs-mcp` — Acesso Seguro ao Sistema de Arquivos do PS5
+- **Repositório:** https://github.com/renan-marcel/ps5-fs-mcp (`v0.1.0`)
+- **Endpoint no PS5:** `http://IP_DO_PS5:9097/mcp` · **Web File Browser:** `http://IP_DO_PS5:9097/`
+- **O que faz:** Permite que agentes naveguem, leiam, gravem atomicamente (`tmp + fsync + rename`), calculem SHA-256 (Rust `no_std` puro) e pesquisem arquivos no SSD do PS5 sem depender de FTP manual. Impõe guardrails estritos: apenas 4 raízes lógicas (`data`, `temp`, `homebrew`, `downloads`), bloqueio total contra *path traversal* (`..`) e arquivos `pin.txt`, e confirmação explícita (`confirm=true`) para exclusões.
+- **Principais Tools MCP:** `ps5_fs_status`, `ps5_fs_list`, `ps5_fs_stat`, `ps5_fs_read`, `ps5_fs_write`, `ps5_fs_search`, `ps5_fs_delete`.
+
+---
+
+### 6. `ps5-crash-mcp` — Triagem de Crashes, `/dev/klog` e Simbolização DWARF
+- **Repositório:** https://github.com/renan-marcel/ps5-crash-mcp (`v0.1.0`)
+- **Endpoints:** PS5 `http://IP_DO_PS5:9098/mcp` (+ Web Crash Viewer `/`) · Host Symbolizer `http://127.0.0.1:8798/mcp` (ou CLI)
+- **O que faz:** Combina dois componentes 100% em Rust:
+  - **`ps5-crashd.elf` (no PS5):** monitora `/data/crash`, `/user/temp`, `/data/ps5-crash-mcp` e `/data/ps5launcher`, lê `/dev/klog` em modo não-bloqueante e extrai automaticamente sinais (`SIGSEGV`, `SIGBUS`, `panic`), registradores (`rip`/`rsp`/`rbp`/`fault_addr`) e endereços hexadecimais com rebase ASLR.
+  - **`ps5-crash-symbolizer` (no PC):** converte os endereços live (`live_addr - load_base`) em função, arquivo e linha exata do código-fonte usando os ELFs locais com DWARF (`llvm-symbolizer` / `addr2line`).
+- **Principais Tools MCP:** `ps5_crash_status`, `ps5_crash_list_reports`, `ps5_crash_read_report`, `ps5_crash_klog_tail`, `ps5_crash_extract_addresses` (PS5) · `ps5_crash_symbolize`, `ps5_crash_parse_text` (Host).
+
+---
+
+### 7. `ps5-visual-diff-mcp` — Motor de Regressão Visual e Golden Frames
+- **Repositório:** https://github.com/renan-marcel/ps5-visual-diff-mcp (`v0.1.0`)
+- **Endpoint no PC:** `http://127.0.0.1:8797/mcp` · **Web Dashboard:** `http://127.0.0.1:8797/` *(também suporta `--transport stdio`)*
+- **O que faz:** Binário único 100% em Rust (Windows/Linux, zero Python/OpenCV) para validar qualidade gráfica, shaders e renderizadores Vulkan/RADV. Calcula **PSNR**, **SSIM `8x8` em luminância**, porcentagem de pixels alterados e *bounding box* exata da divergência (`changed_bbox`), aceita máscaras `ignore_rects` para ignorar relógios/contadores de FPS, detecta *flicker* e *black frames* em bursts e devolve um **heatmap PNG direto como MCP `ImageContent`** para a IA enxergar exatamente onde ocorreu a regressão.
+- **Principais Tools MCP:** `ps5_visual_compare`, `ps5_visual_save_golden`, `ps5_visual_check_golden`, `ps5_visual_list_goldens`, `ps5_visual_check_burst`, `ps5_visual_region_stats`.
+
+---
+
+### 8. `ps5-perf-mcp` — Telemetria de Memória, Temperatura e Processos
+- **Repositório:** https://github.com/renan-marcel/ps5-perf-mcp (`v0.1.0`)
+- **Endpoint no PS5:** `http://IP_DO_PS5:9099/mcp` · **Web Dashboard:** `http://IP_DO_PS5:9099/`
+- **O que faz:** Daemon Rust `no_std` rodando no PS5 que coleta métricas em tempo real de RAM direta e flexível (`ps5_memory_info_query`), temperatura de CPU/SoC, contagem e ranking dos top processos por consumo RSS (`sysctl KERN_PROC_PROC`), mantendo um *ring buffer* de 64 amostras e permitindo gravar uma *baseline* para detectar automaticamente **vazamentos de memória (*memory leaks*)** entre cenas ou execuções.
+- **Principais Tools MCP:** `ps5_perf_snapshot`, `ps5_perf_processes`, `ps5_perf_baseline_set`, `ps5_perf_baseline_diff`, `ps5_perf_history`.
+
+---
+
+### 9. `ps5-log-mcp` — Stream Estruturado de Logs em Tempo Real
+- **Repositório:** https://github.com/renan-marcel/ps5-log-mcp (`v0.1.0`)
+- **Endpoint no PS5:** `http://IP_DO_PS5:9100/mcp` · **Web Live Tail:** `http://IP_DO_PS5:9100/`
+- **O que faz:** Drena `/dev/klog` em modo estritamente não-bloqueante para um **ring buffer circular de 256 linhas em memória BSS** (zero heap e zero escrita no SSD do PS5). Classifica automaticamente severidade (`debug`, `info`, `warn`, `error`, `mark`), suporta leitura incremental por cursor (`since_seq`) para não estourar o contexto do LLM e permite injetar marcadores (`[MARK]`) para correlacionar logs com prints e comandos do controle.
+- **Principais Tools MCP:** `ps5_log_status`, `ps5_log_tail`, `ps5_log_search`, `ps5_log_mark`, `ps5_log_clear`.
+
+---
+
+### 10. `ps5-pkg-mcp` — Validação de Manifesto, Empacotamento e Deploy Homebrew
+- **Repositório:** https://github.com/renan-marcel/ps5-pkg-mcp (`v0.1.0`)
+- **Endpoint no PC:** `http://127.0.0.1:8799/mcp` · **Web UI:** `http://127.0.0.1:8799/` *(também suporta `--transport stdio`)*
+- **O que faz:** Binário único 100% em Rust para automatizar a esteira de build e empacotamento de homebrews PS5. Valida e gera `sce_sys/param.json` (`titleId`, `contentId`, `localizedParameters`), audita o binário `eboot.bin` (ELF64 `x86_64`) e as dimensões reais de `icon0.png`/`pic0.png`/`pic1.png`, empacota em layout canônico gerando `MANIFEST.sha256` determinístico, compara dois builds por SHA-256 e faz upload recursivo direto para o PS5 via cliente FTP passivo puro em Rust (`ftpsrv.elf`).
+- **Principais Tools MCP:** `ps5_pkg_validate_manifest`, `ps5_pkg_inspect_project`, `ps5_pkg_init_manifest`, `ps5_pkg_stage_package`, `ps5_pkg_compare_builds`, `ps5_pkg_deploy_ftp`.
+
+---
+
+## Garantias Compartilhadas da Suíte
+
+- **Segurança padronizada:** PIN aleatório de 6 dígitos salvo com permissão `0600` + lockout automático de 30s após 5 tentativas inválidas (`HTTP 429`).
+- **Teardown determinístico:** todos os recursos nativos do PS5 (`ResourceArbitrator 180/182`, `/dev/hid` virtual pad, sockets) são sempre liberados em desconexão, erro ou `SIGTERM`.
+- **Zero instalação no PC para 6 daemons nativos:** basta subir o `.elf` no console e apontar o cliente MCP para `http://IP_DO_PS5:<porta>/mcp`.
+- **CI reprodutível e verificado:** todas as releases publicam binários compilados via Docker/GitHub Actions com `SHA256SUMS` e validação E2E contra o SDK oficial do MCP.
