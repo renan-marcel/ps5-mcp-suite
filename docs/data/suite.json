@@ -116,19 +116,19 @@
     {
       "id": "ps5-crash-mcp",
       "name": "ps5-crash-mcp",
-      "role": "Triagem de Crashes",
+      "role": "Simbolização DWARF & Crash Legacy",
       "phase": "Fase 2 — Observabilidade",
       "status": "shipped",
-      "version": "v0.1.0",
-      "language": "Rust no_std (ps5-mcp-core) + Host Rust Symbolizer",
-      "port": "9098 (/mcp + Web UI) + 8798",
+      "version": "v0.2.0",
+      "language": "Rust puro (Host Symbolizer) + ps5-crashd deprecated",
+      "port": "8798 (/mcp + CLI) · PS5 unificado em :9100",
       "repo": "https://github.com/renan-marcel/ps5-crash-mcp",
-      "summary": "Servidor MCP Streamable HTTP nativo no PS5 (ps5-crashd.elf) para varrer dumps e /dev/klog em modo não-bloqueante + simbolizador DWARF local em Rust (llvm-symbolizer / addr2line).",
+      "summary": "Companion puro em Rust (ps5-crash-symbolizer) que simboliza endereços live dos relatórios gerados pelo ps5-log-mcp v0.2.0 contra ELFs DWARF locais (llvm-symbolizer/addr2line). ps5-crashd.elf marcado como deprecated.",
       "highlights": [
-        "MCP Streamable HTTP nativo no PS5 (http://<ip>:9098/mcp) + Crash Viewer Web",
-        "Leitura segura de dumps (/data/crash, /user/temp) e tail não-bloqueante de /dev/klog",
-        "Extração de sinais, registradores (rip/rsp/rbp) e endereços com rebase ASLR",
-        "Companion puro em Rust (ps5-crash-symbolizer) para Windows/Linux via DWARF"
+        "Simbolizador DWARF puro em Rust (Windows/Linux, CLI + Streamable HTTP :8798)",
+        "100% compatível com ps5_crash_read_report do ps5-log-mcp v0.2.0 (:9100)",
+        "Rebase ASLR automático (live_addr - load_base) para função/arquivo/linha",
+        "ps5-crashd.elf legado detecta :9100/EBUSY, exibe toast e sai limpo"
       ]
     },
     {
@@ -170,19 +170,19 @@
     {
       "id": "ps5-log-mcp",
       "name": "ps5-log-mcp",
-      "role": "Logs em Tempo Real",
+      "role": "Logs /dev/klog & Crash Detector",
       "phase": "Fase 3 — Telemetria & Build",
       "status": "shipped",
-      "version": "v0.1.0",
-      "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
-      "port": "9100 (/mcp + Web Live Tail)",
+      "version": "v0.2.0",
+      "language": "Rust no_std (ps5-mcp-core + ps5-crash-parse)",
+      "port": "9100 (/mcp 10 tools + Web UI)",
       "repo": "https://github.com/renan-marcel/ps5-log-mcp",
-      "summary": "Payload Rust no_std nativo no PS5 (ps5-logd.elf) drenando /dev/klog em O_NONBLOCK para ring buffer circular de 256 linhas na memória (zero SSD), com cursores since_seq e marcadores temporais.",
+      "summary": "Dono único de /dev/klog no PS5 (elimina conflito EBUSY): fan-out para LogRing (256 linhas BSS) + CrashDetector (16 crashes FIFO, 32+32 linhas de contexto, [MARK] e todas as 10 tools ps5_log_* + ps5_crash_*).",
       "highlights": [
-        "MCP Streamable HTTP nativo no PS5 (http://<ip>:9100/mcp) + Live Tail Web",
-        "Ring buffer circular de 256 linhas em BSS (zero heap e zero escrita em SSD)",
-        "Cursor incremental since_seq + classificação de severidade (info/warn/error)",
-        "Marcadores [MARK] injetáveis para correlacionar logs com prints e inputs"
+        "Único leitor de /dev/klog no PS5 (10 tools: 5 ps5_log_* + 5 ps5_crash_*)",
+        "CrashDetector em BSS (~220 KiB total, zero heap, zero SSD por padrão)",
+        "Captura automática de SIGSEGV/SIGBUS/panic com 32+32 linhas + [MARK]",
+        "Web UI com abas Live Logs e Crashes + persistência opcional --persist-crashes"
       ]
     },
     {

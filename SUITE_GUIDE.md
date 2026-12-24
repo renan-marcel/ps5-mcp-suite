@@ -21,9 +21,9 @@ A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilh
 │  • ps5launcher      (:8744 /mcp + Web)  │     │  • ps5-screen-mcp      (PC <-> :9095 PS5) │
 │  • ps5-input-mcp    (:9096 /mcp + Web)  │     │  • ps5debug-mcp        (PC <-> ps5debug)  │
 │  • ps5-fs-mcp       (:9097 /mcp + Web)  │     │  • ps5-visual-diff-mcp (:8797 /mcp + Web) │
-│  • ps5-crash-mcp    (:9098 /mcp + Web)  │     │  • ps5-crash-symbolizer(:8798 /mcp + CLI) │
-│  • ps5-perf-mcp     (:9099 /mcp + Web)  │     │  • ps5-pkg-mcp         (:8799 /mcp + Web) │
-│  • ps5-log-mcp      (:9100 /mcp + Web)  │     └───────────────────────────────────────────┘
+│  • ps5-perf-mcp     (:9099 /mcp + Web)  │     │  • ps5-crash-symbolizer(:8798 /mcp + CLI) │
+│  • ps5-log-mcp      (:9100 /mcp + Web)  │     │  • ps5-pkg-mcp         (:8799 /mcp + Web) │
+│    ↳ dono único /dev/klog + crashes     │     └───────────────────────────────────────────┘
 └─────────────────────────────────────────┘
 ```
 
@@ -39,10 +39,10 @@ A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilh
 | 3 | **`ps5debug-mcp`** | Debug em Tempo Real | Python + `ps5debug-NG` | PC <-> PS5 | `:744 / :755 / :3232` | `v0.1.x` | [renan-marcel/ps5debug-mcp](https://github.com/renan-marcel/ps5debug-mcp) |
 | 4 | **`ps5-input-mcp`** | Controle & Automação | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9096/mcp` + Web `/` | `v0.4.0` | [renan-marcel/ps5-input-mcp](https://github.com/renan-marcel/ps5-input-mcp) |
 | 5 | **`ps5-fs-mcp`** | Sistema de Arquivos | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9097/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-fs-mcp](https://github.com/renan-marcel/ps5-fs-mcp) |
-| 6 | **`ps5-crash-mcp`** | Triagem de Crashes & DWARF | Rust `no_std` + Host Rust | PS5 (`.elf`) + PC (`.exe`) | `:9098/mcp` + `:8798/mcp` | `v0.1.0` | [renan-marcel/ps5-crash-mcp](https://github.com/renan-marcel/ps5-crash-mcp) |
+| 6 | **`ps5-crash-mcp`** | Simbolizador DWARF & Legacy Crash | Rust puro (`ps5-crash-symbolizer`) + `ps5-crashd` *(deprecated)* | PC (`.exe` / Linux) | `:8798/mcp` + CLI *(PS5 migrado p/ `:9100`)* | `v0.2.0` | [renan-marcel/ps5-crash-mcp](https://github.com/renan-marcel/ps5-crash-mcp) |
 | 7 | **`ps5-visual-diff-mcp`** | Regressão Visual | Rust puro (`ps5-mcp-core`) | PC (`.exe` / Linux) | `:8797/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-visual-diff-mcp](https://github.com/renan-marcel/ps5-visual-diff-mcp) |
 | 8 | **`ps5-perf-mcp`** | Performance & Telemetria | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9099/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-perf-mcp](https://github.com/renan-marcel/ps5-perf-mcp) |
-| 9 | **`ps5-log-mcp`** | Logs em Tempo Real | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9100/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-log-mcp](https://github.com/renan-marcel/ps5-log-mcp) |
+| 9 | **`ps5-log-mcp`** | Logs `/dev/klog` & Triagem de Crashes | Rust `no_std` (`ps5-mcp-core` + `ps5-crash-parse`) | PS5 (`.elf`) | `:9100/mcp` + Web `/` *(10 tools)* | `v0.2.0` | [renan-marcel/ps5-log-mcp](https://github.com/renan-marcel/ps5-log-mcp) |
 | 10 | **`ps5-pkg-mcp`** | Empacotamento Homebrew | Rust puro (`ps5-mcp-core`) | PC (`.exe` / Linux) | `:8799/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-pkg-mcp](https://github.com/renan-marcel/ps5-pkg-mcp) |
 
 ---
@@ -96,13 +96,11 @@ A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilh
 
 ---
 
-### 6. `ps5-crash-mcp` — Triagem de Crashes, `/dev/klog` e Simbolização DWARF
-- **Repositório:** https://github.com/renan-marcel/ps5-crash-mcp (`v0.1.0`)
-- **Endpoints:** PS5 `http://IP_DO_PS5:9098/mcp` (+ Web Crash Viewer `/`) · Host Symbolizer `http://127.0.0.1:8798/mcp` (ou CLI)
-- **O que faz:** Combina dois componentes 100% em Rust:
-  - **`ps5-crashd.elf` (no PS5):** monitora `/data/crash`, `/user/temp`, `/data/ps5-crash-mcp` e `/data/ps5launcher`, lê `/dev/klog` em modo não-bloqueante e extrai automaticamente sinais (`SIGSEGV`, `SIGBUS`, `panic`), registradores (`rip`/`rsp`/`rbp`/`fault_addr`) e endereços hexadecimais com rebase ASLR.
-  - **`ps5-crash-symbolizer` (no PC):** converte os endereços live (`live_addr - load_base`) em função, arquivo e linha exata do código-fonte usando os ELFs locais com DWARF (`llvm-symbolizer` / `addr2line`).
-- **Principais Tools MCP:** `ps5_crash_status`, `ps5_crash_list_reports`, `ps5_crash_read_report`, `ps5_crash_klog_tail`, `ps5_crash_extract_addresses` (PS5) · `ps5_crash_symbolize`, `ps5_crash_parse_text` (Host).
+### 6. `ps5-crash-mcp` — Simbolizador DWARF no Host (`ps5-crashd` Deprecated)
+- **Repositório:** https://github.com/renan-marcel/ps5-crash-mcp (`v0.2.0`)
+- **Endpoint no PC:** `http://127.0.0.1:8798/mcp` (ou CLI)
+- **O que faz:** A partir da `v0.2.0`, toda a coleta de crashes e leitura de `/dev/klog` no console foi unificada no **`ps5-log-mcp v0.2.0`** (`:9100`, dono único de `/dev/klog` para evitar `EBUSY`). O `ps5-crash-mcp` foca no **`ps5-crash-symbolizer`** (companion puro em Rust no PC que converte endereços live `live_addr - load_base` dos relatórios do `:9100` em função, arquivo e linha exata usando ELFs locais com DWARF via `llvm-symbolizer`/`addr2line`). O binário legado `ps5-crashd.elf` permanece como *deprecated* e encerra limpo com toast na TV se detectar `:9100` ativo ou `EBUSY`.
+- **Principais Tools MCP (Host):** `ps5_crash_symbolize`, `ps5_crash_parse_text`.
 
 ---
 
@@ -122,11 +120,11 @@ A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilh
 
 ---
 
-### 9. `ps5-log-mcp` — Stream Estruturado de Logs em Tempo Real
-- **Repositório:** https://github.com/renan-marcel/ps5-log-mcp (`v0.1.0`)
-- **Endpoint no PS5:** `http://IP_DO_PS5:9100/mcp` · **Web Live Tail:** `http://IP_DO_PS5:9100/`
-- **O que faz:** Drena `/dev/klog` em modo estritamente não-bloqueante para um **ring buffer circular de 256 linhas em memória BSS** (zero heap e zero escrita no SSD do PS5). Classifica automaticamente severidade (`debug`, `info`, `warn`, `error`, `mark`), suporta leitura incremental por cursor (`since_seq`) para não estourar o contexto do LLM e permite injetar marcadores (`[MARK]`) para correlacionar logs com prints e comandos do controle.
-- **Principais Tools MCP:** `ps5_log_status`, `ps5_log_tail`, `ps5_log_search`, `ps5_log_mark`, `ps5_log_clear`.
+### 9. `ps5-log-mcp` — Dono Único de `/dev/klog` + Detector de Crashes em Tempo Real
+- **Repositório:** https://github.com/renan-marcel/ps5-log-mcp (`v0.2.0`)
+- **Endpoint no PS5:** `http://IP_DO_PS5:9100/mcp` · **Web UI (Logs + Crashes):** `http://IP_DO_PS5:9100/`
+- **O que faz:** Único leitor de `/dev/klog` no PS5 (eliminando conflitos `EBUSY`). Drena cada linha em `O_NONBLOCK` e faz *fan-out* simultâneo para o **`LogRing`** (256 linhas em BSS) e para o **`CrashDetector`** (máquina de estados com anel próprio de 32 linhas pré-crash + 32 pós-crash e FIFO de 16 relatórios em BSS, sem perder eventos mesmo quando o `LogRing` dá volta milhares de vezes). Zero heap e zero escrita em SSD por padrão (`--persist-crashes <dir>` opcional). Inclui aba **Crashes** na Web UI e expõe todas as **10 tools** (`5 ps5_log_*` + `5 ps5_crash_*`).
+- **Principais Tools MCP:** `ps5_log_status`, `ps5_log_tail`, `ps5_log_search`, `ps5_log_mark`, `ps5_log_clear`, `ps5_crash_status`, `ps5_crash_list_reports`, `ps5_crash_read_report`, `ps5_crash_klog_tail`, `ps5_crash_extract_addresses`.
 
 ---
 

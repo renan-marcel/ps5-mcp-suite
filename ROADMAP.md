@@ -20,9 +20,8 @@ A base compartilhada em Rust + os quatro pilares que permitem a um agente de IA 
 
 5. **`ps5-fs-mcp`** (`v0.1.0`, **100% Rust `no_std` — `ps5-fsd.elf` `:9097`**) ✅
    - Servidor MCP Streamable HTTP nativo no PS5 (`http://<ip>:9097/mcp` + Web File Browser `/`) com 4 raízes seguras (`data`, `temp`, `homebrew`, `downloads`), escrita atômica, SHA-256 puro em Rust, bloqueio de traversal/`pin.txt` e confirmação obrigatória para exclusão.
-6. **`ps5-crash-mcp`** (`v0.1.0`, **100% Rust — `ps5-crashd.elf` + `ps5-crash-symbolizer`**) ✅
-   - Servidor MCP Streamable HTTP nativo no PS5 (`http://<ip>:9098/mcp` + Web Crash Viewer `/`) varrendo `/data/crash`, `/user/temp`, `/data/ps5-crash-mcp` e `/data/ps5launcher` + tail não-bloqueante de `/dev/klog` e extração de sinais/registradores/endereços com rebase ASLR.
-   - Companion host puro em Rust (`ps5-crash-symbolizer`, CLI + MCP) resolvendo endereços contra ELFs DWARF locais via `llvm-symbolizer` / `addr2line`.
+6. **`ps5-crash-mcp`** (`v0.2.0`, **Rust puro — `ps5-crash-symbolizer` `:8798`/CLI + `ps5-crashd.elf` deprecated**) ✅
+   - Companion host puro em Rust (`ps5-crash-symbolizer`) que simboliza endereços dos relatórios capturados pelo `ps5-log-mcp v0.2.0` (`:9100`) contra ELFs DWARF locais via `llvm-symbolizer` / `addr2line`. O antigo `ps5-crashd.elf` foi marcado como *deprecated* com detecção automática de `:9100`/`EBUSY`.
 7. **`ps5-visual-diff-mcp`** (`v0.1.0`, **100% Rust puro — Streamable HTTP `:8797` + Web UI + stdio**) ✅
    - Comparação de frames contra *golden images* (PSNR, SSIM 8x8 em luminância, `changed_bbox`, HUD `ignore_rects`), detector de flicker/black-frames em bursts, estatísticas RGB/luma por região e mapas de calor PNG retornados diretamente como MCP `ImageContent`.
 
@@ -32,8 +31,8 @@ A base compartilhada em Rust + os quatro pilares que permitem a um agente de IA 
 
 8. **`ps5-perf-mcp`** (`v0.1.0`, **100% Rust `no_std` — `ps5-perfd.elf` `:9099`**) ✅
    - Servidor MCP Streamable HTTP nativo no PS5 (`http://<ip>:9099/mcp`) + Web Dashboard (`/`) com RAM direta/flexível (`ps5_memory_info_query`), temperatura CPU/SoC, top processos por RSS (`sysctl KERN_PROC_PROC`), ring buffer de 64 amostras e diff de baseline com alerta de memory leak.
-9. **`ps5-log-mcp`** (`v0.1.0`, **100% Rust `no_std` — `ps5-logd.elf` `:9100`**) ✅
-   - Servidor MCP Streamable HTTP nativo no PS5 (`http://<ip>:9100/mcp` + Web Live Tail `/`) drenando `/dev/klog` em `O_NONBLOCK` para ring buffer circular de 256 linhas em BSS (zero SSD), com cursores `since_seq`, filtros por severidade e marcadores `[MARK]`.
+9. **`ps5-log-mcp`** (`v0.2.0`, **100% Rust `no_std` — `ps5-logd.elf` `:9100`, dono único de `/dev/klog`**) ✅
+   - Servidor MCP Streamable HTTP nativo no PS5 (`http://<ip>:9100/mcp` + Web UI com abas Logs & Crashes) unificando `LogRing` (256 linhas BSS) e `CrashDetector` (16 relatórios FIFO com 32+32 linhas + `[MARK]`, todas as 10 tools `ps5_log_*` e `ps5_crash_*`, zero heap, zero SSD por padrão).
 10. **`ps5-pkg-mcp`** (`v0.1.0`, **100% Rust puro — Streamable HTTP `:8799` + Web UI + stdio**) ✅
     - Validador de `param.json`, auditoria de `eboot.bin` (ELF64/x86_64) e cabeçalhos PNG, staging determinístico com `MANIFEST.sha256`, comparador de builds por SHA-256 e deploy FTP passivo direto para o PS5 (`ftpsrv.elf`).
 

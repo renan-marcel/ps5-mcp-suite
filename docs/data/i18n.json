@@ -601,14 +601,14 @@
         ]
       },
       "ps5-crash-mcp": {
-        "role": "Crash Triage",
+        "role": "DWARF Symbolizer & Legacy Crash",
         "phase": "Phase 2 — Observability",
-        "summary": "Native no_std Rust MCP server on PS5 (ps5-crashd.elf, :9098) scanning crash dumps and non-blocking /dev/klog + pure-Rust host DWARF symbolizer (llvm-symbolizer / addr2line).",
+        "summary": "Pure-Rust host DWARF symbolizer (ps5-crash-symbolizer, :8798/CLI) resolving addresses from ps5-log-mcp v0.2.0 reports against local ELFs. Legacy ps5-crashd.elf is deprecated with :9100/EBUSY guard.",
         "highlights": [
-          "Native MCP Streamable HTTP on PS5 (http://<ip>:9098/mcp) + Web Crash Viewer",
-          "Safe crash report reads (/data/crash, /user/temp) & non-blocking /dev/klog tail",
-          "Signal, register (rip/rsp/rbp) & hex address extractor with ASLR rebasing",
-          "Pure-Rust host companion (ps5-crash-symbolizer) for Windows/Linux DWARF lookup"
+          "Pure-Rust DWARF symbolizer (Windows/Linux, CLI + Streamable HTTP :8798)",
+          "100% compatible with ps5-log-mcp v0.2.0 (:9100) ps5_crash_read_report output",
+          "Automatic ASLR rebasing (live_addr - load_base) to function/file/line",
+          "Deprecated ps5-crashd.elf detects :9100/EBUSY, shows TV toast & exits cleanly"
         ]
       },
       "ps5-visual-diff-mcp": {
@@ -634,14 +634,14 @@
         ]
       },
       "ps5-log-mcp": {
-        "role": "Real-Time Logs",
+        "role": "Real-Time Logs & Crash Detector",
         "phase": "Phase 3 — Telemetry & Build",
-        "summary": "Native no_std Rust MCP server on PS5 (ps5-logd.elf, :9100) draining /dev/klog in O_NONBLOCK into a 256-line BSS ring buffer (zero SSD writes) with incremental since_seq cursors and timeline markers.",
+        "summary": "Single /dev/klog owner on PS5 (ps5-logd.elf v0.2.0, :9100): fans out every line to both a 256-line BSS LogRing and a 16-slot FIFO CrashDetector (all 10 ps5_log_* & ps5_crash_* tools, zero SSD writes by default).",
         "highlights": [
-          "Native MCP Streamable HTTP on PS5 (http://<ip>:9100/mcp) + Web Live Tail",
-          "256-line BSS circular ring buffer (zero heap, zero SSD writes)",
-          "Incremental since_seq cursors & severity filtering (info/warn/error)",
-          "Injectable [MARK] markers to correlate logs with screenshots and inputs"
+          "Single /dev/klog reader on PS5 eliminating EBUSY (10 tools on :9100)",
+          "Zero-heap BSS CrashDetector (~220 KiB total) + optional --persist-crashes",
+          "Captures SIGSEGV/SIGBUS/panic with 32+32 context lines & [MARK] markers",
+          "Tabbed Live Logs + Crashes Web UI on http://<ip>:9100/"
         ]
       },
       "ps5-pkg-mcp": {
