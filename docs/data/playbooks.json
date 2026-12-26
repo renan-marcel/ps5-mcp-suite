@@ -1,0 +1,361 @@
+{
+  "workflows": [
+    {
+      "id": "crash-triage",
+      "badge": "01 · Crash → Fix",
+      "title": {
+        "en": "Autonomous Crash Auto-Triage & DWARF Source Fix",
+        "pt": "Triagem Autônoma de Crash & Correção DWARF"
+      },
+      "subtitle": {
+        "en": "Reproduce a crash on real PS5 hardware, capture the full klog context without EBUSY loss, rebase ASLR, and resolve the exact file:line.",
+        "pt": "Reproduza um crash no PS5 real, capture o contexto completo do klog sem conflito EBUSY, faça rebase ASLR e resolva o arquivo:linha exato."
+      },
+      "steps": [
+        {
+          "actor": "ps5launcher (:8744)",
+          "tool": "ps5_start_title",
+          "detail": {
+            "en": "Launch PPSA99516 cleanly and verify PID",
+            "pt": "Inicia PPSA99516 limpo e confirma o PID"
+          }
+        },
+        {
+          "actor": "ps5-log-mcp (:9100)",
+          "tool": "ps5_log_mark",
+          "detail": {
+            "en": "Drop [MARK] checkpoint in /dev/klog timeline",
+            "pt": "Grava marcador [MARK] na timeline do /dev/klog"
+          }
+        },
+        {
+          "actor": "ps5-input-mcp (:9096)",
+          "tool": "ps5_play_macro",
+          "detail": {
+            "en": "Navigate menu & trigger target scene via /dev/hid",
+            "pt": "Navega o menu e aciona a cena alvo via /dev/hid"
+          }
+        },
+        {
+          "actor": "ps5-log-mcp (:9100)",
+          "tool": "ps5_crash_read_report",
+          "detail": {
+            "en": "Read SIGSEGV/RIP/fault_addr + 32+32 context lines",
+            "pt": "Lê SIGSEGV/RIP/fault_addr + 32+32 linhas de contexto"
+          }
+        },
+        {
+          "actor": "ps5-crash-mcp (:8798)",
+          "tool": "ps5_crash_symbolize",
+          "detail": {
+            "en": "Rebase ASLR against local ELF DWARF -> src/render.rs:142",
+            "pt": "Rebase ASLR no ELF DWARF local -> src/render.rs:142"
+          }
+        },
+        {
+          "actor": "AI Agent",
+          "tool": "Patch & Retest",
+          "detail": {
+            "en": "Explain root cause, patch code, redeploy & verify 0 crashes",
+            "pt": "Explica causa raiz, corrige código, faz redeploy e revalida"
+          }
+        }
+      ]
+    },
+    {
+      "id": "visual-audio-qa",
+      "badge": "02 · Visual + Audio QA",
+      "title": {
+        "en": "Deterministic Save Rollback, Visual Diff & Audio Spectrogram",
+        "pt": "Rollback de Save, Regressão Visual (SSIM) & Espectrograma"
+      },
+      "subtitle": {
+        "en": "Reset game state deterministically, run a controller macro, and inspect both visual heatmaps and FFT spectrograms via MCP ImageContent.",
+        "pt": "Restaure o estado do jogo de forma determinística, execute macro de controle e inspecione heatmaps visuais e espectrogramas FFT via MCP ImageContent."
+      },
+      "steps": [
+        {
+          "actor": "ps5-save-mcp (:9103)",
+          "tool": "ps5_save_restore",
+          "detail": {
+            "en": "Roll back boss_room snapshot (confirm=true)",
+            "pt": "Restaura snapshot boss_room (confirm=true)"
+          }
+        },
+        {
+          "actor": "ps5launcher (:8744)",
+          "tool": "ps5_start_title",
+          "detail": {
+            "en": "Boot title and wait for gameplay render",
+            "pt": "Abre o título e aguarda a renderização da cena"
+          }
+        },
+        {
+          "actor": "ps5-input-mcp (:9096)",
+          "tool": "ps5_play_macro",
+          "detail": {
+            "en": "Execute repeatable combo/navigation sequence",
+            "pt": "Executa sequência repetível de navegação/combo"
+          }
+        },
+        {
+          "actor": "ps5-screen-mcp (:9095)",
+          "tool": "ps5_record_clip",
+          "detail": {
+            "en": "Grab 1080p MP4 + game audio (sole AVCap2 owner 180)",
+            "pt": "Grava MP4 1080p + áudio do jogo (dono único AVCap2 180)"
+          }
+        },
+        {
+          "actor": "ps5-visual-diff-mcp (:8797)",
+          "tool": "ps5_visual_check_golden",
+          "detail": {
+            "en": "Compute PSNR/SSIM 8x8 with ignore_rects + Heatmap PNG",
+            "pt": "Calcula PSNR/SSIM 8x8 com ignore_rects + Heatmap PNG"
+          }
+        },
+        {
+          "actor": "ps5-audio-mcp (:8803)",
+          "tool": "ps5_audio_spectrogram",
+          "detail": {
+            "en": "Detect silence/clipping/dropouts + Magma PNG ImageContent",
+            "pt": "Detecta silêncio/clipping/dropouts + Magma PNG ImageContent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vulkan-perf",
+      "badge": "03 · Vulkan & Perf",
+      "title": {
+        "en": "Vulkan / RADV Shader Hot-Reload, RAM Leak Guard & Perfetto",
+        "pt": "Hot-Reload de Shaders Vulkan/RADV, Detector de Leaks & Perfetto"
+      },
+      "subtitle": {
+        "en": "Compile SPIR-V shaders, deploy atomically, verify visual output via cropped screenshots, and check Direct/Flexible RAM deltas & p99 frame times.",
+        "pt": "Compile shaders SPIR-V, faça deploy atômico, valide o visual com crop e confira deltas de RAM direta/flexível e p99 de frame-time."
+      },
+      "steps": [
+        {
+          "actor": "ps5-shader-mcp (:8802)",
+          "tool": "ps5_shader_compile",
+          "detail": {
+            "en": "Compile WGSL/GLSL -> SPIR-V & inspect descriptor bindings",
+            "pt": "Compila WGSL/GLSL -> SPIR-V e reflete descriptor bindings"
+          }
+        },
+        {
+          "actor": "ps5-fs-mcp (:9097)",
+          "tool": "ps5_fs_write",
+          "detail": {
+            "en": "Atomic write (tmp+fsync+rename) to homebrew shader dir",
+            "pt": "Escrita atômica (tmp+fsync+rename) na pasta do homebrew"
+          }
+        },
+        {
+          "actor": "ps5-perf-mcp (:9099)",
+          "tool": "ps5_perf_baseline_set",
+          "detail": {
+            "en": "Record Direct/Flexible RAM & CPU temp baseline",
+            "pt": "Registra baseline de RAM direta/flexível e temperatura CPU"
+          }
+        },
+        {
+          "actor": "ps5-screen-mcp (:9095)",
+          "tool": "ps5_take_screenshot",
+          "detail": {
+            "en": "Capture live frame with HUD FPS crop (zero TV popup)",
+            "pt": "Captura frame ao vivo com crop do HUD/FPS (sem popup na TV)"
+          }
+        },
+        {
+          "actor": "ps5-perf-mcp (:9099)",
+          "tool": "ps5_perf_baseline_diff",
+          "detail": {
+            "en": "Check exact byte deltas & automatic leak_warning flag",
+            "pt": "Verifica deltas exatos em bytes e alerta leak_warning"
+          }
+        },
+        {
+          "actor": "ps5-trace-mcp (:8801)",
+          "tool": "ps5_trace_summary",
+          "detail": {
+            "en": "Inspect FPS, p50/p95/p99, 1% lows & export Perfetto JSON",
+            "pt": "Inspeciona FPS, p50/p95/p99, 1% lows e exporta Perfetto JSON"
+          }
+        }
+      ]
+    }
+  ],
+  "playbooks": [
+    {
+      "id": "pb-crash",
+      "category": "debug",
+      "badge": "Crash & Debug",
+      "duration": "~45s",
+      "title": {
+        "en": "Reproduce a crash and pinpoint the exact source line",
+        "pt": "Reproduzir um crash e localizar a linha exata no código"
+      },
+      "prompt": {
+        "en": "Launch title PPSA99516 on my PS5, mark /dev/klog with 'boss_enter', press CROSS twice with a 2s pause, then wait 8 seconds. If the title crashes, read the crash report from ps5-log-mcp, symbolize all stack addresses against ./build/eboot.elf using ps5-crash-mcp, and tell me the exact function, file, and line that caused the fault.",
+        "pt": "Abra o título PPSA99516 no meu PS5, grave o marcador 'boss_enter' no /dev/klog, aperte CROSS duas vezes com pausa de 2s e aguarde 8 segundos. Se o jogo crashar, leia o relatório no ps5-log-mcp, simbolize todos os endereços contra ./build/eboot.elf usando ps5-crash-mcp e me diga a função, arquivo e linha exatos da falha."
+      },
+      "tools": [
+        "ps5_start_title",
+        "ps5_log_mark",
+        "ps5_play_macro",
+        "ps5_crash_list_reports",
+        "ps5_crash_read_report",
+        "ps5_crash_symbolize"
+      ],
+      "output": "SIGSEGV @ 0x7ff8012a48c0 (offset +0x48c0)\n  #0 renderer::draw_mesh() at src/render.rs:142\n  #1 frame_tick()          at src/main.rs:88\nContext: 32 lines before [MARK: boss_enter] + 32 lines after."
+    },
+    {
+      "id": "pb-visual",
+      "category": "qa",
+      "badge": "Visual & Audio QA",
+      "duration": "~30s",
+      "title": {
+        "en": "Golden-frame visual regression + flicker audit with HUD masked",
+        "pt": "Regressão visual contra golden frame + detecção de flicker"
+      },
+      "prompt": {
+        "en": "Restore the 'title_menu' save snapshot (confirm=true), start PPSA99516, wait 10s, and capture a 2-second burst with ps5-screen-mcp. Check the burst for black-frame flicker, compare the last frame against golden 'main_menu_1080p' ignoring the top-right FPS counter (x=1680, y=0, w=240, h=80), and show me the diff heatmap if SSIM drops below 0.98.",
+        "pt": "Restaure o snapshot de save 'title_menu' (confirm=true), abra PPSA99516, aguarde 10s e capture um burst de 2 segundos com ps5-screen-mcp. Verifique se há black-frame flicker no burst, compare o último frame com o golden 'main_menu_1080p' ignorando o contador de FPS no canto superior direito (x=1680, y=0, w=240, h=80) e me mostre o heatmap se o SSIM ficar abaixo de 0.98."
+      },
+      "tools": [
+        "ps5_save_restore",
+        "ps5_start_title",
+        "ps5_capture_burst",
+        "ps5_visual_check_burst",
+        "ps5_visual_check_golden"
+      ],
+      "output": "flicker_detected: false (12 frames, 0 black frames)\nssim_8x8: 0.9942 | psnr_db: 41.8 dB | pass: true\n[ImageContent: heatmap_diff.png attached if SSIM < 0.98]"
+    },
+    {
+      "id": "pb-perf",
+      "category": "perf",
+      "badge": "Vulkan & Perf",
+      "duration": "~2 min",
+      "title": {
+        "en": "Automated memory leak soak test across 5 scene reloads",
+        "pt": "Teste de memory leak em 5 recargas consecutivas de fase"
+      },
+      "prompt": {
+        "en": "Record a memory baseline labeled 'before_soak' with ps5-perf-mcp. Then run a loop 5 times: press CIRCLE to return to menu, wait 2s, press CROSS to reload the level, wait 4s. After the 5th reload, run ps5_perf_baseline_diff with a 16 MiB leak threshold and list the top 10 processes by RSS so we can spot any Direct or Flexible RAM leak.",
+        "pt": "Registre um baseline de memória chamado 'before_soak' com ps5-perf-mcp. Depois execute um loop 5 vezes: aperte CIRCLE para voltar ao menu, aguarde 2s, aperte CROSS para recarregar a fase e aguarde 4s. Após a 5ª recarga, rode ps5_perf_baseline_diff com limite de 16 MiB e liste os 10 processos com maior RSS para identificar vazamentos de RAM direta ou flexível."
+      },
+      "tools": [
+        "ps5_perf_baseline_set",
+        "ps5_play_macro",
+        "ps5_perf_baseline_diff",
+        "ps5_perf_processes"
+      ],
+      "output": "label: 'before_soak' | elapsed_ms: 42100\ndirect_free_delta: -26214400 (-25.0 MiB) | leak_warning: true\ncpu_temp_c: 47 | soc_temp_c: null | top RSS: eboot.bin (312 MiB)"
+    },
+    {
+      "id": "pb-shader",
+      "category": "perf",
+      "badge": "Vulkan & Perf",
+      "duration": "~20s",
+      "title": {
+        "en": "Compile WGSL/GLSL shader, hot-reload atomically, and verify crop",
+        "pt": "Compilar shader SPIR-V, fazer hot-reload atômico e validar crop"
+      },
+      "prompt": {
+        "en": "Compile shaders/water.wgsl to SPIR-V with ps5-shader-mcp, verify its descriptor sets match our pipeline layout, upload the compiled .spv atomically to homebrew/PPSA99516/shaders/water.spv via ps5-fs-mcp, press R3 to trigger shader reload on the PS5, and take a cropped screenshot (x=400, y=300, w=800, h=450) to inspect the reflections.",
+        "pt": "Compile shaders/water.wgsl para SPIR-V com ps5-shader-mcp, valide se os descriptor sets batem com o layout do pipeline, envie o .spv atomicamente para homebrew/PPSA99516/shaders/water.spv via ps5-fs-mcp, aperte R3 para recarregar shaders no PS5 e tire um screenshot com crop (x=400, y=300, w=800, h=450) para inspecionar os reflexos."
+      },
+      "tools": [
+        "ps5_shader_compile",
+        "ps5_shader_reflect",
+        "ps5_fs_write",
+        "ps5_press",
+        "ps5_take_screenshot"
+      ],
+      "output": "SPIR-V valid (14.2 KiB) | bindings: set=0 [UBO, Sampler2D]\nAtomic write OK (sha256 verified)\n[ImageContent: 800x450 cropped live frame attached]"
+    },
+    {
+      "id": "pb-audio",
+      "category": "qa",
+      "badge": "Visual & Audio QA",
+      "duration": "~15s",
+      "title": {
+        "en": "Record 5s gameplay clip and audit audio silence, clipping & spectrogram",
+        "pt": "Gravar clipe de 5s e auditar silêncio, clipping e espectrograma"
+      },
+      "prompt": {
+        "en": "Record a 5-second 1080p clip with game audio enabled using ps5-screen-mcp, extract the audio track, and analyze it with ps5-audio-mcp to check for unintended silence, clipping samples, or dropout glitches. Return the Magma PNG spectrogram so you can visually verify the frequency spectrum.",
+        "pt": "Grave um clipe 1080p de 5 segundos com áudio do jogo usando ps5-screen-mcp, extraia a faixa de áudio e analise com ps5-audio-mcp para detectar silêncio indevido, clipping ou dropouts. Retorne o espectrograma PNG Magma para validar visualmente o espectro de frequências."
+      },
+      "tools": [
+        "ps5_record_clip",
+        "ps5_audio_analyze_wav",
+        "ps5_audio_spectrogram"
+      ],
+      "output": "is_silent: false | peak_dbfs: -2.4 | rms_dbfs: -14.1\nclipping_samples: 0 | dropout_runs: 0 | dominant_freq_hz: 440.2\n[ImageContent: spectrogram_magma.png attached]"
+    },
+    {
+      "id": "pb-build",
+      "category": "build",
+      "badge": "Build & Hardware",
+      "duration": "~25s",
+      "title": {
+        "en": "Full pre-release title audit, ELF NID check & hardware probe",
+        "pt": "Auditoria pré-release de título, NIDs ELF e probe de hardware"
+      },
+      "prompt": {
+        "en": "Audit ./dist/PPSA99516 with ps5-pkg-mcp (param.json, icon0.png, ELF64) and ps5-elf-mcp (.bss budget + NID compatibility across FW 4.03–14.42). Then query my PS5 with ps5-sysprobe-mcp (firmware, VideoOut 4K/HDR mode, /data & /mnt/usb0..3 storage) and list installed titles page by page with ps5-title-mcp.",
+        "pt": "Audite ./dist/PPSA99516 com ps5-pkg-mcp (param.json, icon0.png, ELF64) e ps5-elf-mcp (orçamento .bss + compatibilidade de NIDs em FW 4.03–14.42). Depois consulte meu PS5 com ps5-sysprobe-mcp (firmware, modo VideoOut 4K/HDR, armazenamento /data e /mnt/usb0..3) e liste os títulos instalados paginados com ps5-title-mcp."
+      },
+      "tools": [
+        "ps5_pkg_inspect_project",
+        "ps5_elf_audit",
+        "ps5_sys_info",
+        "ps5_sys_video_mode",
+        "ps5_sys_storage",
+        "ps5_title_list_installed"
+      ],
+      "output": "param.json: valid | .bss: 184 KiB | NIDs: 100% FW 4.03–14.42\nConsole: FW13.60 | VideoOut: 3840x2160@60Hz | /mnt/usb0: mounted (123.8 GB)\nTitles: 36 installed (pages: 12 + 12 + 12, 0 truncated)"
+    }
+  ],
+  "quickstart": [
+    {
+      "id": "claude",
+      "label": "Claude Code",
+      "note": {
+        "en": "Direct Streamable HTTP connection to on-console Rust daemons — zero PC proxy required.",
+        "pt": "Conexão Streamable HTTP direta aos daemons Rust no console — zero proxy no PC."
+      },
+      "code": "# Replace <PS5_IP> and each daemon's independent 6-digit PIN from /data/<daemon>/pin.txt\nclaude mcp add --transport http ps5launcher   http://<PS5_IP>:8744/mcp --header \"Authorization: Bearer <LAUNCHER_PIN>\"\nclaude mcp add --transport http ps5-input     http://<PS5_IP>:9096/mcp --header \"Authorization: Bearer <INPUT_PIN>\"\nclaude mcp add --transport http ps5-log       http://<PS5_IP>:9100/mcp --header \"Authorization: Bearer <LOG_PIN>\"\nclaude mcp add --transport http ps5-perf      http://<PS5_IP>:9099/mcp --header \"Authorization: Bearer <PERF_PIN>\"\nclaude mcp add --transport http ps5-sysprobe  http://<PS5_IP>:9104/mcp --header \"Authorization: Bearer <SYSPROBE_PIN>\"\nclaude mcp add --transport http ps5-title     http://<PS5_IP>:9102/mcp --header \"Authorization: Bearer <TITLE_PIN>\""
+    },
+    {
+      "id": "codex",
+      "label": "OpenAI Codex",
+      "note": {
+        "en": "Register on-console Streamable HTTP endpoints + host vision server via Codex CLI.",
+        "pt": "Registre os endpoints Streamable HTTP no console + servidor de visão no host via Codex CLI."
+      },
+      "code": "# On-console Rust no_std MCP servers\ncodex mcp add ps5launcher  --url http://<PS5_IP>:8744/mcp --bearer-token-env-var PS5_LAUNCHER_PIN\ncodex mcp add ps5-input    --url http://<PS5_IP>:9096/mcp --bearer-token-env-var PS5_INPUT_PIN\ncodex mcp add ps5-log      --url http://<PS5_IP>:9100/mcp --bearer-token-env-var PS5_LOG_PIN\ncodex mcp add ps5-debug    --url http://<PS5_IP>:9094/mcp --bearer-token-env-var PS5_DEBUG_PIN\n\n# Host companion (live AVCap2 screenshots, burst & MP4 clips)\ncodex mcp add ps5-screenshot --env PS5_HOST=<PS5_IP> --env PS5_SHOT_PIN=<SHOT_PIN> -- uvx ps5-screenshot-mcp"
+    },
+    {
+      "id": "json",
+      "label": "Antigravity / MCP JSON",
+      "note": {
+        "en": "Standard MCP Streamable HTTP JSON snippet compatible with Antigravity and MCP 2025-03-26 clients.",
+        "pt": "Snippet JSON MCP Streamable HTTP padrão compatível com Antigravity e clientes MCP 2025-03-26."
+      },
+      "code": "{\n  \"mcpServers\": {\n    \"ps5launcher\": {\n      \"serverUrl\": \"http://<PS5_IP>:8744/mcp\",\n      \"headers\": { \"Authorization\": \"Bearer <LAUNCHER_PIN>\" }\n    },\n    \"ps5-input\": {\n      \"serverUrl\": \"http://<PS5_IP>:9096/mcp\",\n      \"headers\": { \"Authorization\": \"Bearer <INPUT_PIN>\" }\n    },\n    \"ps5-log\": {\n      \"serverUrl\": \"http://<PS5_IP>:9100/mcp\",\n      \"headers\": { \"Authorization\": \"Bearer <LOG_PIN>\" }\n    },\n    \"ps5-sysprobe\": {\n      \"serverUrl\": \"http://<PS5_IP>:9104/mcp\",\n      \"headers\": { \"Authorization\": \"Bearer <SYSPROBE_PIN>\" }\n    }\n  }\n}"
+    },
+    {
+      "id": "pins",
+      "label": "PIN Provisioning (6B)",
+      "note": {
+        "en": "Provision independent 6-digit PINs per daemon with --dry-run preview and zero secrets printed to logs.",
+        "pt": "Provisione PINs independentes de 6 dígitos por daemon com simulação --dry-run e zero segredos impressos em logs."
+      },
+      "code": "# 1. Simulate changes first (never prints PINs, preserves valid existing pin.txt files)\npython scripts/provision_pins.py --ftp-host <PS5_IP> --dry-run\n\n# 2. Apply independent random 6-digit PINs with 0600 permissions\npython scripts/provision_pins.py --ftp-host <PS5_IP> --apply\n\n# 3. Rotate specific daemons explicitly when needed\npython scripts/provision_pins.py --ftp-host <PS5_IP> --daemons ps5-title-mcp ps5-sysprobe-mcp --apply --rotate"
+    }
+  ]
+}
