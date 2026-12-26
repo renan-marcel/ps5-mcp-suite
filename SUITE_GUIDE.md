@@ -143,3 +143,20 @@ A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilh
 - **Teardown determinístico:** todos os recursos nativos do PS5 (`ResourceArbitrator 180/182`, `/dev/hid` virtual pad, sockets) são sempre liberados em desconexão, erro ou `SIGTERM`.
 - **Zero instalação no PC para 6 daemons nativos:** basta subir o `.elf` no console e apontar o cliente MCP para `http://IP_DO_PS5:<porta>/mcp`.
 - **CI reprodutível e verificado:** todas as releases publicam binários compilados via Docker/GitHub Actions com `SHA256SUMS` e validação E2E contra o SDK oficial do MCP.
+
+---
+
+## Próximos Projetos Planejados (Fases 4 e 5)
+
+| # | Projeto | Fase | Onde roda | Resumo |
+| :-: | :--- | :---: | :---: | :--- |
+| 11 | **`ps5-qa-mcp`** | Fase 4 | PC (`:8800`) | Orquestrador declarativo de testes E2E em hardware real (relatórios HTML/JUnit) |
+| 12 | **`ps5-trace-mcp`** | Fase 4 | PS5 + PC (`:8801`) | Profiler de frame-time (FPS, p50/p95/p99, stutters) e spans CPU/GPU com export Perfetto |
+| 13 | **`ps5-shader-mcp`** | Fase 4 | PC (`:8802`) | Compilação GLSL/HLSL/WGSL → SPIR-V, `spirv-val`, reflexão e hot-reload Vulkan/RADV |
+| 14 | **`ps5-audio-mcp`** | Fase 4 | PS5 (`:9101`) + PC | Captura PCM (recurso `182`), análise RMS/clipping, espectrogramas PNG e microfone DualSense |
+| 15 | **`ps5-elf-mcp`** | Fase 5 | PC (`:8804`) | Auditoria estática ELF/SELF/PRX, tradução de NIDs, orçamento `.bss` e diff de builds |
+| 16 | **`ps5-title-mcp`** | Fase 5 | PS5 (`:9102`) | Gestão on-console de títulos nativos (`PPSAxxxxx`), USB (`/mnt/usb0`) e `ShadowMountPlus` |
+| 17 | **`ps5-save-mcp`** | Fase 5 | PS5 (`:9103`) | Snapshots, diff e rollback determinístico de savegames, configs e caches de teste |
+| 18 | **`ps5-sysprobe-mcp`** | Fase 5 | PS5 (`:9104`) | Probe de capacidades (`PS5_PayloadSDK`), saída HDR/VRR/120Hz e módulos `.sprx` multi-FW |
+
+Detalhes completos no [ROADMAP.md](ROADMAP.md) e no portal interativo em https://renan-marcel.github.io/ps5-mcp-suite/#catalogo.

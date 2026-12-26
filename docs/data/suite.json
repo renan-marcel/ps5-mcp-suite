@@ -328,6 +328,158 @@
         "Staging determinístico com MANIFEST.sha256 e diff SHA-256 entre builds",
         "Deploy direto por FTP passivo em Rust puro para o PS5 (ftpsrv.elf)"
       ]
+    },
+    {
+      "id": "ps5-qa-mcp",
+      "name": "ps5-qa-mcp",
+      "role": "Orquestrador E2E & QA em Hardware",
+      "phase": "Fase 4 — Gráficos, Profiling & QA",
+      "status": "planned",
+      "version": "roadmap",
+      "language": "Rust puro (Host PC)",
+      "port": "8800 (/mcp + Web UI + CLI)",
+      "firmware": "Host PC (All FWs)",
+      "repo": "",
+      "summary": "Orquestrador declarativo de cenários E2E (TOML/YAML) que combina launcher, input, captura, visual-diff, logs e perf para rodar suítes de regressão automatizadas no PS5 real com relatórios HTML/JUnit.",
+      "highlights": [
+        "Roteiros declarativos: launch → espera visual → macro DualSense → asserts",
+        "Validação conjunta de SSIM, ausência de crashes em klog e limites de RAM",
+        "Geração de relatórios HTML/JUnit com screenshots e evidências anexadas",
+        "Execução de regressões noturnas e CI contínuo em hardware real"
+      ]
+    },
+    {
+      "id": "ps5-trace-mcp",
+      "name": "ps5-trace-mcp",
+      "role": "Profiler de Frame-Time & Spans",
+      "phase": "Fase 4 — Gráficos, Profiling & QA",
+      "status": "planned",
+      "version": "roadmap",
+      "language": "Rust no_std (crate) + Host PC",
+      "port": "8801 (/mcp + UDP)",
+      "firmware": "1.00–14.42 (PS5) + Host PC",
+      "repo": "",
+      "summary": "Profiler leve de frame-time e spans CPU/GPU para jogos e Vulkan/RADV: mede FPS, p50/p95/p99, 1% lows, stutters (>16.6ms) e exporta timelines compatíveis com Perfetto / Chrome Tracing.",
+      "highlights": [
+        "Mini-crate no_std de telemetria de spans (vkQueueSubmit, shader, física, IO)",
+        "Estatísticas de FPS, p50/p95/p99, 1% lows e detecção de stutters",
+        "Comparação A/B de execuções para comprovar ganhos de otimização",
+        "Exportação direta de traces para Perfetto e Chrome Tracing"
+      ]
+    },
+    {
+      "id": "ps5-shader-mcp",
+      "name": "ps5-shader-mcp",
+      "role": "Shaders Vulkan / RADV & Hot-Reload",
+      "phase": "Fase 4 — Gráficos, Profiling & QA",
+      "status": "planned",
+      "version": "roadmap",
+      "language": "Rust puro (Host PC + SPIR-V)",
+      "port": "8802 (/mcp)",
+      "firmware": "Host PC (All FWs)",
+      "repo": "",
+      "summary": "Compila GLSL/HLSL/WGSL para SPIR-V, executa spirv-val, inspeciona descriptor sets e push constants, compara variantes e faz hot-reload no PS5 integrado à validação visual.",
+      "highlights": [
+        "Compilação e validação SPIR-V (GLSL / HLSL / WGSL + spirv-val)",
+        "Reflexão automática de bindings, descriptor sets e push constants",
+        "Diff estrutural entre variantes de shaders SPIR-V",
+        "Hot-reload automático no PS5 + validação via ps5-visual-diff-mcp"
+      ]
+    },
+    {
+      "id": "ps5-audio-mcp",
+      "name": "ps5-audio-mcp",
+      "role": "Análise de Áudio & Microfone DualSense",
+      "phase": "Fase 4 — Gráficos, Profiling & QA",
+      "status": "planned",
+      "version": "roadmap",
+      "language": "Rust no_std (PS5) + Host PC",
+      "port": "9101 (/mcp) + 8803 (Host)",
+      "firmware": "4.00–14.42",
+      "repo": "",
+      "summary": "Dá 'ouvidos' ao agente: captura PCM de saída (recurso 182 / libSceAvcap2) e microfone do DualSense, detectando mudo, clipping e crackling e gerando espectrogramas PNG em MCP ImageContent.",
+      "highlights": [
+        "Captura PCM de saída via recurso 182 com teardown garantido",
+        "Detecção automática de silêncio, clipping, peak dBFS e dropouts",
+        "Espectrogramas PNG retornados como MCP ImageContent para visão do agente",
+        "Probe e validação do microfone integrado do DualSense"
+      ]
+    },
+    {
+      "id": "ps5-elf-mcp",
+      "name": "ps5-elf-mcp",
+      "role": "Auditoria Estática ELF / SELF / NIDs",
+      "phase": "Fase 5 — Binários, Títulos & Ambiente",
+      "status": "planned",
+      "version": "roadmap",
+      "language": "Rust puro (Host PC)",
+      "port": "8804 (/mcp + CLI)",
+      "firmware": "Host PC (All FWs)",
+      "repo": "",
+      "summary": "Analisa binários ELF/SELF/PRX do PS5 localmente: audita orçamento de .text/.data/.bss, traduz NIDs para nomes de símbolos, verifica compatibilidade multi-FW e gera bloat diff entre builds.",
+      "highlights": [
+        "Auditoria de orçamento .text / .data / .bss para payloads no_std",
+        "Resolução automática de NIDs do PS5 para nomes legíveis de funções",
+        "Verificação de disponibilidade de símbolos em múltiplos firmwares",
+        "Bloat diff função a função comparando builds antes e depois"
+      ]
+    },
+    {
+      "id": "ps5-title-mcp",
+      "name": "ps5-title-mcp",
+      "role": "Gestão On-Console de Títulos & USB",
+      "phase": "Fase 5 — Binários, Títulos & Ambiente",
+      "status": "planned",
+      "version": "roadmap",
+      "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
+      "port": "9102 (/mcp + Web UI)",
+      "firmware": "1.00–14.42",
+      "repo": "",
+      "summary": "Daemon on-console complementar ao ps5-pkg-mcp para gerenciar títulos nativos (PPSAxxxxx), listar dispositivos USB (/mnt/usb0), checar espaço livre, validar checksums e preparar montagens ShadowMountPlus.",
+      "highlights": [
+        "Listagem e inspeção de títulos nativos instalados e montados (PPSAxxxxx)",
+        "Monitoramento de dispositivos USB (/mnt/usb0) e espaço em /data e /user",
+        "Validação on-console de eboot.bin, libc.prx, param.json e icon0.png",
+        "Preparação rápida de pastas para ShadowMountPlus e loaders homebrew"
+      ]
+    },
+    {
+      "id": "ps5-save-mcp",
+      "name": "ps5-save-mcp",
+      "role": "Snapshots & Rollback de Savegames",
+      "phase": "Fase 5 — Binários, Títulos & Ambiente",
+      "status": "planned",
+      "version": "roadmap",
+      "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
+      "port": "9103 (/mcp)",
+      "firmware": "1.00–14.42",
+      "repo": "",
+      "summary": "Cria snapshots nomeados, compara alterações e executa rollback determinístico de savegames, configs e caches de shaders no PS5 entre rodadas de teste automatizadas.",
+      "highlights": [
+        "Snapshots rápidos de diretórios de save, configs e shader caches",
+        "Rollback determinístico antes de cada cenário de teste",
+        "Diff de arquivos criados, modificados e removidos durante a execução",
+        "Ideal para testar fases/telas específicas sem recomeçar o jogo"
+      ]
+    },
+    {
+      "id": "ps5-sysprobe-mcp",
+      "name": "ps5-sysprobe-mcp",
+      "role": "Hardware Probe, HDR/VRR & Multi-FW",
+      "phase": "Fase 5 — Binários, Títulos & Ambiente",
+      "status": "planned",
+      "version": "roadmap",
+      "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
+      "port": "9104 (/mcp + Web UI)",
+      "firmware": "1.00–14.42",
+      "repo": "",
+      "summary": "Expõe via MCP a camada de probe do PS5_PayloadSDK: consulta firmware exato, modo VideoOut (resolução, HDR, VRR, 120Hz), módulos .sprx carregados e limites reais de memória direta/flexível.",
+      "highlights": [
+        "Diagnóstico completo de firmware, capacidades do kernel e módulos .sprx",
+        "Inspeção da saída de vídeo VideoOut (resolução, HDR, VRR, taxa de quadros)",
+        "Medição real de limites de memória direta e flexível por contexto",
+        "Relatório comparável entre firmwares (ex.: FW 4.03 vs 13.60 vs 14.42)"
+      ]
     }
   ]
 }

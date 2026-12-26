@@ -881,6 +881,94 @@
           "Native TextContent and zero-copy Base64 ImageContent support",
           "Shared foundation powering every new Rust MCP server in the suite"
         ]
+      },
+      "ps5-qa-mcp": {
+        "role": "E2E & Hardware QA Orchestrator",
+        "phase": "Phase 4 — Graphics, Profiling & QA",
+        "summary": "Declarative E2E scenario runner (TOML/YAML) combining launcher, input, screen capture, visual-diff, logs, and perf to run automated regression suites on real PS5 hardware with HTML/JUnit reports.",
+        "highlights": [
+          "Declarative scripts: launch → visual wait → DualSense macro → assertions",
+          "Combined SSIM checks, zero-crash klog validation & RAM leak thresholds",
+          "HTML/JUnit test reports with attached screenshots and evidence",
+          "Nightly regressions and continuous real-hardware CI on PS5"
+        ]
+      },
+      "ps5-trace-mcp": {
+        "role": "Frame-Time & Span Profiler",
+        "phase": "Phase 4 — Graphics, Profiling & QA",
+        "summary": "Lightweight CPU/GPU frame-time and span profiler for games and Vulkan/RADV: measures FPS, p50/p95/p99, 1% lows, stutters (>16.6ms), and exports Perfetto / Chrome Tracing timelines.",
+        "highlights": [
+          "Compact no_std span telemetry crate (vkQueueSubmit, shaders, physics, IO)",
+          "Real-time FPS, p50/p95/p99, 1% lows, and stutter detection",
+          "Before/after run comparison to prove optimization gains",
+          "Direct export to Perfetto and Chrome Tracing formats"
+        ]
+      },
+      "ps5-shader-mcp": {
+        "role": "Vulkan / RADV Shaders & Hot-Reload",
+        "phase": "Phase 4 — Graphics, Profiling & QA",
+        "summary": "Compiles GLSL/HLSL/WGSL to SPIR-V, runs spirv-val, reflects descriptor sets and push constants, diffs shader variants, and hot-reloads onto PS5 with visual verification.",
+        "highlights": [
+          "GLSL / HLSL / WGSL → SPIR-V compilation and spirv-val validation",
+          "Automatic reflection of bindings, descriptor sets & push constants",
+          "Structural diffing between SPIR-V shader variants",
+          "Automatic PS5 hot-reload paired with ps5-visual-diff-mcp verification"
+        ]
+      },
+      "ps5-audio-mcp": {
+        "role": "Audio Analysis & DualSense Mic",
+        "phase": "Phase 4 — Graphics, Profiling & QA",
+        "summary": "Gives AI agents ears: captures output PCM (resource 182 / libSceAvcap2) and DualSense mic streams to detect silence, clipping, and crackling, returning PNG spectrograms as MCP ImageContent.",
+        "highlights": [
+          "Output PCM capture via resource 182 with guaranteed teardown",
+          "Automatic silence, clipping, peak dBFS, and dropout detection",
+          "PNG spectrograms returned as MCP ImageContent for visual inspection",
+          "DualSense built-in microphone capture and probe support"
+        ]
+      },
+      "ps5-elf-mcp": {
+        "role": "Static ELF / SELF / NID Auditor",
+        "phase": "Phase 5 — Binaries, Titles & Environment",
+        "summary": "Statically audits PS5 ELF/SELF/PRX binaries on the host: checks .text/.data/.bss budgets, resolves PS5 NIDs to readable symbol names, verifies multi-FW compatibility, and computes build bloat diffs.",
+        "highlights": [
+          ".text / .data / .bss section budget checks for no_std payloads",
+          "Automatic PS5 NID resolution to human-readable symbol names",
+          "Cross-firmware symbol availability verification",
+          "Function-level bloat diffing across builds"
+        ]
+      },
+      "ps5-title-mcp": {
+        "role": "On-Console Title & USB Manager",
+        "phase": "Phase 5 — Binaries, Titles & Environment",
+        "summary": "On-console companion to ps5-pkg-mcp for managing native titles (PPSAxxxxx), listing USB storage (/mnt/usb0), checking free space, verifying checksums, and staging folders for ShadowMountPlus.",
+        "highlights": [
+          "Inspect installed and mounted native PS5 titles (PPSAxxxxx)",
+          "List USB devices (/mnt/usb0) and check /data & /user free space",
+          "On-console checksum verification for eboot.bin, libc.prx & param.json",
+          "Streamlined staging for ShadowMountPlus and homebrew loaders"
+        ]
+      },
+      "ps5-save-mcp": {
+        "role": "Savegame Snapshots & Rollback",
+        "phase": "Phase 5 — Binaries, Titles & Environment",
+        "summary": "Creates named snapshots, diffs state changes, and performs deterministic rollbacks of savegames, configs, and shader caches on PS5 between automated test runs.",
+        "highlights": [
+          "Fast named snapshots for save data, configs, and shader caches",
+          "Deterministic rollback before every automated test scenario",
+          "File-level diff of created, modified, and deleted state",
+          "Jump straight into target game screens without replaying"
+        ]
+      },
+      "ps5-sysprobe-mcp": {
+        "role": "Hardware Probe, HDR/VRR & Multi-FW",
+        "phase": "Phase 5 — Binaries, Titles & Environment",
+        "summary": "Exposes the PS5_PayloadSDK capability probe over MCP: exact firmware, VideoOut mode (resolution, HDR, VRR, 120Hz), loaded .sprx modules, and real direct/flexible memory limits.",
+        "highlights": [
+          "Exact firmware, kernel capability & loaded .sprx diagnostics",
+          "VideoOut inspection (resolution, HDR, VRR, refresh rate)",
+          "Real direct & flexible memory limit probing per execution context",
+          "Structured reports to compare FW 4.03 vs 13.60 vs 14.42 behavior"
+        ]
       }
     },
     "es": {
@@ -938,6 +1026,46 @@
         "role": "SDK Base MCP en Rust no_std",
         "phase": "Fase 1 — Bucle Autónomo",
         "summary": "Base reutilizable en Rust no_std para ejecutar servidores MCP Streamable HTTP (2025-03-26) directamente en la PS5, con HTTP/1.1, JSON-RPC, PIN + bloqueo 30s y TextContent/ImageContent."
+      },
+      "ps5-qa-mcp": {
+        "role": "Orquestador E2E y QA en Hardware",
+        "phase": "Fase 4 — Gráficos, Profiling y QA",
+        "summary": "Orquestador declarativo de escenarios E2E (TOML/YAML) que une launcher, input, captura, visual-diff, logs y perf para ejecutar pruebas automatizadas en PS5 real con reportes HTML/JUnit."
+      },
+      "ps5-trace-mcp": {
+        "role": "Profiler de Frame-Time y Spans",
+        "phase": "Fase 4 — Gráficos, Profiling y QA",
+        "summary": "Profiler ligero de frame-time y spans CPU/GPU para juegos y Vulkan/RADV: mide FPS, p50/p95/p99, 1% lows, stutters y exporta trazas Perfetto / Chrome Tracing."
+      },
+      "ps5-shader-mcp": {
+        "role": "Shaders Vulkan / RADV y Hot-Reload",
+        "phase": "Fase 4 — Gráficos, Profiling y QA",
+        "summary": "Compila GLSL/HLSL/WGSL a SPIR-V, valida con spirv-val, inspecciona descriptor sets y push constants y hace hot-reload en PS5 con verificación visual."
+      },
+      "ps5-audio-mcp": {
+        "role": "Análisis de Audio y Micrófono DualSense",
+        "phase": "Fase 4 — Gráficos, Profiling y QA",
+        "summary": "Captura audio PCM de salida (recurso 182) y micrófono del DualSense, detecta silencio/clipping/glitches y devuelve espectrogramas PNG como MCP ImageContent."
+      },
+      "ps5-elf-mcp": {
+        "role": "Auditoría Estática ELF / SELF / NIDs",
+        "phase": "Fase 5 — Binarios, Títulos y Entorno",
+        "summary": "Audita binarios ELF/SELF/PRX de PS5 localmente: presupuesto .text/.data/.bss, traducción de NIDs, compatibilidad multi-FW y bloat diff entre builds."
+      },
+      "ps5-title-mcp": {
+        "role": "Gestión On-Console de Títulos y USB",
+        "phase": "Fase 5 — Binarios, Títulos y Entorno",
+        "summary": "Daemon en PS5 para inspeccionar títulos nativos (PPSAxxxxx), dispositivos USB (/mnt/usb0), espacio libre, checksums y staging para ShadowMountPlus."
+      },
+      "ps5-save-mcp": {
+        "role": "Snapshots y Rollback de Partidas",
+        "phase": "Fase 5 — Binarios, Títulos y Entorno",
+        "summary": "Crea snapshots con nombre, compara cambios y restaura partidas guardadas, configs y cachés de shaders entre pruebas automatizadas en PS5."
+      },
+      "ps5-sysprobe-mcp": {
+        "role": "Sonda de Hardware, HDR/VRR y Multi-FW",
+        "phase": "Fase 5 — Binarios, Títulos y Entorno",
+        "summary": "Expone por MCP el probe de PS5_PayloadSDK: firmware exacto, modo VideoOut (HDR/VRR/120Hz), módulos .sprx cargados y límites reales de memoria."
       }
     },
     "zh": {
@@ -995,6 +1123,46 @@
         "role": "Rust no_std MCP 基础库",
         "phase": "阶段 1 — 自主闭环",
         "summary": "面向 PS5 的可复用 no_std Rust 基础框架，直接在主机运行 MCP Streamable HTTP (2025-03-26)、HTTP/1.1、零分配 JSON-RPC 与 PIN 鉴权。"
+      },
+      "ps5-qa-mcp": {
+        "role": "实机端到端 QA 编排器",
+        "phase": "阶段 4 — 图形、性能剖析与 QA",
+        "summary": "声明式 E2E 测试编排器（TOML/YAML），串联启动、手柄输入、截屏、视觉回归、日志与内存检查，在真实 PS5 上输出 HTML/JUnit 报告。"
+      },
+      "ps5-trace-mcp": {
+        "role": "帧时间与 Span 剖析器",
+        "phase": "阶段 4 — 图形、性能剖析与 QA",
+        "summary": "面向游戏与 Vulkan/RADV 的轻量级 CPU/GPU 帧时间剖析器，统计 FPS、p50/p95/p99、1% low 与卡顿，并导出 Perfetto / Chrome Tracing。"
+      },
+      "ps5-shader-mcp": {
+        "role": "Vulkan/RADV 着色器与热重载",
+        "phase": "阶段 4 — 图形、性能剖析与 QA",
+        "summary": "将 GLSL/HLSL/WGSL 编译并校验为 SPIR-V，反射绑定与 push constants，并自动热重载至 PS5 联动视觉比对。"
+      },
+      "ps5-audio-mcp": {
+        "role": "音频分析与 DualSense 麦克风",
+        "phase": "阶段 4 — 图形、性能剖析与 QA",
+        "summary": "通过资源 182 采集输出 PCM 及 DualSense 麦克风音频，检测静音、削波和杂音，并将 PNG 频谱图作为 MCP ImageContent 返回。"
+      },
+      "ps5-elf-mcp": {
+        "role": "ELF / SELF / NID 静态审计",
+        "phase": "阶段 5 — 二进制、应用与环境",
+        "summary": "在主机端静态审计 PS5 ELF/SELF/PRX：检查 .text/.data/.bss 预算、解析 NID 符号、检查多固件兼容性并对比体积膨胀。"
+      },
+      "ps5-title-mcp": {
+        "role": "主机端应用与 USB 管理",
+        "phase": "阶段 5 — 二进制、应用与环境",
+        "summary": "PS5 本机守护进程，用于管理原生应用（PPSAxxxxx）、USB 设备（/mnt/usb0）、磁盘空间、校验和及 ShadowMountPlus 挂载准备。"
+      },
+      "ps5-save-mcp": {
+        "role": "存档快照与状态回滚",
+        "phase": "阶段 5 — 二进制、应用与环境",
+        "summary": "在自动化测试轮次间对 PS5 存档、配置和着色器缓存进行命名快照、差异比对与确定性回滚。"
+      },
+      "ps5-sysprobe-mcp": {
+        "role": "硬件探针、HDR/VRR 与多固件诊断",
+        "phase": "阶段 5 — 二进制、应用与环境",
+        "summary": "通过 MCP 暴露 PS5_PayloadSDK 能力探针：精确固件、VideoOut（HDR/VRR/120Hz）、已加载 .sprx 模块与实测直接/弹性内存上限。"
       }
     },
     "hi": {
@@ -1052,6 +1220,46 @@
         "role": "साझा Rust no_std MCP SDK",
         "phase": "चरण 1 — स्वायत्त लूप",
         "summary": "PS5 पर सीधे नेटिव MCP Streamable HTTP (2025-03-26) सर्वर चलाने के लिए पुन: प्रयोज्य no_std Rust आधार, HTTP/1.1, JSON-RPC और PIN लॉकआउट के साथ।"
+      },
+      "ps5-qa-mcp": {
+        "role": "हार्डवेयर E2E और QA ऑर्केस्ट्रेटर",
+        "phase": "चरण 4 — ग्राफ़िक्स, प्रोफ़ाइलिंग और QA",
+        "summary": "TOML/YAML में डिक्लेरेटिव E2E टेस्ट रनर जो लॉन्चर, इनपुट, स्क्रीन, विज़ुअल-डिफ़, लॉग्स और पर्फ़ को जोड़कर असली PS5 पर HTML/JUnit रिपोर्ट बनाता है।"
+      },
+      "ps5-trace-mcp": {
+        "role": "फ़्रेम-टाइम और स्पैन प्रोफ़ाइलर",
+        "phase": "चरण 4 — ग्राफ़िक्स, प्रोफ़ाइलिंग और QA",
+        "summary": "गेम्स और Vulkan/RADV के लिए हल्का CPU/GPU प्रोफ़ाइलर: FPS, p50/p95/p99, 1% lows, स्टटर और Perfetto / Chrome Tracing एक्सपोर्ट।"
+      },
+      "ps5-shader-mcp": {
+        "role": "Vulkan / RADV शेडर और हॉट-रीलोड",
+        "phase": "चरण 4 — ग्राफ़िक्स, प्रोफ़ाइलिंग और QA",
+        "summary": "GLSL/HLSL/WGSL को SPIR-V में कंपाइल व spirv-val से सत्यापित करता है, बाइंडिंग्स दिखाता है और PS5 पर हॉट-रीलोड करता है।"
+      },
+      "ps5-audio-mcp": {
+        "role": "ऑडियो विश्लेषण और DualSense माइक",
+        "phase": "चरण 4 — ग्राफ़िक्स, प्रोफ़ाइलिंग और QA",
+        "summary": "रिसोर्स 182 से आउटपुट PCM व DualSense माइक कैप्चर, साइलेंस/क्लिपिंग जांच और MCP ImageContent के रूप में PNG स्पेक्ट्रोग्राम।"
+      },
+      "ps5-elf-mcp": {
+        "role": "स्टैटिक ELF / SELF / NID ऑडिटर",
+        "phase": "चरण 5 — बाइनरी, टाइटल और एनवायरनमेंट",
+        "summary": "PS5 ELF/SELF/PRX बाइनरी का विश्लेषण: .text/.data/.bss बजट, NID से नाम अनुवाद, मल्टी-FW जांच और बिल्ड ब्लोट डिफ़।"
+      },
+      "ps5-title-mcp": {
+        "role": "ऑन-कंसोल टाइटल और USB मैनेजर",
+        "phase": "चरण 5 — बाइनरी, टाइटल और एनवायरनमेंट",
+        "summary": "PS5 पर नेटिव टाइटल (PPSAxxxxx), USB (/mnt/usb0), फ़्री स्पेस, चेकसम और ShadowMountPlus स्टेजिंग प्रबंधन।"
+      },
+      "ps5-save-mcp": {
+        "role": "सेवगेम स्नैपशॉट और रोलबैक",
+        "phase": "चरण 5 — बाइनरी, टाइटल और एनवायरनमेंट",
+        "summary": "ऑटोमेटेड टेस्ट रन के बीच PS5 सेवगेम, कॉन्फ़िग और शेडर कैश का स्नैपशॉट, डिफ़ और सटीक रोलबैक।"
+      },
+      "ps5-sysprobe-mcp": {
+        "role": "हार्डवेयर प्रोब, HDR/VRR और मल्टी-FW",
+        "phase": "चरण 5 — बाइनरी, टाइटल और एनवायरनमेंट",
+        "summary": "MCP के ज़रिए PS5_PayloadSDK प्रोब: सटीक फ़र्मवेयर, VideoOut (HDR/VRR/120Hz), लोडेड .sprx मॉड्यूल और वास्तविक मेमोरी सीमाएँ।"
       }
     },
     "ar": {
@@ -1109,6 +1317,46 @@
         "role": "مكتبة Rust no_std MCP الأساسية",
         "phase": "المرحلة 1 — الدورة الذاتية",
         "summary": "أساس مشترك بلغة Rust no_std لتشغيل خوادم MCP Streamable HTTP (2025-03-26) مباشرة على PS5 مع HTTP/1.1 وJSON-RPC وPIN."
+      },
+      "ps5-qa-mcp": {
+        "role": "منسّق اختبارات E2E على العتاد",
+        "phase": "المرحلة 4 — الرسوميات والقياس والاختبار",
+        "summary": "مشغّل سيناريوهات E2E بصيغة TOML/YAML يجمع التشغيل والإدخال والتصوير والمقارنة البصرية والسجلات لإنتاج تقارير HTML/JUnit على PS5 الحقيقي."
+      },
+      "ps5-trace-mcp": {
+        "role": "محلل زمن الإطارات والـ Spans",
+        "phase": "المرحلة 4 — الرسوميات والقياس والاختبار",
+        "summary": "محلل خفيف لزمن الإطارات ومقاطع CPU/GPU لألعاب Vulkan/RADV: يقيس FPS وp50/p95/p99 والتقطيع مع تصدير Perfetto."
+      },
+      "ps5-shader-mcp": {
+        "role": "تظليلات Vulkan/RADV وإعادة التحميل الحية",
+        "phase": "المرحلة 4 — الرسوميات والقياس والاختبار",
+        "summary": "ترجمة GLSL/HLSL/WGSL إلى SPIR-V والتحقق بـ spirv-val وفحص الروابط وإعادة التحميل الفوري على PS5 مع التحقق البصري."
+      },
+      "ps5-audio-mcp": {
+        "role": "تحليل الصوت وميكروفون DualSense",
+        "phase": "المرحلة 4 — الرسوميات والقياس والاختبار",
+        "summary": "التقاط صوت PCM (المورد 182) وميكروفون DualSense لاكتشاف الصمت والتشويه وإرجاع مخططات طيفية PNG عبر MCP ImageContent."
+      },
+      "ps5-elf-mcp": {
+        "role": "تدقيق ELF / SELF / NIDs الساكن",
+        "phase": "المرحلة 5 — الثنائيات والعناوين والبيئة",
+        "summary": "تدقيق ثنائيات ELF/SELF/PRX محلياً: ميزانية .text/.data/.bss وترجمة NIDs وفحص التوافق بين الإصدارات ومقارنة حجم البناء."
+      },
+      "ps5-title-mcp": {
+        "role": "إدارة العناوين وUSB على الجهاز",
+        "phase": "المرحلة 5 — الثنائيات والعناوين والبيئة",
+        "summary": "خدمة على PS5 لإدارة العناوين الأصلية (PPSAxxxxx) وأقراص USB والمساحة الحرة والتحقق من التجزئة وتجهيز ShadowMountPlus."
+      },
+      "ps5-save-mcp": {
+        "role": "لقطات واستعادة ملفات الحفظ",
+        "phase": "المرحلة 5 — الثنائيات والعناوين والبيئة",
+        "summary": "أخذ لقطات مسماة ومقارنة التغييرات واستعادة ملفات الحفظ والإعدادات وذاكرة التظليلات بين جولات الاختبار."
+      },
+      "ps5-sysprobe-mcp": {
+        "role": "فحص العتاد وHDR/VRR وتعدد الإصدارات",
+        "phase": "المرحلة 5 — الثنائيات والعناوين والبيئة",
+        "summary": "توفير مسبار PS5_PayloadSDK عبر MCP: الإصدار الدقيق ووضع VideoOut (HDR/VRR/120Hz) ووحدات .sprx وحدود الذاكرة الحقيقية."
       }
     },
     "fr": {
@@ -1166,6 +1414,46 @@
         "role": "SDK Base MCP Rust no_std",
         "phase": "Phase 1 — Boucle Autonome",
         "summary": "Base réutilisable en Rust no_std pour exécuter des serveurs MCP Streamable HTTP (2025-03-26) directement sur PS5, avec HTTP/1.1, JSON-RPC et PIN."
+      },
+      "ps5-qa-mcp": {
+        "role": "Orchestrateur E2E & QA Matériel",
+        "phase": "Phase 4 — Graphismes, Profiling & QA",
+        "summary": "Orchestrateur déclaratif (TOML/YAML) combinant launcher, input, capture, visual-diff, logs et perf pour lancer des suites E2E sur vraie PS5 avec rapports HTML/JUnit."
+      },
+      "ps5-trace-mcp": {
+        "role": "Profileur Frame-Time & Spans",
+        "phase": "Phase 4 — Graphismes, Profiling & QA",
+        "summary": "Profileur léger CPU/GPU pour jeux et Vulkan/RADV : mesure FPS, p50/p95/p99, 1% lows, stutters et exporte vers Perfetto / Chrome Tracing."
+      },
+      "ps5-shader-mcp": {
+        "role": "Shaders Vulkan / RADV & Hot-Reload",
+        "phase": "Phase 4 — Graphismes, Profiling & QA",
+        "summary": "Compile GLSL/HLSL/WGSL en SPIR-V, valide via spirv-val, inspecte les bindings et recharge à chaud sur PS5 avec contrôle visuel."
+      },
+      "ps5-audio-mcp": {
+        "role": "Analyse Audio & Micro DualSense",
+        "phase": "Phase 4 — Graphismes, Profiling & QA",
+        "summary": "Capture PCM de sortie (ressource 182) et micro DualSense pour détecter silence, écrêtage et craquements, avec spectrogrammes PNG en MCP ImageContent."
+      },
+      "ps5-elf-mcp": {
+        "role": "Audit Statique ELF / SELF / NIDs",
+        "phase": "Phase 5 — Binaires, Titres & Environnement",
+        "summary": "Audite les binaires PS5 ELF/SELF/PRX : budgets .text/.data/.bss, résolution des NIDs, compatibilité multi-FW et bloat diff entre builds."
+      },
+      "ps5-title-mcp": {
+        "role": "Gestion On-Console des Titres & USB",
+        "phase": "Phase 5 — Binaires, Titres & Environnement",
+        "summary": "Daemon sur PS5 pour inspecter les titres natifs (PPSAxxxxx), périphériques USB (/mnt/usb0), espace disque, checksums et staging ShadowMountPlus."
+      },
+      "ps5-save-mcp": {
+        "role": "Snapshots & Rollback de Sauvegardes",
+        "phase": "Phase 5 — Binaires, Titres & Environnement",
+        "summary": "Crée des snapshots nommés, compare et restaure sauvegardes, configurations et caches shaders entre campagnes de tests automatisés."
+      },
+      "ps5-sysprobe-mcp": {
+        "role": "Sonde Matérielle, HDR/VRR & Multi-FW",
+        "phase": "Phase 5 — Binaires, Titres & Environnement",
+        "summary": "Expose via MCP la sonde PS5_PayloadSDK : firmware exact, mode VideoOut (HDR/VRR/120Hz), modules .sprx chargés et limites mémoire réelles."
       }
     },
     "ja": {
@@ -1223,6 +1511,46 @@
         "role": "共通 Rust no_std MCP SDK",
         "phase": "フェーズ 1 — 自律ループ",
         "summary": "PS5 本体でネイティブ MCP Streamable HTTP (2025-03-26) を直接稼働させる再利用可能な no_std Rust 基盤（HTTP/1.1・ゼロ確保 JSON-RPC・PIN 認証）。"
+      },
+      "ps5-qa-mcp": {
+        "role": "実機 E2E / QA オーケストレーター",
+        "phase": "フェーズ 4 — 描画・プロファイリング・QA",
+        "summary": "TOML/YAML 宣言型シナリオで起動・入力・撮影・視覚回帰・ログ・メモリ検証を統合実行し、実機 PS5 で HTML/JUnit レポートを生成。"
+      },
+      "ps5-trace-mcp": {
+        "role": "フレーム時間＆スパンプロファイラ",
+        "phase": "フェーズ 4 — 描画・プロファイリング・QA",
+        "summary": "ゲームや Vulkan/RADV 向けの軽量 CPU/GPU プロファイラ。FPS・p50/p95/p99・1% low・スタッターを計測し Perfetto 形式で出力。"
+      },
+      "ps5-shader-mcp": {
+        "role": "Vulkan / RADV シェーダー＆ホットリロード",
+        "phase": "フェーズ 4 — 描画・プロファイリング・QA",
+        "summary": "GLSL/HLSL/WGSL を SPIR-V コンパイル・spirv-val 検証・バインディング解析し、PS5 実機へホットリロードして視覚検証。"
+      },
+      "ps5-audio-mcp": {
+        "role": "音声解析＆DualSense マイク",
+        "phase": "フェーズ 4 — 描画・プロファイリング・QA",
+        "summary": "リソース 182 からの PCM 出力と DualSense マイクを解析し、無音・クリッピング・ノイズ検出と PNG スペクトログラムを ImageContent で返却。"
+      },
+      "ps5-elf-mcp": {
+        "role": "ELF / SELF / NID 静的監査",
+        "phase": "フェーズ 5 — バイナリ・タイトル・環境",
+        "summary": "PS5 バイナリの .text/.data/.bss 予算チェック、NID シンボル解決、マルチ FW 互換性チェック、ビルド間サイズ差分を解析。"
+      },
+      "ps5-title-mcp": {
+        "role": "実機タイトル＆USB マネージャー",
+        "phase": "フェーズ 5 — バイナリ・タイトル・環境",
+        "summary": "ネイティブタイトル（PPSAxxxxx）、USB（/mnt/usb0）、空き容量、チェックサム検証、ShadowMountPlus 向け配置を PS5 上で管理。"
+      },
+      "ps5-save-mcp": {
+        "role": "セーブデータスナップショット＆復元",
+        "phase": "フェーズ 5 — バイナリ・タイトル・環境",
+        "summary": "自動テスト間でセーブデータ・設定・シェーダーキャッシュの名前付きスナップショット、差分確認、確実なロールバックを実施。"
+      },
+      "ps5-sysprobe-mcp": {
+        "role": "ハードウェアプローブ・HDR/VRR・マルチFW",
+        "phase": "フェーズ 5 — バイナリ・タイトル・環境",
+        "summary": "PS5_PayloadSDK の能力プローブを MCP 化：正確な FW、VideoOut（HDR/VRR/120Hz）、ロード済み .sprx、実メモリ上限を診断。"
       }
     },
     "ru": {
@@ -1280,6 +1608,46 @@
         "role": "Общий Rust no_std MCP SDK",
         "phase": "Фаза 1 — Автономный цикл",
         "summary": "Переиспользуемая библиотека no_std Rust для запуска нативных серверов MCP Streamable HTTP (2025-03-26) прямо на PS5 с HTTP/1.1, JSON-RPC и PIN."
+      },
+      "ps5-qa-mcp": {
+        "role": "E2E и QA-оркестратор на железе",
+        "phase": "Фаза 4 — Графика, профилирование и QA",
+        "summary": "Декларативный E2E-оркестратор (TOML/YAML), объединяющий запуск, ввод, захват, visual-diff, логи и perf на реальной PS5 с отчётами HTML/JUnit."
+      },
+      "ps5-trace-mcp": {
+        "role": "Профайлер Frame-Time и спанов",
+        "phase": "Фаза 4 — Графика, профилирование и QA",
+        "summary": "Лёгкий CPU/GPU-профайлер для игр и Vulkan/RADV: измеряет FPS, p50/p95/p99, 1% lows, статтеры и экспортирует таймлайны в Perfetto."
+      },
+      "ps5-shader-mcp": {
+        "role": "Шейдеры Vulkan / RADV и Hot-Reload",
+        "phase": "Фаза 4 — Графика, профилирование и QA",
+        "summary": "Компилирует GLSL/HLSL/WGSL в SPIR-V, проверяет через spirv-val, анализирует биндинги и делает hot-reload на PS5 с визуальной проверкой."
+      },
+      "ps5-audio-mcp": {
+        "role": "Анализ аудио и микрофон DualSense",
+        "phase": "Фаза 4 — Графика, профилирование и QA",
+        "summary": "Захват PCM-выхода (ресурс 182) и микрофона DualSense, детекция тишины/клиппинга/треска и возврат PNG-спектрограмм через MCP ImageContent."
+      },
+      "ps5-elf-mcp": {
+        "role": "Статический аудит ELF / SELF / NID",
+        "phase": "Фаза 5 — Бинарники, тайтлы и среда",
+        "summary": "Анализ бинарников PS5 на ПК: бюджет .text/.data/.bss, расшифровка NID, проверка совместимости с прошивками и bloat-diff между сборками."
+      },
+      "ps5-title-mcp": {
+        "role": "Управление тайтлами и USB на PS5",
+        "phase": "Фаза 5 — Бинарники, тайтлы и среда",
+        "summary": "Демон на PS5 для управления нативными тайтлами (PPSAxxxxx), USB-накопителями (/mnt/usb0), свободным местом, хешами и подготовкой ShadowMountPlus."
+      },
+      "ps5-save-mcp": {
+        "role": "Снапшоты и откат сохранений",
+        "phase": "Фаза 5 — Бинарники, тайтлы и среда",
+        "summary": "Именованные снапшоты, diff и детерминированный откат сохранений, конфигов и кэшей шейдеров между автоматическими тестами на PS5."
+      },
+      "ps5-sysprobe-mcp": {
+        "role": "Диагностика железа, HDR/VRR и FW",
+        "phase": "Фаза 5 — Бинарники, тайтлы и среда",
+        "summary": "Проба возможностей PS5_PayloadSDK через MCP: точная прошивка, режим VideoOut (HDR/VRR/120Hz), загруженные .sprx и реальные лимиты памяти."
       }
     }
   }
