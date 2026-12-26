@@ -163,7 +163,8 @@
       "copiedBtn": "Copied ✓",
       "qsTitle": "Quick Start — Connect Your AI Agent",
       "qsLead": "Every on-console daemon exposes native Streamable HTTP on /mcp with an independent 6-digit PIN. Replace placeholders with your console IP and per-daemon PINs.",
-      "qsCopyCode": "Copy snippet"
+      "qsCopyCode": "Copy snippet",
+      "promptFilterGameplay": "AI Gameplay"
     },
     "pt": {
       "pageTitle": "PS5 MCP Suite — Roadmap & Arquitetura",
@@ -272,7 +273,8 @@
       "copiedBtn": "Copiado ✓",
       "qsTitle": "Início Rápido — Conecte Seu Agente de IA",
       "qsLead": "Cada daemon no console expõe Streamable HTTP nativo em /mcp com PIN independente de 6 dígitos. Substitua os placeholders pelo IP do seu console e os PINs gerados.",
-      "qsCopyCode": "Copiar comandos"
+      "qsCopyCode": "Copiar comandos",
+      "promptFilterGameplay": "IA Jogando"
     },
     "es": {
       "pageTitle": "PS5 MCP Suite — Hoja de Ruta y Arquitectura",
@@ -381,7 +383,8 @@
       "copiedBtn": "Copiado ✓",
       "qsTitle": "Inicio Rápido — Conecta Tu Agente de IA",
       "qsLead": "Cada daemon en consola expone Streamable HTTP en /mcp con PIN independiente de 6 dígitos.",
-      "qsCopyCode": "Copiar comandos"
+      "qsCopyCode": "Copiar comandos",
+      "promptFilterGameplay": "IA Jugando"
     },
     "zh": {
       "pageTitle": "PS5 MCP 套件 — 路线图与架构",
@@ -490,7 +493,8 @@
       "copiedBtn": "已复制 ✓",
       "qsTitle": "快速开始 — 连接你的 AI 代理",
       "qsLead": "每个主机守护进程在 /mcp 上提供原生 Streamable HTTP，并使用独立的 6 位 PIN。",
-      "qsCopyCode": "复制命令"
+      "qsCopyCode": "复制命令",
+      "promptFilterGameplay": "AI 玩游戏"
     },
     "hi": {
       "pageTitle": "PS5 MCP Suite — रोडमैप और आर्किटेक्चर",
@@ -599,7 +603,8 @@
       "copiedBtn": "कॉपी हुआ ✓",
       "qsTitle": "त्वरित शुरुआत — अपना AI एजेंट कनेक्ट करें",
       "qsLead": "प्रत्येक कंसोल डेमॉन स्वतंत्र 6-अंकीय PIN के साथ /mcp पर Streamable HTTP प्रदान करता है।",
-      "qsCopyCode": "कोड कॉपी करें"
+      "qsCopyCode": "कोड कॉपी करें",
+      "promptFilterGameplay": "AI गेमप्ले"
     },
     "ar": {
       "pageTitle": "حزمة PS5 MCP — خارطة الطريق والهندسة",
@@ -708,7 +713,8 @@
       "copiedBtn": "تم النسخ ✓",
       "qsTitle": "بدء سريع — ربط وكيل الذكاء الاصطناعي",
       "qsLead": "كل خدمة على الجهاز توفر Streamable HTTP على /mcp برمز PIN مستقل من 6 أرقام.",
-      "qsCopyCode": "نسخ الأوامر"
+      "qsCopyCode": "نسخ الأوامر",
+      "promptFilterGameplay": "الذكاء الاصطناعي يلعب"
     },
     "fr": {
       "pageTitle": "PS5 MCP Suite — Feuille de route & Architecture",
@@ -817,7 +823,8 @@
       "copiedBtn": "Copié ✓",
       "qsTitle": "Démarrage Rapide — Connecter Votre Agent IA",
       "qsLead": "Chaque démon console expose Streamable HTTP sur /mcp avec un PIN indépendant à 6 chiffres.",
-      "qsCopyCode": "Copier le snippet"
+      "qsCopyCode": "Copier le snippet",
+      "promptFilterGameplay": "IA en Jeu"
     },
     "ja": {
       "pageTitle": "PS5 MCP Suite — ロードマップ＆アーキテクチャ",
@@ -926,7 +933,8 @@
       "copiedBtn": "コピー済み ✓",
       "qsTitle": "クイックスタート — AIエージェント接続",
       "qsLead": "各コンソールデーモンは独立した6桁PIN付きのネイティブStreamable HTTP (/mcp)を提供します。",
-      "qsCopyCode": "コマンドをコピー"
+      "qsCopyCode": "コマンドをコピー",
+      "promptFilterGameplay": "AIゲームプレイ"
     },
     "ru": {
       "pageTitle": "PS5 MCP Suite — Дорожная карта и архитектура",
@@ -1035,7 +1043,8 @@
       "copiedBtn": "Скопировано ✓",
       "qsTitle": "Быстрый старт — подключите ИИ-агента",
       "qsLead": "Каждый демон на консоли предоставляет Streamable HTTP на /mcp с независимым 6-значным PIN.",
-      "qsCopyCode": "Копировать сниппет"
+      "qsCopyCode": "Копировать сниппет",
+      "promptFilterGameplay": "ИИ играет"
     }
   },
   "projects": {

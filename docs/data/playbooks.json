@@ -185,6 +185,68 @@
           }
         }
       ]
+    },
+    {
+      "id": "ai-gameplay-loop",
+      "badge": "04 · AI Plays PS5",
+      "title": {
+        "en": "Closed-Loop AI Gameplay: Observe, Decide, Act & Adapt",
+        "pt": "Loop Fechado de Gameplay por IA: Observar, Decidir, Agir e Adaptar"
+      },
+      "subtitle": {
+        "en": "Teach an AI agent to play a PS5 game autonomously using live vision, DualSense virtual controls, stuck detection, and instant save-state retries.",
+        "pt": "Ensine um agente de IA a jogar um jogo no PS5 de forma autônoma usando visão ao vivo, DualSense virtual, detecção de travamento e retries com save snapshot."
+      },
+      "steps": [
+        {
+          "actor": "ps5-save-mcp (:9103)",
+          "tool": "ps5_save_snapshot",
+          "detail": {
+            "en": "Save checkpoint before the stage or boss attempt",
+            "pt": "Cria checkpoint de save antes da fase ou tentativa de boss"
+          }
+        },
+        {
+          "actor": "ps5-input-mcp (:9096)",
+          "tool": "ps5_input_connect",
+          "detail": {
+            "en": "Attach virtual DualSense over /dev/hid (30s deadman)",
+            "pt": "Conecta o DualSense virtual via /dev/hid (deadman 30s)"
+          }
+        },
+        {
+          "actor": "ps5-screen-mcp (:9095)",
+          "tool": "ps5_take_screenshot",
+          "detail": {
+            "en": "Observe player position, enemies, HUD HP & prompts",
+            "pt": "Observa posição do jogador, inimigos, barra de vida e HUD"
+          }
+        },
+        {
+          "actor": "ps5-input-mcp (:9096)",
+          "tool": "ps5_play_macro",
+          "detail": {
+            "en": "Execute stick movement, dodge, jump or timed combo",
+            "pt": "Executa movimento no analógico, esquiva, pulo ou combo"
+          }
+        },
+        {
+          "actor": "ps5-visual-diff-mcp (:8797)",
+          "tool": "ps5_visual_compare",
+          "detail": {
+            "en": "Verify screen progress (detect wall/stuck or death)",
+            "pt": "Confirma progresso visual (detecta travamento ou derrota)"
+          }
+        },
+        {
+          "actor": "ps5-save-mcp + AI",
+          "tool": "ps5_save_restore",
+          "detail": {
+            "en": "On defeat, roll back checkpoint & refine strategy/timing",
+            "pt": "Se perder, restaura checkpoint e refina timing/estratégia"
+          }
+        }
+      ]
     }
   ],
   "playbooks": [
@@ -318,6 +380,77 @@
         "ps5_title_list_installed"
       ],
       "output": "param.json: valid | .bss: 184 KiB | NIDs: 100% FW 4.03–14.42\nConsole: FW13.60 | VideoOut: 3840x2160@60Hz | /mnt/usb0: mounted (123.8 GB)\nTitles: 36 installed (pages: 12 + 12 + 12, 0 truncated)"
+    },
+    {
+      "id": "pb-ai-learn-controls",
+      "category": "gameplay",
+      "badge": "AI Gameplay",
+      "duration": "~2 min",
+      "title": {
+        "en": "Teach an AI to discover a game's controls from scratch",
+        "pt": "Ensinar a IA a descobrir os controles de um jogo do zero"
+      },
+      "prompt": {
+        "en": "Connect the virtual DualSense with ps5-input-mcp and open title PPSA99516 via ps5launcher. You don't know the controls yet. Take a baseline screenshot with ps5-screen-mcp, then test one input at a time (L-stick forward, CROSS, CIRCLE, SQUARE, TRIANGLE, L1, R1, L2, R2). After each input, take a fresh screenshot and compare it with ps5_visual_compare to observe what happened on screen (walk, jump, attack, dash, menu). Write a concise control map table and then play through the opening area for 10 steps using the controls you discovered.",
+        "pt": "Conecte o DualSense virtual com ps5-input-mcp e abra o título PPSA99516 via ps5launcher. Você ainda não conhece os controles. Tire uma screenshot base com ps5-screen-mcp e teste um comando por vez (analógico esquerdo para frente, CROSS, CIRCLE, SQUARE, TRIANGLE, L1, R1, L2, R2). Após cada ação, tire um novo print e compare com ps5_visual_compare para inferir o efeito na tela (andar, pular, atacar, esquivar, menu). Monte uma tabela de controles descobertos e jogue 10 passos da área inicial usando o que aprendeu."
+      },
+      "tools": [
+        "ps5_input_connect",
+        "ps5_start_title",
+        "ps5_take_screenshot",
+        "ps5_stick",
+        "ps5_press",
+        "ps5_visual_compare"
+      ],
+      "output": "Discovered controls:\n  L-Stick Up -> Move forward (SSIM delta 0.14)\n  CROSS      -> Jump         | SQUARE -> Light attack\n  CIRCLE     -> Dodge roll   | R2     -> Heavy attack\nCompleted 10/10 navigation steps without getting stuck."
+    },
+    {
+      "id": "pb-ai-vision-play",
+      "category": "gameplay",
+      "badge": "AI Gameplay",
+      "duration": "~3 min",
+      "title": {
+        "en": "Vision-guided autonomous play loop with anti-stuck recovery",
+        "pt": "Gameplay autônomo guiado por visão com recuperação anti-travamento"
+      },
+      "prompt": {
+        "en": "Play the currently running PS5 game autonomously for 15 turns using ps5-screen-mcp + ps5-input-mcp. On every turn: (1) capture the screen at 1280px JPEG and describe the player position, hazards, objectives, and on-screen prompts; (2) pick the next controller action using ps5_stick, ps5_hold, ps5_press, or ps5_play_macro; (3) compare the new frame against the previous frame with ps5_visual_compare — if SSIM > 0.995 twice in a row (character stuck on a wall or menu), switch strategy (rotate R-stick camera, jump + strafe, or press CROSS/OPTIONS); (4) release all inputs cleanly with ps5_input_disconnect when finished.",
+        "pt": "Jogue o jogo atualmente aberto no PS5 de forma autônoma por 15 turnos usando ps5-screen-mcp + ps5-input-mcp. Em cada turno: (1) capture a tela em JPEG 1280px e descreva a posição do personagem, obstáculos, objetivos e prompts do HUD; (2) escolha a próxima ação via ps5_stick, ps5_hold, ps5_press ou ps5_play_macro; (3) compare o novo frame com o anterior via ps5_visual_compare — se o SSIM ficar > 0.995 duas vezes seguidas (personagem preso em parede ou menu), mude de estratégia (gire a câmera com R-stick, pule + desvie ou aperte CROSS/OPTIONS); (4) libere os controles com ps5_input_disconnect ao encerrar."
+      },
+      "tools": [
+        "ps5_input_connect",
+        "ps5_take_screenshot",
+        "ps5_stick",
+        "ps5_hold",
+        "ps5_play_macro",
+        "ps5_visual_compare",
+        "ps5_input_disconnect"
+      ],
+      "output": "Turn 1..15 summary:\n  - Cleared menu -> Entered corridor -> Dodged 2 hazards\n  - Turn 7: SSIM 0.997 (wall collision) -> R-stick +90deg + Jump -> unstuck!\n  - Reached checkpoint door on Turn 14. Virtual pad released cleanly."
+    },
+    {
+      "id": "pb-ai-boss-coach",
+      "category": "gameplay",
+      "badge": "AI Gameplay",
+      "duration": "~5 min",
+      "title": {
+        "en": "Train an AI to beat a boss using save snapshots, HUD crop & memory",
+        "pt": "Treinar a IA para vencer um boss com save snapshots, crop de HUD e memória"
+      },
+      "prompt": {
+        "en": "Let's train you to beat this boss segment. First, create a save snapshot named 'pre_boss' with ps5-save-mcp so every retry starts in the exact same state. In each attempt: (1) record a short burst or cropped screenshot of the HP bars (top-left player HP, bottom boss HP) via ps5-screen-mcp; (2) optionally monitor live player/boss HP addresses with ps5debug-mcp (read-only); (3) execute a dodge + counter-attack macro with ps5-input-mcp; (4) inspect the 2s clip with ps5_inspect_clip_range to see whether the dodge timing was too early or too late. If defeated, restore 'pre_boss' (confirm=true), adjust the macro delay in ms, and retry up to 5 attempts.",
+        "pt": "Vamos treinar você para passar deste boss. Primeiro crie um snapshot de save chamado 'pre_boss' com ps5-save-mcp para que toda tentativa comece no estado exato. Em cada tentativa: (1) capture um burst curto ou screenshot com crop das barras de vida (HP do jogador no topo esquerdo, HP do boss embaixo) via ps5-screen-mcp; (2) opcionalmente acompanhe os endereços de HP ao vivo com ps5debug-mcp (somente leitura); (3) execute uma macro de esquiva + contra-ataque com ps5-input-mcp; (4) inspecione o clipe com ps5_inspect_clip_range para ver se o timing da esquiva foi cedo ou tarde. Se perder, restaure 'pre_boss' (confirm=true), ajuste os delays em ms e tente até 5 vezes."
+      },
+      "tools": [
+        "ps5_save_snapshot",
+        "ps5_take_screenshot",
+        "ps5_debug_read_memory",
+        "ps5_play_macro",
+        "ps5_record_clip",
+        "ps5_inspect_clip_range",
+        "ps5_save_restore"
+      ],
+      "output": "Attempt 1: dodge 120ms early -> hit (-35% HP) -> restored 'pre_boss'\nAttempt 2: delay +140ms -> perfect dodge + 3-hit combo (Boss HP -42%)\nAttempt 3: refined macro loop -> Boss defeated! Final macro saved."
     }
   ],
   "quickstart": [
