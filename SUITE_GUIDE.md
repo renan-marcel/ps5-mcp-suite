@@ -1,6 +1,6 @@
 # PS5 MCP Suite — Guia Completo de Referência das Ferramentas
 
-> **Ecossistema completo de servidores MCP (Model Context Protocol) e payloads nativos para desenvolvimento, depuração, validação visual, telemetria e automação assistida por IA em PS5 desbloqueado.**
+> **Ecossistema completo de servidores MCP (Model Context Protocol) e payloads nativos para desenvolvimento, depuração, validação visual, telemetria e automação assistida por IA em PS5 desbloqueado (FW 3.00–14.42).**
 >
 > 🌐 **Portal Interativo (9 idiomas):** https://renan-marcel.github.io/ps5-mcp-suite/  
 > 🧰 **SDK Base:** https://github.com/renan-marcel/PS5_PayloadSDK
@@ -35,15 +35,15 @@ A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilh
 | # | Projeto | Categoria | Stack | Onde roda | Porta / Endpoint | Versão | Repositório |
 | :-: | :--- | :--- | :--- | :---: | :--- | :---: | :--- |
 | 0 | **`ps5-mcp-core`** | SDK Base MCP | Rust `no_std` | Biblioteca | — | `v0.1.0` | [renan-marcel/ps5-mcp-core](https://github.com/renan-marcel/ps5-mcp-core) |
-| 1 | **`ps5launcher`** | Execução & Ciclo de Vida | C + Rust (`ps5-mcp-core`) | PS5 (`.elf`) | `:8744/mcp` + Web `/` | `v0.3.0` | [renan-marcel/ps5launcher](https://github.com/renan-marcel/ps5launcher) |
-| 2 | **`ps5-screen-mcp`** | Visão & Áudio | C (`libSceAvcap2`) + Python | PS5 (`.elf`) + PC | `:9095` (TCP) / MCP | `v0.3.0` | [renan-marcel/ps5-screen-mcp](https://github.com/renan-marcel/ps5-screen-mcp) |
-| 3 | **`ps5debug-mcp`** | Debug em Tempo Real + GDBServer | Rust `no_std` (`ps5-mcp-core`) + Host DWARF | PS5 (`.elf`) + PC opcional | `:9094/mcp` + `:2159` GDB + `:8794` DWARF | `v0.2.0` | [renan-marcel/ps5debug-mcp](https://github.com/renan-marcel/ps5debug-mcp) |
-| 4 | **`ps5-input-mcp`** | Controle & Automação | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9096/mcp` + Web `/` | `v0.4.0` | [renan-marcel/ps5-input-mcp](https://github.com/renan-marcel/ps5-input-mcp) |
-| 5 | **`ps5-fs-mcp`** | Sistema de Arquivos | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9097/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-fs-mcp](https://github.com/renan-marcel/ps5-fs-mcp) |
-| 6 | **`ps5-crash-mcp`** | Simbolizador DWARF & Legacy Crash | Rust puro (`ps5-crash-symbolizer`) + `ps5-crashd` *(deprecated)* | PC (`.exe` / Linux) | `:8798/mcp` + CLI *(PS5 migrado p/ `:9100`)* | `v0.2.0` | [renan-marcel/ps5-crash-mcp](https://github.com/renan-marcel/ps5-crash-mcp) |
+| 1 | **`ps5launcher`** | Execução & Ciclo de Vida | C + Rust (`ps5-mcp-core`) | PS5 (`.elf`) | `:8744/mcp` + Web `/` | `v0.3.1` | [renan-marcel/ps5launcher](https://github.com/renan-marcel/ps5launcher) |
+| 2 | **`ps5-screen-mcp`** | Visão & Áudio | C (`libSceAvcap2`) + Python | PS5 (`.elf`) + PC | `:9095` (TCP) / MCP | `v0.3.1` | [renan-marcel/ps5-screen-mcp](https://github.com/renan-marcel/ps5-screen-mcp) |
+| 3 | **`ps5debug-mcp`** | Debug em Tempo Real + GDBServer | Rust `no_std` (`ps5-mcp-core`) + Host DWARF | PS5 (`.elf`) + PC opcional | `:9094/mcp` + `:2159` GDB + `:8794` DWARF | `v0.2.1` | [renan-marcel/ps5debug-mcp](https://github.com/renan-marcel/ps5debug-mcp) |
+| 4 | **`ps5-input-mcp`** | Controle & Automação | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9096/mcp` + Web `/` | `v0.4.1` | [renan-marcel/ps5-input-mcp](https://github.com/renan-marcel/ps5-input-mcp) |
+| 5 | **`ps5-fs-mcp`** | Sistema de Arquivos | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9097/mcp` + Web `/` | `v0.1.1` | [renan-marcel/ps5-fs-mcp](https://github.com/renan-marcel/ps5-fs-mcp) |
+| 6 | **`ps5-crash-mcp`** | Simbolizador DWARF & Legacy Crash | Rust puro (`ps5-crash-symbolizer`) + `ps5-crashd` *(deprecated)* | PC (`.exe` / Linux) | `:8798/mcp` + CLI *(PS5 migrado p/ `:9100`)* | `v0.2.1` | [renan-marcel/ps5-crash-mcp](https://github.com/renan-marcel/ps5-crash-mcp) |
 | 7 | **`ps5-visual-diff-mcp`** | Regressão Visual | Rust puro (`ps5-mcp-core`) | PC (`.exe` / Linux) | `:8797/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-visual-diff-mcp](https://github.com/renan-marcel/ps5-visual-diff-mcp) |
-| 8 | **`ps5-perf-mcp`** | Performance & Telemetria | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9099/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-perf-mcp](https://github.com/renan-marcel/ps5-perf-mcp) |
-| 9 | **`ps5-log-mcp`** | Logs `/dev/klog` & Triagem de Crashes | Rust `no_std` (`ps5-mcp-core` + `ps5-crash-parse`) | PS5 (`.elf`) | `:9100/mcp` + Web `/` *(10 tools)* | `v0.2.0` | [renan-marcel/ps5-log-mcp](https://github.com/renan-marcel/ps5-log-mcp) |
+| 8 | **`ps5-perf-mcp`** | Performance & Telemetria | Rust `no_std` (`ps5-mcp-core`) | PS5 (`.elf`) | `:9099/mcp` + Web `/` | `v0.1.1` | [renan-marcel/ps5-perf-mcp](https://github.com/renan-marcel/ps5-perf-mcp) |
+| 9 | **`ps5-log-mcp`** | Logs `/dev/klog` & Triagem de Crashes | Rust `no_std` (`ps5-mcp-core` + `ps5-crash-parse`) | PS5 (`.elf`) | `:9100/mcp` + Web `/` *(10 tools)* | `v0.2.1` | [renan-marcel/ps5-log-mcp](https://github.com/renan-marcel/ps5-log-mcp) |
 | 10 | **`ps5-pkg-mcp`** | Empacotamento Homebrew | Rust puro (`ps5-mcp-core`) | PC (`.exe` / Linux) | `:8799/mcp` + Web `/` | `v0.1.0` | [renan-marcel/ps5-pkg-mcp](https://github.com/renan-marcel/ps5-pkg-mcp) |
 
 ---
