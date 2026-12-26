@@ -18,7 +18,9 @@
         <span class="brand-text">PS5 <strong>MCP Suite</strong></span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#loop" data-i18n="navLoop">Architecture</a>
+        <a href="#diagrams" data-i18n="navDiagrams">Diagrams</a>
+        <a href="#prompts" data-i18n="navPrompts">Prompts</a>
+        <a href="#quickstart" data-i18n="navQuickstart">Quick Start</a>
         <a href="#firmwares" data-i18n="navFirmwares">Firmwares</a>
         <a href="#catalogo" data-i18n="navCatalog">Catalog &amp; Roadmap</a>
         <a href="#padroes" data-i18n="navStandards">Standards</a>
@@ -45,7 +47,8 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#catalogo" data-i18n="ctaExplore">Explore Roadmap</a>
+          <a class="btn btn-primary" href="#prompts" data-i18n="ctaPrompts">See Prompt Playbooks</a>
+          <a class="btn btn-secondary" href="#diagrams" data-i18n="navDiagrams">Diagrams</a>
           <a class="btn btn-secondary" href="#firmwares" data-i18n="ctaLatest">
             New: PS5 FW 14.00–14.42 Ready · Compatibility Matrix
           </a>
@@ -102,6 +105,255 @@
             <h3>ps5debug-mcp</h3>
             <p data-i18n="loop4Desc">Inspects memory, threads, and live internal game state whenever behavior diverges.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diagrams">
+      <div class="container">
+        <div class="section-head catalog-head">
+          <div>
+            <h2 data-i18n="diagTitle">System Architecture &amp; Data-Flow Diagrams</h2>
+            <p data-i18n="diagLead">
+              Inspect how AI agents communicate over MCP Streamable HTTP (2025-03-26) with both Host PC companions and native Rust no_std daemons running directly on the PS5 — with strict single-owner kernel invariants.
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Diagram view">
+            <button class="diag-tab active" data-diag="topology" data-i18n="diagTabTopology" role="tab" aria-selected="true">System Topology</button>
+            <button class="diag-tab" data-diag="sequences" data-i18n="diagTabSequences" role="tab" aria-selected="false">Workflow Sequences</button>
+          </div>
+        </div>
+
+        <div class="diagram-panel" id="diag-topology-panel">
+          <div class="arch-stage">
+            <svg class="arch-svg" viewBox="0 0 1060 560" role="img" aria-label="PS5 MCP Suite Layered System Architecture">
+              <defs>
+                <linearGradient id="gBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0070d1" />
+                  <stop offset="100%" stop-color="#00d4ff" />
+                </linearGradient>
+                <linearGradient id="gGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#059669" />
+                  <stop offset="100%" stop-color="#22c55e" />
+                </linearGradient>
+                <linearGradient id="gAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#d97706" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+                <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                </marker>
+                <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80" />
+                </marker>
+                <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+                </marker>
+              </defs>
+
+              <!-- Tier 1: AI Agents -->
+              <rect x="20" y="14" width="1020" height="86" rx="14" class="svg-tier svg-tier-ai" />
+              <text x="38" y="36" class="svg-tier-label" id="svg-lbl-l1">AI AGENT LAYER · MCP CLIENTS</text>
+              <g class="svg-node">
+                <rect x="40" y="48" width="215" height="38" rx="9" class="svg-box-ai" />
+                <text x="147" y="72" text-anchor="middle" class="svg-box-title">Claude Code</text>
+              </g>
+              <g class="svg-node">
+                <rect x="280" y="48" width="215" height="38" rx="9" class="svg-box-ai" />
+                <text x="387" y="72" text-anchor="middle" class="svg-box-title">OpenAI Codex</text>
+              </g>
+              <g class="svg-node">
+                <rect x="520" y="48" width="215" height="38" rx="9" class="svg-box-ai" />
+                <text x="627" y="72" text-anchor="middle" class="svg-box-title">Antigravity (AGY)</text>
+              </g>
+              <g class="svg-node">
+                <rect x="760" y="48" width="260" height="38" rx="9" class="svg-box-ai" />
+                <text x="890" y="72" text-anchor="middle" class="svg-box-title">Any MCP 2025-03-26 Client</text>
+              </g>
+
+              <!-- Connecting lines Tier 1 -> Tier 2 & Direct to Tier 3 -->
+              <path d="M 270 100 L 270 144" class="svg-flow svg-flow-cyan" marker-end="url(#arrCyan)" />
+              <text x="282" y="128" class="svg-edge-label">MCP / stdio / HTTP (:8794–8804)</text>
+              <path d="M 790 100 L 790 278" class="svg-flow svg-flow-green" marker-end="url(#arrGreen)" />
+              <text x="802" y="128" class="svg-edge-label svg-edge-green">Direct Streamable HTTP + Bearer PIN</text>
+
+              <!-- Tier 2: Host PC Companions -->
+              <rect x="20" y="146" width="730" height="104" rx="14" class="svg-tier svg-tier-host" />
+              <text x="38" y="168" class="svg-tier-label" id="svg-lbl-l2">HOST PC COMPANION MCPs · RUST &amp; PYTHON (VISION, DWARF, FFT, SHADERS, QA)</text>
+
+              <g class="svg-chip-group">
+                <rect x="38" y="180" width="132" height="26" rx="6" class="svg-chip-host" />
+                <text x="104" y="197" text-anchor="middle" class="svg-chip-text">screen-mcp (PyAV)</text>
+                <rect x="178" y="180" width="136" height="26" rx="6" class="svg-chip-host" />
+                <text x="246" y="197" text-anchor="middle" class="svg-chip-text">visual-diff :8797</text>
+                <rect x="322" y="180" width="132" height="26" rx="6" class="svg-chip-host" />
+                <text x="388" y="197" text-anchor="middle" class="svg-chip-text">audio-mcp :8803</text>
+                <rect x="462" y="180" width="136" height="26" rx="6" class="svg-chip-host" />
+                <text x="530" y="197" text-anchor="middle" class="svg-chip-text">crash-sym :8798</text>
+                <rect x="606" y="180" width="128" height="26" rx="6" class="svg-chip-host" />
+                <text x="670" y="197" text-anchor="middle" class="svg-chip-text">debug-dwarf :8794</text>
+
+                <rect x="38" y="213" width="132" height="26" rx="6" class="svg-chip-host" />
+                <text x="104" y="230" text-anchor="middle" class="svg-chip-text">pkg-mcp :8799</text>
+                <rect x="178" y="213" width="136" height="26" rx="6" class="svg-chip-host" />
+                <text x="246" y="230" text-anchor="middle" class="svg-chip-text">shader-mcp :8802</text>
+                <rect x="322" y="213" width="132" height="26" rx="6" class="svg-chip-host" />
+                <text x="388" y="230" text-anchor="middle" class="svg-chip-text">elf-mcp :8804</text>
+                <rect x="462" y="213" width="136" height="26" rx="6" class="svg-chip-host" />
+                <text x="530" y="230" text-anchor="middle" class="svg-chip-text">trace-mcp :8801</text>
+                <rect x="606" y="213" width="128" height="26" rx="6" class="svg-chip-host" />
+                <text x="670" y="230" text-anchor="middle" class="svg-chip-text">qa-mcp :8800</text>
+              </g>
+
+              <!-- Flow Tier 2 -> Tier 3 -->
+              <path d="M 104 250 L 104 282" class="svg-flow svg-flow-cyan" marker-end="url(#arrCyan)" />
+              <text x="116" y="272" class="svg-edge-label">TCP :9095 · FTP :2121 · UDP :9105 · GDB :2159</text>
+
+              <!-- Tier 3: PS5 On-Console Daemons -->
+              <rect x="20" y="284" width="1020" height="132" rx="14" class="svg-tier svg-tier-ps5" />
+              <text x="38" y="306" class="svg-tier-label svg-tier-label-green" id="svg-lbl-l3">PS5 CONSOLE · NATIVE RUST no_std &amp; C DAEMONS (ps5-mcp-core v0.2.0)</text>
+
+              <!-- Row 1 of Console Daemons -->
+              <g>
+                <rect x="38" y="318" width="158" height="38" rx="8" class="svg-box-ps5" />
+                <text x="117" y="334" text-anchor="middle" class="svg-box-title">ps5launcher</text>
+                <text x="117" y="349" text-anchor="middle" class="svg-box-sub">:8744 /mcp · Start/Stop</text>
+
+                <rect x="206" y="318" width="164" height="38" rx="8" class="svg-box-ps5" />
+                <text x="288" y="334" text-anchor="middle" class="svg-box-title">ps5-shotd (C)</text>
+                <text x="288" y="349" text-anchor="middle" class="svg-box-sub">:9095 · AVCap2 180/182</text>
+
+                <rect x="380" y="318" width="158" height="38" rx="8" class="svg-box-ps5" />
+                <text x="459" y="334" text-anchor="middle" class="svg-box-title">ps5-inputd</text>
+                <text x="459" y="349" text-anchor="middle" class="svg-box-sub">:9096 /mcp · /dev/hid</text>
+
+                <rect x="548" y="318" width="158" height="38" rx="8" class="svg-box-ps5" />
+                <text x="627" y="334" text-anchor="middle" class="svg-box-title">ps5debugd</text>
+                <text x="627" y="349" text-anchor="middle" class="svg-box-sub">:9094 /mcp · :2159 GDB</text>
+
+                <rect x="716" y="318" width="148" height="38" rx="8" class="svg-box-ps5" />
+                <text x="790" y="334" text-anchor="middle" class="svg-box-title">ps5-logd</text>
+                <text x="790" y="349" text-anchor="middle" class="svg-box-sub">:9100 /mcp · /dev/klog</text>
+
+                <rect x="874" y="318" width="148" height="38" rx="8" class="svg-box-ps5" />
+                <text x="948" y="334" text-anchor="middle" class="svg-box-title">ps5-perfd</text>
+                <text x="948" y="349" text-anchor="middle" class="svg-box-sub">:9099 /mcp · RAM/Temp</text>
+              </g>
+
+              <!-- Row 2 of Console Daemons -->
+              <g>
+                <rect x="38" y="366" width="186" height="38" rx="8" class="svg-box-ps5" />
+                <text x="131" y="382" text-anchor="middle" class="svg-box-title">ps5-fsd</text>
+                <text x="131" y="397" text-anchor="middle" class="svg-box-sub">:9097 /mcp · Atomic FS (no pin.txt)</text>
+
+                <rect x="234" y="366" width="186" height="38" rx="8" class="svg-box-ps5" />
+                <text x="327" y="382" text-anchor="middle" class="svg-box-title">ps5-audiod</text>
+                <text x="327" y="397" text-anchor="middle" class="svg-box-sub">:9101 /mcp · UserSvc + AudioIn</text>
+
+                <rect x="430" y="366" width="186" height="38" rx="8" class="svg-box-ps5" />
+                <text x="523" y="382" text-anchor="middle" class="svg-box-title">ps5-titled</text>
+                <text x="523" y="397" text-anchor="middle" class="svg-box-sub">:9102 /mcp · Paged + USB st_dev</text>
+
+                <rect x="626" y="366" width="186" height="38" rx="8" class="svg-box-ps5" />
+                <text x="719" y="382" text-anchor="middle" class="svg-box-title">ps5-saved</text>
+                <text x="719" y="397" text-anchor="middle" class="svg-box-sub">:9103 /mcp · Snapshots &amp; Diff</text>
+
+                <rect x="822" y="366" width="200" height="38" rx="8" class="svg-box-ps5" />
+                <text x="922" y="382" text-anchor="middle" class="svg-box-title">ps5-sysprobed</text>
+                <text x="922" y="397" text-anchor="middle" class="svg-box-sub">:9104 /mcp · VideoOut + Storage</text>
+              </g>
+
+              <!-- Flow Tier 3 -> Tier 4 -->
+              <path d="M 150 416 L 150 448" class="svg-flow svg-flow-amber" marker-end="url(#arrAmber)" />
+              <path d="M 405 416 L 405 448" class="svg-flow svg-flow-amber" marker-end="url(#arrAmber)" />
+              <path d="M 655 416 L 655 448" class="svg-flow svg-flow-amber" marker-end="url(#arrAmber)" />
+              <path d="M 910 416 L 910 448" class="svg-flow svg-flow-amber" marker-end="url(#arrAmber)" />
+
+              <!-- Tier 4: Kernel & Single-Owner Invariants -->
+              <rect x="20" y="450" width="1020" height="94" rx="14" class="svg-tier svg-tier-kernel" />
+              <text x="38" y="472" class="svg-tier-label svg-tier-label-amber" id="svg-lbl-l4">PS5 KERNEL &amp; HARDWARE · SINGLE-OWNER INVARIANTS</text>
+
+              <g>
+                <rect x="38" y="484" width="234" height="44" rx="8" class="svg-box-kernel" />
+                <text x="155" y="502" text-anchor="middle" class="svg-box-title">Single Owner: /dev/klog</text>
+                <text x="155" y="518" text-anchor="middle" class="svg-box-sub">ps5-logd (:9100) · Zero EBUSY loss</text>
+
+                <rect x="286" y="484" width="242" height="44" rx="8" class="svg-box-kernel" />
+                <text x="407" y="502" text-anchor="middle" class="svg-box-title">Single Owner: AVCap2</text>
+                <text x="407" y="518" text-anchor="middle" class="svg-box-sub">ps5-shotd (:9095) · 1080p→180 · 4K→182</text>
+
+                <rect x="542" y="484" width="234" height="44" rx="8" class="svg-box-kernel" />
+                <text x="659" y="502" text-anchor="middle" class="svg-box-title">Virtual Pad: /dev/hid</text>
+                <text x="659" y="518" text-anchor="middle" class="svg-box-sub">ps5-inputd (:9096) · 30s Deadman</text>
+
+                <rect x="790" y="484" width="232" height="44" rx="8" class="svg-box-kernel" />
+                <text x="906" y="502" text-anchor="middle" class="svg-box-title">FW 14.x HV / XOM Guards</text>
+                <text x="906" y="518" text-anchor="middle" class="svg-box-sub">ps5debugd (:9094) · rtld_sprx on-demand</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="invariant-strip">
+            <span class="inv-pill" data-i18n="diagInvKlog">/dev/klog Single Owner → ps5-logd (:9100)</span>
+            <span class="inv-pill" data-i18n="diagInvAvcap">AVCap2 [180/182] Single Owner → ps5-shotd (:9095)</span>
+            <span class="inv-pill" data-i18n="diagInvHid">/dev/hid Virtual DualSense → ps5-inputd (:9096)</span>
+            <span class="inv-pill" data-i18n="diagInvHv">FW 14.x HV/XOM Guards → ps5debugd (:9094)</span>
+          </div>
+        </div>
+
+        <div class="diagram-panel hidden" id="diag-sequences-panel">
+          <div class="seq-tabs" id="seq-tabs" role="tablist" aria-label="Workflow sequences"></div>
+          <div class="seq-stage" id="seq-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prompts">
+      <div class="container">
+        <div class="section-head catalog-head">
+          <div>
+            <h2 data-i18n="promptsTitle">Prompt Playbooks — Ready to Copy</h2>
+            <p data-i18n="promptsLead">
+              Real prompts you can paste straight into Claude Code, OpenAI Codex, or Antigravity to trigger multi-MCP autonomous workflows on real PS5 hardware.
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter prompt playbooks">
+            <button class="prompt-filter-btn active" data-pfilter="all" data-i18n="promptFilterAll" role="tab" aria-selected="true">All Playbooks</button>
+            <button class="prompt-filter-btn" data-pfilter="debug" data-i18n="promptFilterDebug" role="tab" aria-selected="false">Crash &amp; Debug</button>
+            <button class="prompt-filter-btn" data-pfilter="qa" data-i18n="promptFilterQa" role="tab" aria-selected="false">Visual &amp; Audio QA</button>
+            <button class="prompt-filter-btn" data-pfilter="perf" data-i18n="promptFilterPerf" role="tab" aria-selected="false">Vulkan &amp; Perf</button>
+            <button class="prompt-filter-btn" data-pfilter="build" data-i18n="promptFilterBuild" role="tab" aria-selected="false">Build &amp; Hardware</button>
+          </div>
+        </div>
+
+        <div class="playbooks-grid" id="playbooks-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section-head catalog-head">
+          <div>
+            <h2 data-i18n="qsTitle">Quick Start — Connect Your AI Agent</h2>
+            <p data-i18n="qsLead">
+              Every on-console daemon exposes native Streamable HTTP on /mcp with an independent 6-digit PIN. Replace placeholders with your console IP and per-daemon PINs.
+            </p>
+          </div>
+          <div class="filter-bar" id="qs-tabs" role="tablist" aria-label="Client setup tabs"></div>
+        </div>
+
+        <div class="terminal-window" id="qs-window">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="terminal-title" id="qs-title">Claude Code</span>
+            <button type="button" class="copy-btn" id="qs-copy-btn" data-i18n="qsCopyCode">Copy snippet</button>
+          </div>
+          <p class="terminal-note" id="qs-note"></p>
+          <pre class="terminal-pre"><code id="qs-code"></code></pre>
         </div>
       </div>
     </section>

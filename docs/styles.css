@@ -702,3 +702,507 @@ html[dir="rtl"] .fw-table td {
     padding-top: 3rem;
   }
 }
+
+/* ==========================================================================
+   Diagrams, Sequence Workflows, Prompt Playbooks & Quick-Start Showcase
+   ========================================================================== */
+
+.hidden {
+  display: none !important;
+}
+
+.diag-tab,
+.prompt-filter-btn,
+.qs-tab-btn,
+.seq-tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.48rem 0.9rem;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.diag-tab.active,
+.prompt-filter-btn.active,
+.qs-tab-btn.active,
+.seq-tab-btn.active {
+  background: linear-gradient(135deg, var(--ps-blue), #0284c7);
+  color: #fff;
+}
+
+.diagram-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+}
+
+.arch-stage {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #040812;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  padding: 0.5rem;
+}
+
+.arch-svg {
+  width: 100%;
+  min-width: 820px;
+  height: auto;
+  display: block;
+}
+
+.svg-tier {
+  fill: rgba(15, 23, 42, 0.82);
+  stroke-width: 1.25;
+}
+.svg-tier-ai {
+  stroke: rgba(56, 189, 248, 0.45);
+}
+.svg-tier-host {
+  stroke: rgba(99, 102, 241, 0.45);
+}
+.svg-tier-ps5 {
+  stroke: rgba(34, 197, 94, 0.45);
+}
+.svg-tier-kernel {
+  stroke: rgba(245, 158, 11, 0.48);
+}
+
+.svg-tier-label {
+  fill: #7dd3fc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.svg-tier-label-green {
+  fill: #86efac;
+}
+.svg-tier-label-amber {
+  fill: #fcd34d;
+}
+
+.svg-box-ai {
+  fill: rgba(0, 112, 209, 0.24);
+  stroke: rgba(0, 212, 255, 0.55);
+  stroke-width: 1.2;
+}
+.svg-chip-host {
+  fill: rgba(99, 102, 241, 0.18);
+  stroke: rgba(129, 140, 248, 0.45);
+  stroke-width: 1;
+}
+.svg-box-ps5 {
+  fill: rgba(16, 185, 129, 0.13);
+  stroke: rgba(52, 211, 153, 0.42);
+  stroke-width: 1.1;
+}
+.svg-box-kernel {
+  fill: rgba(245, 158, 11, 0.12);
+  stroke: rgba(251, 191, 36, 0.45);
+  stroke-width: 1.1;
+}
+
+.svg-box-title {
+  fill: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.svg-box-sub {
+  fill: #94a3b8;
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.svg-chip-text {
+  fill: #e2e8f0;
+  font-size: 10.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+}
+.svg-edge-label {
+  fill: #7dd3fc;
+  font-size: 10.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.svg-edge-green {
+  fill: #86efac;
+}
+
+.svg-flow {
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  animation: dashFlow 1.8s linear infinite;
+}
+.svg-flow-cyan {
+  stroke: #38bdf8;
+}
+.svg-flow-green {
+  stroke: #4ade80;
+}
+.svg-flow-amber {
+  stroke: #fbbf24;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-flow {
+    animation: none;
+  }
+}
+
+.invariant-strip {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.inv-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.11);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  color: #fde68a;
+}
+
+/* Sequence Workflow Pipeline */
+.seq-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+}
+
+.seq-tab-btn {
+  border: 1px solid var(--border);
+  background: rgba(13, 20, 36, 0.75);
+}
+
+.seq-header h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.2rem;
+}
+
+.seq-header p {
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.seq-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.7rem;
+  align-items: stretch;
+}
+
+@media (min-width: 980px) {
+  .seq-track {
+    display: flex;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+  .seq-step-card {
+    flex: 1 1 0;
+  }
+}
+
+.seq-step-card {
+  background: rgba(7, 11, 20, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.95rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.seq-step-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+}
+
+.seq-step-num {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--ps-cyan);
+  letter-spacing: 0.08em;
+}
+
+.seq-actor {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.seq-tool code {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.13);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  font-size: 0.76rem;
+  word-break: break-word;
+}
+
+.seq-detail {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.seq-arrow {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--ps-cyan);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+@media (min-width: 980px) {
+  .seq-arrow {
+    display: flex;
+  }
+}
+
+/* Prompt Playbooks */
+.playbooks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 560px) {
+  .playbooks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.playbook-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  box-shadow: var(--shadow);
+  transition: border-color 0.18s ease;
+}
+
+.playbook-card:hover {
+  border-color: var(--border-accent);
+}
+
+.playbook-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pb-cat-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7dd3fc;
+  background: rgba(0, 112, 209, 0.2);
+  border: 1px solid rgba(0, 212, 255, 0.34);
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.35rem;
+}
+
+.playbook-top h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+
+.pb-duration {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.prompt-box {
+  background: rgba(4, 8, 18, 0.92);
+  border: 1px solid rgba(0, 212, 255, 0.26);
+  border-left: 3px solid var(--ps-cyan);
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem;
+}
+
+html[dir="rtl"] .prompt-box {
+  border-left: 1px solid rgba(0, 212, 255, 0.26);
+  border-right: 3px solid var(--ps-cyan);
+}
+
+.prompt-box-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.prompt-label,
+.pb-sub-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prompt-label {
+  color: var(--ps-cyan);
+}
+
+.prompt-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  line-height: 1.55;
+}
+
+.copy-btn {
+  border: 1px solid var(--border-accent);
+  background: rgba(0, 112, 209, 0.22);
+  color: #e0f2fe;
+  padding: 0.24rem 0.68rem;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(0, 112, 209, 0.42);
+}
+
+.copy-btn.copied {
+  background: rgba(34, 197, 94, 0.24);
+  border-color: rgba(34, 197, 94, 0.55);
+  color: #bbf7d0;
+}
+
+.pb-chain {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.tool-pill {
+  font-size: 0.75rem;
+  color: #bae6fd;
+  background: rgba(0, 112, 209, 0.16);
+  border: 1px solid rgba(0, 212, 255, 0.26);
+  padding: 0.14rem 0.46rem;
+  border-radius: 6px;
+}
+
+.chain-sep {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.pb-output {
+  margin: 0.4rem 0 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: 9px;
+  background: #020617;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  color: #86efac;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.pb-output code,
+.terminal-pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Quick-Start Terminal Card */
+.terminal-window {
+  background: #020617;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 1rem;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid var(--border);
+}
+
+.terminal-dots {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dot-red { background: #ef4444; }
+.dot-yellow { background: #f59e0b; }
+.dot-green { background: #22c55e; }
+
+.terminal-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.terminal-note {
+  margin: 0;
+  padding: 0.7rem 1.1rem 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.terminal-pre {
+  margin: 0;
+  padding: 0.9rem 1.1rem 1.15rem;
+  color: #bae6fd;
+  font-size: 0.82rem;
+  line-height: 1.58;
+  overflow-x: auto;
+}
