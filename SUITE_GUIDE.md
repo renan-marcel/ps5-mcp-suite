@@ -9,7 +9,7 @@
 
 ## Visão Geral da Arquitetura
 
-A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilhada + 10 servidores MCP) que permitem a agentes de IA (Claude Code, Codex, Antigravity, Cursor, VS Code) operar um ciclo completo de desenvolvimento e QA em hardware real do PS5:
+A suíte é composta por **19 projetos modulares** (1 biblioteca base compartilhada + 10 servidores MCP) que permitem a agentes de IA (Claude Code, Codex, Antigravity, Cursor, VS Code) operar um ciclo completo de desenvolvimento e QA em hardware real do PS5:
 
 ```text
            [ Agente de IA: Claude / Codex / Antigravity / Cursor ]
@@ -146,7 +146,7 @@ A suíte é composta por **11 projetos modulares** (1 biblioteca base compartilh
 
 ---
 
-## Próximos Projetos Planejados (Fases 4 e 5)
+## Módulos Adicionais — Fases 4 e 5 (Disponíveis `v0.1.0`)
 
 | # | Projeto | Fase | Onde roda | Resumo |
 | :-: | :--- | :---: | :---: | :--- |

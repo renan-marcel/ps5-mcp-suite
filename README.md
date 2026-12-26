@@ -23,7 +23,7 @@
                          [Start/Stop -> Ver Tela -> Inspecionar Memória -> Jogar]
 ```
 
-## Status da Suíte — Disponíveis (11)
+## Status da Suíte — Todos Disponíveis (19 / 19)
 
 | Projeto | Domínio | Stack | Firmware | Versão | Status | Repositório |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -39,18 +39,18 @@
 | **ps5-log-mcp** | **Dono único de `/dev/klog` no PS5 (`ps5-logd.elf`, `:9100`)** + CrashDetector BSS (10 tools `ps5_log_*` + `ps5_crash_*`) + Web UI Logs & Crashes | **Rust `no_std`** (`ps5-mcp-core` + `ps5-crash-parse`) | `1.00–14.42` | `v0.2.1` | ✅ Disponível | [renan-marcel/ps5-log-mcp](https://github.com/renan-marcel/ps5-log-mcp) |
 | **ps5-pkg-mcp** | Servidor MCP 100% Rust (`:8799/mcp` + Web UI + stdio) para lint de `param.json`, auditoria ELF64/PNG, staging `MANIFEST.sha256`, diff de builds e deploy FTP | **Rust puro** (`ps5-mcp-core`) | Host PC (All FWs) | `v0.1.0` | ✅ Disponível | [renan-marcel/ps5-pkg-mcp](https://github.com/renan-marcel/ps5-pkg-mcp) |
 
-## Projetos Futuros no Roadmap (8)
+## Novos Módulos — Fases 4 & 5 (8 · Disponíveis v0.1.0)
 
 | Projeto | Fase | Domínio | Stack Prevista | Status |
 | :--- | :---: | :--- | :--- | :---: |
-| **ps5-qa-mcp** | Fase 4 | Orquestrador declarativo de cenários E2E em hardware real (lança, testa input/visão/klog/RAM e gera relatórios HTML/JUnit) | Rust puro (Host PC) | 🗓️ Planejado |
-| **ps5-trace-mcp** | Fase 4 | Profiler de frame-time (FPS, p50/p95/p99, 1% lows, stutters), spans CPU/GPU e exportação Perfetto | Rust `no_std` + Host PC | 🗓️ Planejado |
-| **ps5-shader-mcp** | Fase 4 | Compilação GLSL/HLSL/WGSL → SPIR-V, `spirv-val`, reflexão de bindings e hot-reload para Vulkan/RADV | Rust puro (Host PC) | 🗓️ Planejado |
-| **ps5-audio-mcp** | Fase 4 | Captura de áudio PCM (recurso `182`), detecção de silêncio/clipping/glitches, espectrograma `ImageContent` e microfone DualSense | Rust `no_std` + Host PC | 🗓️ Planejado |
-| **ps5-elf-mcp** | Fase 5 | Auditoria estática de ELFs/SELF/PRX, resolução de NIDs, orçamento `.bss`/`.data` e checagem de compatibilidade multi-FW | Rust puro (Host PC) | 🗓️ Planejado |
-| **ps5-title-mcp** | Fase 5 | Gestão on-console de títulos nativos (`PPSAxxxxx`), USB (`/mnt/usb0`), espaço em disco e staging para `ShadowMountPlus` | Rust `no_std` (PS5) | 🗓️ Planejado |
-| **ps5-save-mcp** | Fase 5 | Snapshots, diff e rollback determinístico de savegames, configs e caches entre rodadas de teste | Rust `no_std` (PS5) | 🗓️ Planejado |
-| **ps5-sysprobe-mcp** | Fase 5 | Diagnóstico de hardware, saída de vídeo (HDR/VRR/120Hz), `.sprx` carregados e probe de capacidades multi-FW | Rust `no_std` (PS5) | 🗓️ Planejado |
+| **[ps5-qa-mcp](https://github.com/renan-marcel/ps5-qa-mcp)** | Fase 4 | Orquestrador declarativo de cenários E2E em hardware real (lança, testa input/visão/klog/RAM e gera relatórios HTML/JUnit) | Rust puro (Host PC) | ✅ Disponível (`v0.1.0`) |
+| **[ps5-trace-mcp](https://github.com/renan-marcel/ps5-trace-mcp)** | Fase 4 | Profiler de frame-time (FPS, p50/p95/p99, 1% lows, stutters), spans CPU/GPU e exportação Perfetto | Rust `no_std` + Host PC | ✅ Disponível (`v0.1.0`) |
+| **[ps5-shader-mcp](https://github.com/renan-marcel/ps5-shader-mcp)** | Fase 4 | Compilação GLSL/HLSL/WGSL → SPIR-V, `spirv-val`, reflexão de bindings e hot-reload para Vulkan/RADV | Rust puro (Host PC) | ✅ Disponível (`v0.1.0`) |
+| **[ps5-audio-mcp](https://github.com/renan-marcel/ps5-audio-mcp)** | Fase 4 | Captura de áudio PCM (recurso `182`), detecção de silêncio/clipping/glitches, espectrograma `ImageContent` e microfone DualSense | Rust `no_std` + Host PC | ✅ Disponível (`v0.1.0`) |
+| **[ps5-elf-mcp](https://github.com/renan-marcel/ps5-elf-mcp)** | Fase 5 | Auditoria estática de ELFs/SELF/PRX, resolução de NIDs, orçamento `.bss`/`.data` e checagem de compatibilidade multi-FW | Rust puro (Host PC) | ✅ Disponível (`v0.1.0`) |
+| **[ps5-title-mcp](https://github.com/renan-marcel/ps5-title-mcp)** | Fase 5 | Gestão on-console de títulos nativos (`PPSAxxxxx`), USB (`/mnt/usb0`), espaço em disco e staging para `ShadowMountPlus` | Rust `no_std` (PS5) | ✅ Disponível (`v0.1.0`) |
+| **[ps5-save-mcp](https://github.com/renan-marcel/ps5-save-mcp)** | Fase 5 | Snapshots, diff e rollback determinístico de savegames, configs e caches entre rodadas de teste | Rust `no_std` (PS5) | ✅ Disponível (`v0.1.0`) |
+| **[ps5-sysprobe-mcp](https://github.com/renan-marcel/ps5-sysprobe-mcp)** | Fase 5 | Diagnóstico de hardware, saída de vídeo (HDR/VRR/120Hz), `.sprx` carregados e probe de capacidades multi-FW | Rust `no_std` (PS5) | ✅ Disponível (`v0.1.0`) |
 
 ## Padrões Compartilhados da Suíte
 

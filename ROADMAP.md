@@ -38,28 +38,28 @@ A base compartilhada em Rust + os quatro pilares que permitem a um agente de IA 
 
 ---
 
-## Fase 4 — Gráficos, Profiling, Áudio & QA Automatizado (Planejada 🗓️)
+## Fase 4 — Gráficos, Profiling, Áudio & QA Automatizado (Concluída ✅)
 
-11. **`ps5-qa-mcp`** *(Planejado — Rust puro, Host PC `:8800/mcp` + Web UI + CLI)* 🗓️
+11. **`ps5-qa-mcp`** (`v0.1.0` — Rust puro, Host PC `:8800/mcp` + Web UI + CLI) ✅
     - Orquestrador de cenários E2E declarativos em TOML/YAML sobre hardware real: lança título/payload, sincroniza por visão (`ps5-screen-mcp`/`ps5-visual-diff-mcp`), executa macros de DualSense (`ps5-input-mcp`), valida ausência de crashes no `ps5-log-mcp` e leaks no `ps5-perf-mcp`, e exporta relatórios HTML/JUnit reproduzíveis.
-12. **`ps5-trace-mcp`** *(Planejado — crate `no_std` + Host PC `:8801/mcp` + UDP)* 🗓️
+12. **`ps5-trace-mcp`** (`v0.1.0` — crate `no_std` + Host PC `:8801/mcp` + UDP) ✅
     - Profiler leve de frame-time e spans CPU/GPU para jogos e Vulkan/RADV: mede FPS, p50/p95/p99, 1% lows, stutters (> 16.6 ms), hotspots por span (`vkQueueSubmit`, compilação de shader, física, IO), comparação antes/depois e exportação compatível com Perfetto / Chrome Tracing.
-13. **`ps5-shader-mcp`** *(Planejado — Rust puro, Host PC `:8802/mcp`)* 🗓️
+13. **`ps5-shader-mcp`** (`v0.1.0` — Rust puro, Host PC `:8802/mcp`) ✅
     - Compilação GLSL/HLSL/WGSL → SPIR-V, validação com `spirv-val`, reflexão automática de descriptor sets e push constants, diff de variantes SPIR-V e hot-reload automático no PS5 integrado à validação visual.
-14. **`ps5-audio-mcp`** *(Planejado — PS5 `no_std` `:9101/mcp` + Host PC `:8803`)* 🗓️
+14. **`ps5-audio-mcp`** (`v0.1.0` — PS5 `no_std` `:9101/mcp` + Host PC `:8803`) ✅
     - Captura de áudio PCM de saída (recurso `182` / `libSceAvcap2`) e suporte a probe do microfone do DualSense, medindo RMS, pico dBFS, silêncio, clipping, dropouts/crackling e devolvendo espectrogramas PNG como MCP `ImageContent`.
 
 ---
 
-## Fase 5 — Ferramentas Avançadas de Binários, Títulos & Ambiente (Planejada 🗓️)
+## Fase 5 — Ferramentas Avançadas de Binários, Títulos & Ambiente (Concluída ✅)
 
-15. **`ps5-elf-mcp`** *(Planejado — Rust puro, Host PC `:8804/mcp` + CLI)* 🗓️
+15. **`ps5-elf-mcp`** (`v0.1.0` — Rust puro, Host PC `:8804/mcp` + CLI) ✅
     - Auditoria estática de binários ELF/SELF/PRX do PS5: orçamento de seções (`.text`/`.data`/`.bss`), tradução de NIDs para nomes legíveis, checagem de compatibilidade de símbolos entre firmwares e bloat diff função a função entre builds.
-16. **`ps5-title-mcp`** *(Planejado — Rust `no_std`, PS5 `:9102/mcp` + Web UI)* 🗓️
+16. **`ps5-title-mcp`** (`v0.1.0` — Rust `no_std`, PS5 `:9102/mcp` + Web UI) ✅
     - Gestão on-console de títulos nativos (`PPSAxxxxx`), dispositivos USB (`/mnt/usb0`), espaço livre em `/data` e `/user`, validação de checksums (`eboot.bin`, `libc.prx`, `param.json`, `icon0.png`) e staging para `ShadowMountPlus` / loaders.
-17. **`ps5-save-mcp`** *(Planejado — Rust `no_std`, PS5 `:9103/mcp`)* 🗓️
+17. **`ps5-save-mcp`** (`v0.1.0` — Rust `no_std`, PS5 `:9103/mcp`) ✅
     - Snapshots nomeados, diff e rollback determinístico de savegames, configs e caches de shaders no console antes e depois de rodadas de testes automatizados.
-18. **`ps5-sysprobe-mcp`** *(Planejado — Rust `no_std`, PS5 `:9104/mcp` + Web UI)* 🗓️
+18. **`ps5-sysprobe-mcp`** (`v0.1.0` — Rust `no_std`, PS5 `:9104/mcp` + Web UI) ✅
     - Expõe via MCP o `probe` de capacidades do `PS5_PayloadSDK`: firmware exato, modo de saída de vídeo (`VideoOut` HDR/VRR/120Hz), módulos `.sprx` carregados, limites reais de memória direta/flexível e perfil do sistema para depuração multi-firmware.
 
 ---
