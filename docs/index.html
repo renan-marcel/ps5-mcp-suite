@@ -19,6 +19,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#loop" data-i18n="navLoop">Architecture</a>
+        <a href="#firmwares" data-i18n="navFirmwares">Firmwares</a>
         <a href="#catalogo" data-i18n="navCatalog">Catalog &amp; Roadmap</a>
         <a href="#padroes" data-i18n="navStandards">Standards</a>
         <label class="lang-picker" for="lang-select">
@@ -45,23 +46,23 @@
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="#catalogo" data-i18n="ctaExplore">Explore Roadmap</a>
-          <a class="btn btn-secondary" href="https://github.com/renan-marcel/ps5-input-mcp" target="_blank" rel="noopener" data-i18n="ctaLatest">
-            New: ps5-input-mcp (v0.3.1 · Native MCP on PS5!)
+          <a class="btn btn-secondary" href="#firmwares" data-i18n="ctaLatest">
+            New: PS5 FW 14.00–14.42 Ready · Compatibility Matrix
           </a>
         </div>
 
         <div class="stats-grid" id="stats-grid" aria-live="polite">
           <div class="stat-card">
-            <span class="stat-value" id="stat-shipped">4</span>
+            <span class="stat-value" id="stat-shipped">11</span>
             <span class="stat-label" data-i18n="statShipped">Available MCPs</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value" id="stat-planned">6</span>
+            <span class="stat-value" id="stat-planned">0</span>
             <span class="stat-label" data-i18n="statPlanned">On Roadmap</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value">4.xx–13.xx</span>
-            <span class="stat-label" data-i18n="statFw">Multi-Firmware Focus</span>
+            <span class="stat-value">1.00–14.42</span>
+            <span class="stat-label" data-i18n="statFw">Supported Firmwares</span>
           </div>
           <div class="stat-card">
             <span class="stat-value">C + Rust</span>
@@ -101,6 +102,60 @@
             <h3>ps5debug-mcp</h3>
             <p data-i18n="loop4Desc">Inspects memory, threads, and live internal game state whenever behavior diverges.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="firmwares">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="fwTitle">Compatible PS5 Firmwares</h2>
+          <p data-i18n="fwLead">
+            Every PS5 payload is built against PS5_PayloadSDK with verified kernel offsets up to FW 14.42. Check per-component compatibility below.
+          </p>
+        </div>
+
+        <div class="fw-summary-grid">
+          <article class="fw-summary-card">
+            <span class="fw-range">1.00 – 14.42</span>
+            <h3 data-i18n="fwCardCoreTitle">Core PS5 Payloads</h3>
+            <p data-i18n="fwCardCoreSub">ps5launcher, input, fs, perf, log — all 75 PS5_PayloadSDK builds.</p>
+          </article>
+          <article class="fw-summary-card">
+            <span class="fw-range">3.00 – 14.42</span>
+            <h3 data-i18n="fwCardDebugTitle">ps5debug-mcp + GDBServer</h3>
+            <p data-i18n="fwCardDebugSub">Full HW+SW on 3.00–13.60; HV-safe SW BPs &amp; XOM guard on 14.00–14.42.</p>
+          </article>
+          <article class="fw-summary-card">
+            <span class="fw-range">4.00 – 14.42</span>
+            <h3 data-i18n="fwCardScreenTitle">ps5-screen-mcp (AVCap2)</h3>
+            <p data-i18n="fwCardScreenSub">Auto-selected libSceAvcap2 struct layouts (0x230 to 0x2e8).</p>
+          </article>
+          <article class="fw-summary-card">
+            <span class="fw-range" data-i18n="fwCardHostRange">All FWs</span>
+            <h3 data-i18n="fwCardHostTitle">Host PC Companion MCPs</h3>
+            <p data-i18n="fwCardHostSub">visual-diff, pkg, crash-symbolizer, debug-dwarf (Windows &amp; Linux).</p>
+          </article>
+        </div>
+
+        <div class="fw-table-wrap">
+          <table class="fw-table">
+            <thead>
+              <tr>
+                <th data-i18n="fwColFamily">Family</th>
+                <th data-i18n="fwColVersions">Supported Point Releases</th>
+                <th data-i18n="fwColPayloads">Core Payloads</th>
+                <th data-i18n="fwColScreen">ps5-screen-mcp</th>
+                <th data-i18n="fwColDebug">ps5debug-mcp</th>
+              </tr>
+            </thead>
+            <tbody id="fw-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="fw-note" role="note">
+          <strong data-i18n="fwNoteTitle">FW 14.00–14.42 Hypervisor Safety Guards:</strong>
+          <span data-i18n="fwNoteBody">On FW 14.xx, ps5debug-mcp v0.2.1 disables hardware DR0–DR7 writes to prevent Sony HV panics (emulating exec watchpoints via INT3 0xCC) and blocks reads/writes on XOM sigtramp_alias mappings to prevent SoC resets.</span>
         </div>
       </div>
     </section>

@@ -68,10 +68,10 @@
       "heroLeadPrefix": "An open suite of MCP servers and lightweight daemons (C and Rust on ",
       "heroLeadSuffix": ") designed to give agents like Claude, Codex, and Antigravity a complete real-hardware development and testing loop.",
       "ctaExplore": "Explore Roadmap",
-      "ctaLatest": "New: ps5-input-mcp (v0.4.0 · Native MCP on PS5!)",
+      "ctaLatest": "New: PS5 FW 14.00–14.42 Ready · Compatibility Matrix",
       "statShipped": "Available MCPs",
       "statPlanned": "On Roadmap",
-      "statFw": "Multi-Firmware Focus",
+      "statFw": "Supported Firmwares",
       "statLang": "Native Payloads",
       "loopTitle": "The Autonomous Development Loop",
       "loopLead": "With all 4 Phase 1 pillars complete, an AI agent can launch a homebrew, navigate menus, inspect visual output, and debug issues with zero manual intervention.",
@@ -108,7 +108,31 @@
       "footerMid": " · License ",
       "footerSuffix": " · Built for the PS5 Homebrew & Dev community.",
       "footerUpdated": "Roadmap updated",
-      "loadError": "Could not load suite data"
+      "loadError": "Could not load suite data",
+      "navFirmwares": "Firmwares",
+      "fwLabel": "FW",
+      "fwTitle": "Compatible PS5 Firmwares",
+      "fwLead": "Every PS5 payload is built against PS5_PayloadSDK with verified kernel offsets up to FW 14.42. Check per-component compatibility below.",
+      "fwCardCoreTitle": "Core PS5 Payloads",
+      "fwCardCoreSub": "ps5launcher, input, fs, perf, log — all 75 PS5_PayloadSDK builds.",
+      "fwCardDebugTitle": "ps5debug-mcp + GDBServer",
+      "fwCardDebugSub": "Full HW+SW on 3.00–13.60; HV-safe SW BPs & XOM guard on 14.00–14.42.",
+      "fwCardScreenTitle": "ps5-screen-mcp (AVCap2)",
+      "fwCardScreenSub": "Auto-selected libSceAvcap2 struct layouts (0x230 to 0x2e8).",
+      "fwCardHostRange": "All FWs",
+      "fwCardHostTitle": "Host PC Companion MCPs",
+      "fwCardHostSub": "visual-diff, pkg, crash-symbolizer, debug-dwarf (Windows & Linux).",
+      "fwColFamily": "Family",
+      "fwColVersions": "Supported Point Releases",
+      "fwColPayloads": "Core Payloads",
+      "fwColScreen": "ps5-screen-mcp",
+      "fwColDebug": "ps5debug-mcp",
+      "fwStatusFull": "Supported",
+      "fwStatusPartial14": "HV-Safe (SW BPs)",
+      "fwStatusNa": "Not applicable",
+      "fwBadgeNew": "New",
+      "fwNoteTitle": "FW 14.00–14.42 Hypervisor Safety Guards: ",
+      "fwNoteBody": "On FW 14.xx, ps5debug-mcp v0.2.1 disables hardware DR0–DR7 writes to prevent Sony HV panics (emulating exec watchpoints via INT3 0xCC) and blocks reads/writes on XOM sigtramp_alias mappings to prevent SoC resets."
     },
     "pt": {
       "pageTitle": "PS5 MCP Suite — Roadmap & Arquitetura",
@@ -122,10 +146,10 @@
       "heroLeadPrefix": "Uma suíte aberta de servidores MCP e daemons leves (C e Rust sobre ",
       "heroLeadSuffix": ") projetados para dar a agentes como Claude, Codex e Antigravity um ciclo completo de desenvolvimento e teste em hardware real.",
       "ctaExplore": "Explorar Roadmap",
-      "ctaLatest": "Novo: ps5-input-mcp (v0.4.0 · MCP nativo no PS5!)",
+      "ctaLatest": "Novo: Suporte PS5 FW 14.00–14.42 · Matriz de Compatibilidade",
       "statShipped": "MCPs Disponíveis",
       "statPlanned": "No Roadmap",
-      "statFw": "Foco Multi-Firmware",
+      "statFw": "Firmwares Compatíveis",
       "statLang": "Payloads Nativos",
       "loopTitle": "O Loop Autônomo de Desenvolvimento",
       "loopLead": "Com os 4 pilares da Fase 1 concluídos, um agente de IA consegue executar um homebrew, navegar por menus, observar o resultado visual e depurar falhas sem intervenção manual.",
@@ -162,7 +186,31 @@
       "footerMid": " · Licença ",
       "footerSuffix": " · Construído para a comunidade PS5 Homebrew & Dev.",
       "footerUpdated": "Roadmap atualizado em",
-      "loadError": "Não foi possível carregar os dados da suíte"
+      "loadError": "Não foi possível carregar os dados da suíte",
+      "navFirmwares": "Firmwares",
+      "fwLabel": "FW",
+      "fwTitle": "Firmwares PS5 Compatíveis",
+      "fwLead": "Todos os payloads da suíte são compilados com PS5_PayloadSDK e offsets verificados até o FW 14.42. Confira a compatibilidade por componente abaixo.",
+      "fwCardCoreTitle": "Payloads Principais PS5",
+      "fwCardCoreSub": "ps5launcher, input, fs, perf, log — todos os 75 builds do PS5_PayloadSDK.",
+      "fwCardDebugTitle": "ps5debug-mcp + GDBServer",
+      "fwCardDebugSub": "HW+SW completo em 3.00–13.60; SW BPs + guardas HV/XOM em 14.00–14.42.",
+      "fwCardScreenTitle": "ps5-screen-mcp (AVCap2)",
+      "fwCardScreenSub": "Perfis automáticos do libSceAvcap2 (0x230 até 0x2e8).",
+      "fwCardHostRange": "Todos os FWs",
+      "fwCardHostTitle": "MCPs Companion no PC",
+      "fwCardHostSub": "visual-diff, pkg, crash-symbolizer, debug-dwarf (Windows e Linux).",
+      "fwColFamily": "Família",
+      "fwColVersions": "Versões Exatas Suportadas",
+      "fwColPayloads": "Payloads Base",
+      "fwColScreen": "ps5-screen-mcp",
+      "fwColDebug": "ps5debug-mcp",
+      "fwStatusFull": "Suportado",
+      "fwStatusPartial14": "HV-Safe (SW BPs)",
+      "fwStatusNa": "Não aplicável",
+      "fwBadgeNew": "Novo",
+      "fwNoteTitle": "Guardas de Segurança do Hypervisor (FW 14.00–14.42): ",
+      "fwNoteBody": "No FW 14.xx, o ps5debug-mcp v0.2.1 desabilita escritas de hardware DR0–DR7 para evitar kernel panics do HV da Sony (emulando exec watchpoints via INT3 0xCC) e bloqueia acessos ao mapeamento XOM sigtramp_alias para evitar resets do SoC."
     },
     "es": {
       "pageTitle": "PS5 MCP Suite — Hoja de Ruta y Arquitectura",
@@ -176,10 +224,10 @@
       "heroLeadPrefix": "Una suite abierta de servidores MCP y daemons ligeros (C y Rust sobre ",
       "heroLeadSuffix": ") diseñada para ofrecer a agentes como Claude, Codex y Antigravity un ciclo completo de desarrollo y pruebas en hardware real.",
       "ctaExplore": "Explorar Roadmap",
-      "ctaLatest": "Nuevo: ps5-input-mcp (v0.4.0 · ¡MCP nativo en PS5!)",
+      "ctaLatest": "Nuevo: Soporte PS5 FW 14.00–14.42 · Matriz de Compatibilidad",
       "statShipped": "MCPs Disponibles",
       "statPlanned": "En Roadmap",
-      "statFw": "Enfoque Multi-Firmware",
+      "statFw": "Firmwares Compatibles",
       "statLang": "Payloads Nativos",
       "loopTitle": "El Bucle Autónomo de Desarrollo",
       "loopLead": "Con los 4 pilares de la Fase 1 completos, un agente de IA puede lanzar un homebrew, navegar menús, observar la pantalla y depurar errores sin intervención manual.",
@@ -216,7 +264,31 @@
       "footerMid": " · Licencia ",
       "footerSuffix": " · Creado para la comunidad PS5 Homebrew y Dev.",
       "footerUpdated": "Roadmap actualizado en",
-      "loadError": "No se pudieron cargar los datos de la suite"
+      "loadError": "No se pudieron cargar los datos de la suite",
+      "navFirmwares": "Firmwares",
+      "fwLabel": "FW",
+      "fwTitle": "Firmwares de PS5 Compatibles",
+      "fwLead": "Todos los payloads de la suite se compilan con PS5_PayloadSDK y offsets verificados hasta FW 14.42. Consulta la compatibilidad por componente.",
+      "fwCardCoreTitle": "Payloads Base PS5",
+      "fwCardCoreSub": "ps5launcher, input, fs, perf, log — las 75 compilaciones de PS5_PayloadSDK.",
+      "fwCardDebugTitle": "ps5debug-mcp + GDBServer",
+      "fwCardDebugSub": "HW+SW completo en 3.00–13.60; SW BPs y guardias HV/XOM en 14.00–14.42.",
+      "fwCardScreenTitle": "ps5-screen-mcp (AVCap2)",
+      "fwCardScreenSub": "Estructuras automáticas de libSceAvcap2 (0x230 a 0x2e8).",
+      "fwCardHostRange": "Todos los FW",
+      "fwCardHostTitle": "MCPs Companion en PC",
+      "fwCardHostSub": "visual-diff, pkg, crash-symbolizer, debug-dwarf (Windows y Linux).",
+      "fwColFamily": "Familia",
+      "fwColVersions": "Versiones Exactas Soportadas",
+      "fwColPayloads": "Payloads Base",
+      "fwColScreen": "ps5-screen-mcp",
+      "fwColDebug": "ps5debug-mcp",
+      "fwStatusFull": "Compatible",
+      "fwStatusPartial14": "HV-Safe (SW BPs)",
+      "fwStatusNa": "No aplicable",
+      "fwBadgeNew": "Nuevo",
+      "fwNoteTitle": "Guardias del Hypervisor en FW 14.00–14.42: ",
+      "fwNoteBody": "En FW 14.xx, ps5debug-mcp v0.2.1 desactiva escrituras de hardware DR0–DR7 para evitar pánicos del HV (emulando watchpoints exec con INT3 0xCC) y bloquea accesos XOM sigtramp_alias para evitar reinicios del SoC."
     },
     "zh": {
       "pageTitle": "PS5 MCP 套件 — 路线图与架构",
@@ -230,10 +302,10 @@
       "heroLeadPrefix": "一套开源 MCP 服务器与轻量级守护进程（基于 C 与 Rust / ",
       "heroLeadSuffix": "），让 Claude、Codex、Antigravity 等智能体在真实 PS5 硬件上拥有完整的开发与测试闭环。",
       "ctaExplore": "浏览路线图",
-      "ctaLatest": "新品：ps5-input-mcp (v0.4.0 · PS5 原生 MCP!)",
+      "ctaLatest": "新增：PS5 FW 14.00–14.42 全面支持 · 固件兼容矩阵",
       "statShipped": "可用 MCP",
       "statPlanned": "规划中",
-      "statFw": "多固件兼容",
+      "statFw": "支持固件范围",
       "statLang": "原生 Payload",
       "loopTitle": "自主开发测试闭环",
       "loopLead": "第一阶段的 4 大核心支柱已全部就绪，AI 智能体可自动启动自制程序、操作菜单、观察画面并实时调试异常。",
@@ -270,7 +342,31 @@
       "footerMid": " · 许可证 ",
       "footerSuffix": " · 专为 PS5 自制软件与游戏开发社区打造。",
       "footerUpdated": "路线图更新于",
-      "loadError": "无法加载套件数据"
+      "loadError": "无法加载套件数据",
+      "navFirmwares": "兼容固件",
+      "fwLabel": "固件",
+      "fwTitle": "兼容的 PS5 固件版本",
+      "fwLead": "所有 PS5 Payload 均基于 PS5_PayloadSDK 构建，已验证内核偏移覆盖至 FW 14.42。下方列出各组件详细兼容状态。",
+      "fwCardCoreTitle": "核心 PS5 Payload",
+      "fwCardCoreSub": "ps5launcher、input、fs、perf、log — 覆盖 PS5_PayloadSDK 全部 75 个版本。",
+      "fwCardDebugTitle": "ps5debug-mcp + GDBServer",
+      "fwCardDebugSub": "3.00–13.60 完整软硬件调试；14.00–14.42 启用 HV/XOM 防护与软件断点。",
+      "fwCardScreenTitle": "ps5-screen-mcp (AVCap2)",
+      "fwCardScreenSub": "自动匹配各固件 libSceAvcap2 结构偏移（0x230 至 0x2e8）。",
+      "fwCardHostRange": "全固件通用",
+      "fwCardHostTitle": "PC 端配套 MCP",
+      "fwCardHostSub": "visual-diff、pkg、crash-symbolizer、debug-dwarf（Windows / Linux）。",
+      "fwColFamily": "固件系列",
+      "fwColVersions": "支持的具体小版本",
+      "fwColPayloads": "核心 Payload",
+      "fwColScreen": "ps5-screen-mcp",
+      "fwColDebug": "ps5debug-mcp",
+      "fwStatusFull": "完全支持",
+      "fwStatusPartial14": "HV 安全模式 (软件断点)",
+      "fwStatusNa": "不适用",
+      "fwBadgeNew": "新增",
+      "fwNoteTitle": "FW 14.00–14.42 Hypervisor 安全防护：",
+      "fwNoteBody": "在 FW 14.xx 上，ps5debug-mcp v0.2.1 会禁用硬件 DR0–DR7 寄存器写入以防止 Sony HV 触发内核崩溃（通过 INT3 0xCC 模拟执行监视点），并拦截 XOM sigtramp_alias 区域读写以防止 SoC 重启。"
     },
     "hi": {
       "pageTitle": "PS5 MCP Suite — रोडमैप और आर्किटेक्चर",
@@ -284,10 +380,10 @@
       "heroLeadPrefix": "MCP सर्वर और हल्के डेमॉन का एक ओपन सूट (C और Rust, ",
       "heroLeadSuffix": " पर आधारित), जो Claude, Codex और Antigravity जैसे एजेंटों को वास्तविक हार्डवेयर पर पूर्ण डेवलपमेंट और टेस्टिंग लूप देता है।",
       "ctaExplore": "रोडमैप देखें",
-      "ctaLatest": "नया: ps5-input-mcp (v0.4.0 · PS5 पर नेटिव MCP!)",
+      "ctaLatest": "नया: PS5 FW 14.00–14.42 तैयार · संगतता मैट्रिक्स",
       "statShipped": "उपलब्ध MCP",
       "statPlanned": "रोडमैप में",
-      "statFw": "मल्टी-फ़र्मवेयर फोकस",
+      "statFw": "समर्थित फ़र्मवेयर",
       "statLang": "नेटिव पेलोड",
       "loopTitle": "स्वायत्त डेवलपमेंट लूप",
       "loopLead": "चरण 1 के सभी 4 स्तंभ पूरे होने के साथ, AI एजेंट बिना किसी मैनुअल हस्तक्षेप के होमब्रू चला सकता है, मेनू नेविगेट कर सकता है, स्क्रीन देख सकता है और बग डीबग कर सकता है।",
@@ -324,7 +420,31 @@
       "footerMid": " · लाइसेंस ",
       "footerSuffix": " · PS5 होमब्रू और देव समुदाय के लिए निर्मित।",
       "footerUpdated": "रोडमैप अपडेट",
-      "loadError": "सूट डेटा लोड नहीं हो सका"
+      "loadError": "सूट डेटा लोड नहीं हो सका",
+      "navFirmwares": "फ़र्मवेयर",
+      "fwLabel": "FW",
+      "fwTitle": "संगत PS5 फ़र्मवेयर",
+      "fwLead": "हर PS5 पेलोड PS5_PayloadSDK पर FW 14.42 तक सत्यापित कर्नेल ऑफ़सेट के साथ बनाया गया है। नीचे घटक-वार संगतता देखें।",
+      "fwCardCoreTitle": "कोर PS5 पेलोड",
+      "fwCardCoreSub": "ps5launcher, input, fs, perf, log — सभी 75 PS5_PayloadSDK बिल्ड।",
+      "fwCardDebugTitle": "ps5debug-mcp + GDBServer",
+      "fwCardDebugSub": "3.00–13.60 पर पूर्ण HW+SW; 14.00–14.42 पर HV-सुरक्षित SW BPs व XOM गार्ड।",
+      "fwCardScreenTitle": "ps5-screen-mcp (AVCap2)",
+      "fwCardScreenSub": "स्वचालित libSceAvcap2 संरचना प्रोफ़ाइल (0x230 से 0x2e8)।",
+      "fwCardHostRange": "सभी FW",
+      "fwCardHostTitle": "होस्ट PC कंपैनियन MCP",
+      "fwCardHostSub": "visual-diff, pkg, crash-symbolizer, debug-dwarf (Windows और Linux)।",
+      "fwColFamily": "श्रृंखला",
+      "fwColVersions": "समर्थित सटीक संस्करण",
+      "fwColPayloads": "कोर पेलोड",
+      "fwColScreen": "ps5-screen-mcp",
+      "fwColDebug": "ps5debug-mcp",
+      "fwStatusFull": "समर्थित",
+      "fwStatusPartial14": "HV-सुरक्षित (SW BPs)",
+      "fwStatusNa": "लागू नहीं",
+      "fwBadgeNew": "नया",
+      "fwNoteTitle": "FW 14.00–14.42 हाइपरवाइज़र सुरक्षा गार्ड: ",
+      "fwNoteBody": "FW 14.xx पर ps5debug-mcp v0.2.1 Sony HV पैनिक से बचने के लिए हार्डवेयर DR0–DR7 लेखन बंद करता है (INT3 0xCC से exec वॉचपॉइंट एमुलेट करता है) और SoC रीसेट रोकने हेतु XOM sigtramp_alias रीड/राइट ब्लॉक करता है।"
     },
     "ar": {
       "pageTitle": "حزمة PS5 MCP — خارطة الطريق والهندسة",
@@ -338,10 +458,10 @@
       "heroLeadPrefix": "حزمة مفتوحة المصدر من خوادم MCP وبرامج خفيفة (بلغة C وRust فوق ",
       "heroLeadSuffix": ") تمنح وكلاء مثل Claude وCodex وAntigravity دورة تطوير واختبار كاملة على العتاد الحقيقي.",
       "ctaExplore": "استكشف خارطة الطريق",
-      "ctaLatest": "جديد: ps5-input-mcp (v0.4.0 · خادم MCP أصلي على PS5!)",
+      "ctaLatest": "جديد: دعم PS5 FW 14.00–14.42 · جدول التوافق",
       "statShipped": "خوادم MCP متاحة",
       "statPlanned": "في خارطة الطريق",
-      "statFw": "دعم متعدد الإصدارات",
+      "statFw": "الإصدارات المدعومة",
       "statLang": "حمولات أصلية",
       "loopTitle": "دورة التطوير الذاتية",
       "loopLead": "مع اكتمال الركائز الأربع للمرحلة الأولى، يمكن لوكيل الذكاء الاصطناعي تشغيل البرامج والتنقل في القوائم ومراقبة الشاشة وتصحيح الأخطاء دون تدخل يدوي.",
@@ -378,7 +498,31 @@
       "footerMid": " · الترخيص ",
       "footerSuffix": " · بُني لمجتمع مطوري PS5 Homebrew.",
       "footerUpdated": "آخر تحديث للخارطة",
-      "loadError": "تعذر تحميل بيانات الحزمة"
+      "loadError": "تعذر تحميل بيانات الحزمة",
+      "navFirmwares": "الإصدارات",
+      "fwLabel": "FW",
+      "fwTitle": "إصدارات نظام PS5 المتوافقة",
+      "fwLead": "جميع حمولات PS5 مبنية على PS5_PayloadSDK مع إزاحات نواة مُحققة حتى الإصدار 14.42. راجع التوافق لكل مكوّن أدناه.",
+      "fwCardCoreTitle": "حمولات PS5 الأساسية",
+      "fwCardCoreSub": "ps5launcher وinput وfs وperf وlog — جميع إصدارات PS5_PayloadSDK الـ 75.",
+      "fwCardDebugTitle": "ps5debug-mcp + GDBServer",
+      "fwCardDebugSub": "دعم كامل HW+SW على 3.00–13.60؛ ونقاط برمجية وحماية HV/XOM على 14.00–14.42.",
+      "fwCardScreenTitle": "ps5-screen-mcp (AVCap2)",
+      "fwCardScreenSub": "اختيار تلقائي لبنية libSceAvcap2 (من 0x230 إلى 0x2e8).",
+      "fwCardHostRange": "كل الإصدارات",
+      "fwCardHostTitle": "خوادم MCP على الحاسوب",
+      "fwCardHostSub": "visual-diff وpkg وcrash-symbolizer وdebug-dwarf (Windows وLinux).",
+      "fwColFamily": "السلسلة",
+      "fwColVersions": "الإصدارات الفرعية المدعومة",
+      "fwColPayloads": "الحمولات الأساسية",
+      "fwColScreen": "ps5-screen-mcp",
+      "fwColDebug": "ps5debug-mcp",
+      "fwStatusFull": "مدعوم",
+      "fwStatusPartial14": "آمن للـ HV (برمجي)",
+      "fwStatusNa": "غير منطبق",
+      "fwBadgeNew": "جديد",
+      "fwNoteTitle": "حمايات Hypervisor على FW 14.00–14.42: ",
+      "fwNoteBody": "على 14.xx، يعطّل ps5debug-mcp v0.2.1 الكتابة على سجلات العتاد DR0–DR7 لتجنّب انهيار Hypervisor (مع محاكاة exec watchpoints عبر INT3 0xCC) ويمنع الوصول إلى XOM sigtramp_alias لتجنّب إعادة تشغيل SoC."
     },
     "fr": {
       "pageTitle": "PS5 MCP Suite — Feuille de route & Architecture",
@@ -392,10 +536,10 @@
       "heroLeadPrefix": "Une suite open-source de serveurs MCP et de daemons légers (C et Rust sur ",
       "heroLeadSuffix": ") offrant à Claude, Codex et Antigravity une boucle complète de développement et de test sur matériel réel.",
       "ctaExplore": "Explorer la Roadmap",
-      "ctaLatest": "Nouveau : ps5-input-mcp (v0.4.0 · MCP natif sur PS5 !)",
+      "ctaLatest": "Nouveau : PS5 FW 14.00–14.42 prêt · Matrice de compatibilité",
       "statShipped": "MCPs Disponibles",
       "statPlanned": "Sur la Roadmap",
-      "statFw": "Support Multi-Firmware",
+      "statFw": "Firmwares Compatibles",
       "statLang": "Payloads Natifs",
       "loopTitle": "La Boucle de Développement Autonome",
       "loopLead": "Avec les 4 piliers de la Phase 1 terminés, un agent IA peut lancer un homebrew, naviguer dans les menus, inspecter l'écran et déboguer sans intervention manuelle.",
@@ -432,7 +576,31 @@
       "footerMid": " · Licence ",
       "footerSuffix": " · Conçu pour la communauté PS5 Homebrew & Dev.",
       "footerUpdated": "Feuille de route mise à jour",
-      "loadError": "Impossible de charger les données de la suite"
+      "loadError": "Impossible de charger les données de la suite",
+      "navFirmwares": "Firmwares",
+      "fwLabel": "FW",
+      "fwTitle": "Firmwares PS5 Compatibles",
+      "fwLead": "Chaque payload PS5 est compilé avec PS5_PayloadSDK et des offsets noyau vérifiés jusqu’au FW 14.42. Consultez la compatibilité par module ci-dessous.",
+      "fwCardCoreTitle": "Payloads PS5 Principaux",
+      "fwCardCoreSub": "ps5launcher, input, fs, perf, log — les 75 versions de PS5_PayloadSDK.",
+      "fwCardDebugTitle": "ps5debug-mcp + GDBServer",
+      "fwCardDebugSub": "HW+SW complet sur 3.00–13.60 ; SW BPs et gardes HV/XOM sur 14.00–14.42.",
+      "fwCardScreenTitle": "ps5-screen-mcp (AVCap2)",
+      "fwCardScreenSub": "Profils libSceAvcap2 sélectionnés automatiquement (0x230 à 0x2e8).",
+      "fwCardHostRange": "Tous FW",
+      "fwCardHostTitle": "MCPs Compagnons PC",
+      "fwCardHostSub": "visual-diff, pkg, crash-symbolizer, debug-dwarf (Windows & Linux).",
+      "fwColFamily": "Famille",
+      "fwColVersions": "Versions exactes supportées",
+      "fwColPayloads": "Payloads de base",
+      "fwColScreen": "ps5-screen-mcp",
+      "fwColDebug": "ps5debug-mcp",
+      "fwStatusFull": "Supporté",
+      "fwStatusPartial14": "HV-Safe (SW BPs)",
+      "fwStatusNa": "Non applicable",
+      "fwBadgeNew": "Nouveau",
+      "fwNoteTitle": "Protections Hyperviseur FW 14.00–14.42 : ",
+      "fwNoteBody": "Sur FW 14.xx, ps5debug-mcp v0.2.1 désactive les écritures matérielles DR0–DR7 pour éviter les panics HV (émulation des watchpoints exec via INT3 0xCC) et bloque les accès XOM sigtramp_alias pour empêcher tout reset du SoC."
     },
     "ja": {
       "pageTitle": "PS5 MCP Suite — ロードマップ＆アーキテクチャ",
@@ -446,10 +614,10 @@
       "heroLeadPrefix": "オープンソースの MCP サーバーと軽量デーモン群（C および Rust / ",
       "heroLeadSuffix": "）により、Claude・Codex・Antigravity などのエージェントに実機での完全な開発・テストループを提供します。",
       "ctaExplore": "ロードマップを見る",
-      "ctaLatest": "新着: ps5-input-mcp (v0.4.0 · PS5 ネイティブ MCP!)",
+      "ctaLatest": "新着: PS5 FW 14.00–14.42 対応 · 互換性マトリクス",
       "statShipped": "公開済み MCP",
       "statPlanned": "計画中",
-      "statFw": "マルチ FW 対応",
+      "statFw": "対応ファームウェア",
       "statLang": "ネイティブ実装",
       "loopTitle": "自律型開発ループ",
       "loopLead": "フェーズ 1 の 4 つの柱が揃い、AI エージェントがアプリ起動・メニュー操作・画面確認・メモリ解析までを自律的に実行できます。",
@@ -486,7 +654,31 @@
       "footerMid": " · ライセンス ",
       "footerSuffix": " · PS5 ホームブルー＆開発コミュニティ向け。",
       "footerUpdated": "ロードマップ更新",
-      "loadError": "スイートデータを読み込めませんでした"
+      "loadError": "スイートデータを読み込めませんでした",
+      "navFirmwares": "対応FW",
+      "fwLabel": "FW",
+      "fwTitle": "対応 PS5 ファームウェア一覧",
+      "fwLead": "すべての PS5 ペイロードは FW 14.42 まで検証済みの PS5_PayloadSDK でビルドされています。各コンポーネントの対応状況は以下をご確認ください。",
+      "fwCardCoreTitle": "コア PS5 ペイロード",
+      "fwCardCoreSub": "ps5launcher・input・fs・perf・log — PS5_PayloadSDK 全 75 ビルド対応。",
+      "fwCardDebugTitle": "ps5debug-mcp + GDBServer",
+      "fwCardDebugSub": "3.00–13.60 は HW+SW 完全対応。14.00–14.42 は HV/XOM 保護付き SW BP。",
+      "fwCardScreenTitle": "ps5-screen-mcp (AVCap2)",
+      "fwCardScreenSub": "libSceAvcap2 構造体レイアウトを自動切替（0x230〜0x2e8）。",
+      "fwCardHostRange": "全 FW 対応",
+      "fwCardHostTitle": "PC 側コンパニオン MCP",
+      "fwCardHostSub": "visual-diff・pkg・crash-symbolizer・debug-dwarf（Windows / Linux）。",
+      "fwColFamily": "系列",
+      "fwColVersions": "対応マイナーバージョン",
+      "fwColPayloads": "コアペイロード",
+      "fwColScreen": "ps5-screen-mcp",
+      "fwColDebug": "ps5debug-mcp",
+      "fwStatusFull": "対応済み",
+      "fwStatusPartial14": "HV 安全 (SW BP)",
+      "fwStatusNa": "対象外",
+      "fwBadgeNew": "新着",
+      "fwNoteTitle": "FW 14.00–14.42 ハイパーバイザ安全ガード：",
+      "fwNoteBody": "FW 14.xx では ps5debug-mcp v0.2.1 が HV パニック防止のためハードウェア DR0–DR7 書込を無効化し（exec ウォッチポイントは INT3 0xCC で代替）、SoC リセット防止のため XOM sigtramp_alias への読み書きをブロックします。"
     },
     "ru": {
       "pageTitle": "PS5 MCP Suite — Дорожная карта и архитектура",
@@ -500,10 +692,10 @@
       "heroLeadPrefix": "Открытый набор MCP-серверов и лёгких демонов (C и Rust на базе ",
       "heroLeadSuffix": "), дающий агентам вроде Claude, Codex и Antigravity полный цикл разработки и тестирования на реальной консоли.",
       "ctaExplore": "Открыть Roadmap",
-      "ctaLatest": "Новое: ps5-input-mcp (v0.4.0 · MCP прямо на PS5!)",
+      "ctaLatest": "Новое: поддержка PS5 FW 14.00–14.42 · Матрица совместимости",
       "statShipped": "Доступных MCP",
       "statPlanned": "В планах",
-      "statFw": "Мульти-прошивка",
+      "statFw": "Совместимые прошивки",
       "statLang": "Нативные payload",
       "loopTitle": "Автономный цикл разработки",
       "loopLead": "Все 4 опоры Фазы 1 готовы: ИИ-агент может запускать homebrew, навигировать по меню, видеть картинку и отлаживать сбои без ручного вмешательства.",
@@ -540,7 +732,31 @@
       "footerMid": " · Лицензия ",
       "footerSuffix": " · Создано для сообщества PS5 Homebrew & Dev.",
       "footerUpdated": "Дорожная карта обновлена",
-      "loadError": "Не удалось загрузить данные набора"
+      "loadError": "Не удалось загрузить данные набора",
+      "navFirmwares": "Прошивки",
+      "fwLabel": "FW",
+      "fwTitle": "Совместимые прошивки PS5",
+      "fwLead": "Все payload собраны на базе PS5_PayloadSDK с проверенными смещениями ядра вплоть до FW 14.42. Ниже приведена матрица по компонентам.",
+      "fwCardCoreTitle": "Базовые payload PS5",
+      "fwCardCoreSub": "ps5launcher, input, fs, perf, log — все 75 сборок PS5_PayloadSDK.",
+      "fwCardDebugTitle": "ps5debug-mcp + GDBServer",
+      "fwCardDebugSub": "Полный HW+SW на 3.00–13.60; SW BP и защиты HV/XOM на 14.00–14.42.",
+      "fwCardScreenTitle": "ps5-screen-mcp (AVCap2)",
+      "fwCardScreenSub": "Автовыбор структур libSceAvcap2 (от 0x230 до 0x2e8).",
+      "fwCardHostRange": "Любая FW",
+      "fwCardHostTitle": "ПК-компаньоны MCP",
+      "fwCardHostSub": "visual-diff, pkg, crash-symbolizer, debug-dwarf (Windows и Linux).",
+      "fwColFamily": "Линейка",
+      "fwColVersions": "Поддерживаемые версии",
+      "fwColPayloads": "Базовые payload",
+      "fwColScreen": "ps5-screen-mcp",
+      "fwColDebug": "ps5debug-mcp",
+      "fwStatusFull": "Поддерживается",
+      "fwStatusPartial14": "HV-Safe (SW BP)",
+      "fwStatusNa": "Не применимо",
+      "fwBadgeNew": "Новое",
+      "fwNoteTitle": "Защиты гипервизора на FW 14.00–14.42: ",
+      "fwNoteBody": "На FW 14.xx ps5debug-mcp v0.2.1 отключает аппаратную запись в DR0–DR7 для предотвращения паник Sony HV (эмулируя exec watchpoints через INT3 0xCC) и блокирует доступ к XOM sigtramp_alias, исключая сброс SoC."
     }
   },
   "projects": {
@@ -559,23 +775,23 @@
       "ps5-screen-mcp": {
         "role": "Vision & Audio",
         "phase": "Phase 1 — Autonomous Loop",
-        "summary": "Live zero-UI screenshots, bursts, and MP4 recordings (720p to 4K, H.264/HEVC + AAC audio) via libSceAvcap2 across FW 4.xx–13.xx with crop.",
+        "summary": "Live zero-UI screenshots, bursts, and MP4 recordings (720p to 4K, H.264/HEVC + AAC audio) via libSceAvcap2 across FW 4.00–14.42 with crop.",
         "highlights": [
           "Direct keyframe capture via libSceAvcap2 (resource 180)",
           "Async MP4 recording, 1–3s burst, and range inspection",
           "720p / 1080p / 1440p / 4K + H.264 / HEVC + audio",
-          "Optional crop, --quiet mode, and multi-console targets"
+          "Multi-layout FW 4.00–14.42 (0x230–0x2e8), crop, --quiet & multi-console"
         ]
       },
       "ps5debug-mcp": {
-        "role": "Live Debugging",
+        "role": "Native Debugger + GDBServer + DWARF",
         "phase": "Phase 1 — Autonomous Loop",
-        "summary": "Connects AI agents directly to the PS5 debugger to inspect processes, live memory, threads, breakpoints, and game state.",
+        "summary": "Standalone no_std Rust debugger running directly on PS5 (ps5debugd.elf, 25 MCP tools + GDBServer RSP :2159 + DWARF companion :8794) with x86-64 disassembly, breakpoints, tracepoints, crash dumps, and FW 14.00–14.42 HV/XOM guards.",
         "highlights": [
-          "Process inspection and ASLR memory maps",
-          "Real-time memory read/write and AOB scans",
-          "Breakpoints, watchpoints, and stack walking",
-          "Kernel log (klog) streaming"
+          "Native MCP Streamable HTTP (:9094/mcp) + GDBServer RSP (:2159) + Web UI",
+          "x86-64 disassembly, SW/HW breakpoints, tracepoints, AOB, diffs & crash dumps",
+          "Pure-Rust DWARF companion (ps5debug-dwarf-mcp :8794) for source-level debug",
+          "Full FW 3.00–13.60; FW 14.00–14.42 with HV DR & XOM sigtramp_alias guards"
         ]
       },
       "ps5-input-mcp": {
@@ -603,7 +819,7 @@
       "ps5-crash-mcp": {
         "role": "DWARF Symbolizer & Legacy Crash",
         "phase": "Phase 2 — Observability",
-        "summary": "Pure-Rust host DWARF symbolizer (ps5-crash-symbolizer, :8798/CLI) resolving addresses from ps5-log-mcp v0.2.0 reports against local ELFs. Legacy ps5-crashd.elf is deprecated with :9100/EBUSY guard.",
+        "summary": "Pure-Rust host DWARF symbolizer (ps5-crash-symbolizer, :8798/CLI) resolving addresses from ps5-log-mcp reports against local ELFs. Legacy ps5-crashd.elf is deprecated with :9100/EBUSY guard.",
         "highlights": [
           "Pure-Rust DWARF symbolizer (Windows/Linux, CLI + Streamable HTTP :8798)",
           "100% compatible with ps5-log-mcp v0.2.0 (:9100) ps5_crash_read_report output",
@@ -636,7 +852,7 @@
       "ps5-log-mcp": {
         "role": "Real-Time Logs & Crash Detector",
         "phase": "Phase 3 — Telemetry & Build",
-        "summary": "Single /dev/klog owner on PS5 (ps5-logd.elf v0.2.0, :9100): fans out every line to both a 256-line BSS LogRing and a 16-slot FIFO CrashDetector (all 10 ps5_log_* & ps5_crash_* tools, zero SSD writes by default).",
+        "summary": "Single /dev/klog owner on PS5 (ps5-logd.elf, FW 1.00–14.42, :9100): fans out every line to both a 256-line BSS LogRing and a 16-slot FIFO CrashDetector (all 10 ps5_log_* & ps5_crash_* tools, zero SSD writes by default).",
         "highlights": [
           "Single /dev/klog reader on PS5 eliminating EBUSY (10 tools on :9100)",
           "Zero-heap BSS CrashDetector (~220 KiB total) + optional --persist-crashes",
@@ -676,12 +892,12 @@
       "ps5-screen-mcp": {
         "role": "Visión y Audio",
         "phase": "Fase 1 — Bucle Autónomo",
-        "summary": "Capturas en vivo sin UI, ráfagas y grabación MP4 (720p a 4K, H.264/HEVC + audio AAC) vía libSceAvcap2 en FW 4.xx–13.xx con recorte."
+        "summary": "Capturas en vivo sin UI, ráfagas y grabación MP4 (720p a 4K, H.264/HEVC + audio AAC) vía libSceAvcap2 en FW 4.00–14.42 con recorte."
       },
       "ps5debug-mcp": {
-        "role": "Depuración en Vivo",
+        "role": "Depurador Nativo + GDBServer + DWARF",
         "phase": "Fase 1 — Bucle Autónomo",
-        "summary": "Conecta agentes de IA al depurador de PS5 para inspeccionar procesos, memoria, hilos, breakpoints y estado en tiempo real."
+        "summary": "Depurador standalone en Rust no_std directo en PS5 (25 tools MCP :9094 + GDBServer :2159 + DWARF :8794) con desensamblado x86-64, breakpoints, tracepoints, crash dumps y guardias HV/XOM para FW 14.00–14.42."
       },
       "ps5-input-mcp": {
         "role": "Control y Automatización",
@@ -733,12 +949,12 @@
       "ps5-screen-mcp": {
         "role": "视觉与音频",
         "phase": "阶段 1 — 自主闭环",
-        "summary": "基于 libSceAvcap2 的无弹窗实时截图、连拍与 MP4 录像（720p–4K、H.264/HEVC + AAC 音频），支持 FW 4.xx–13.xx 与区域裁剪。"
+        "summary": "基于 libSceAvcap2 的无弹窗实时截图、连拍与 MP4 录像（720p–4K、H.264/HEVC + AAC 音频），支持 FW 4.00–14.42 与区域裁剪。"
       },
       "ps5debug-mcp": {
-        "role": "实时调试",
+        "role": "原生调试器 + GDBServer + DWARF",
         "phase": "阶段 1 — 自主闭环",
-        "summary": "将 AI 智能体直接接入 PS5 调试器，实时检查进程、内存读写、线程、断点与内核日志。"
+        "summary": "运行在 PS5 本机的独立 no_std Rust 调试器（25 个 MCP 工具 :9094 + GDBServer :2159 + DWARF :8794），支持 x86-64 反汇编、断点、追踪点、崩溃转储及 FW 14.00–14.42 HV/XOM 安全防护。"
       },
       "ps5-input-mcp": {
         "role": "控制与自动化",
@@ -790,12 +1006,12 @@
       "ps5-screen-mcp": {
         "role": "विज़न और ऑडियो",
         "phase": "चरण 1 — स्वायत्त लूप",
-        "summary": "FW 4.xx–13.xx पर libSceAvcap2 के माध्यम से बिना किसी पॉपअप के लाइव स्क्रीनशॉट, बर्स्ट, क्रॉप और ऑडियो सहित MP4 रिकॉर्डिंग।"
+        "summary": "FW 4.00–14.42 पर libSceAvcap2 के माध्यम से बिना किसी पॉपअप के लाइव स्क्रीनशॉट, बर्स्ट, क्रॉप और ऑडियो सहित MP4 रिकॉर्डिंग।"
       },
       "ps5debug-mcp": {
-        "role": "लाइव डीबगिंग",
+        "role": "नेटिव डीबगर + GDBServer + DWARF",
         "phase": "चरण 1 — स्वायत्त लूप",
-        "summary": "मेमोरी, थ्रेड, ब्रेकपॉइंट और लाइव गेम स्टेट की जांच के लिए AI एजेंट को सीधे PS5 डीबगर से जोड़ता है।"
+        "summary": "सीधे PS5 पर चलने वाला स्वतंत्र no_std Rust डीबगर (25 MCP टूल :9094 + GDBServer :2159 + DWARF :8794), x86-64 डिसअसेंबली, ब्रेकपॉइंट, क्रैश डंप और FW 14.00–14.42 HV/XOM सुरक्षा के साथ।"
       },
       "ps5-input-mcp": {
         "role": "नियंत्रण और ऑटोमेशन",
@@ -847,12 +1063,12 @@
       "ps5-screen-mcp": {
         "role": "الرؤية والصوت",
         "phase": "المرحلة 1 — الدورة الذاتية",
-        "summary": "التقاط لقطات حية بدون قوائم وتسجيل MP4 (720p–4K مع H.264/HEVC وصوت AAC) عبر libSceAvcap2 على إصدارات 4.xx–13.xx."
+        "summary": "التقاط لقطات حية بدون قوائم وتسجيل MP4 (720p–4K مع H.264/HEVC وصوت AAC) عبر libSceAvcap2 على إصدارات 4.00–14.42."
       },
       "ps5debug-mcp": {
-        "role": "التصحيح المباشر",
+        "role": "مصحّح أصلي + GDBServer + DWARF",
         "phase": "المرحلة 1 — الدورة الذاتية",
-        "summary": "ربط وكلاء الذكاء الاصطناعي بمصحح PS5 لفحص العمليات والذاكرة والخيوط ونقاط التوقف مباشرة."
+        "summary": "مصحّح Rust no_std مستقل يعمل مباشرة على PS5 (25 أداة MCP على :9094 + GDBServer :2159 + DWARF :8794) مع تفكيك x86-64 ونقاط توقف وحمايات HV/XOM لإصدارات 14.00–14.42."
       },
       "ps5-input-mcp": {
         "role": "التحكم والأتمتة",
@@ -904,12 +1120,12 @@
       "ps5-screen-mcp": {
         "role": "Vision & Audio",
         "phase": "Phase 1 — Boucle Autonome",
-        "summary": "Captures live sans UI, rafales et enregistrements MP4 (720p à 4K, H.264/HEVC + audio AAC) via libSceAvcap2 sur FW 4.xx–13.xx."
+        "summary": "Captures live sans UI, rafales et enregistrements MP4 (720p à 4K, H.264/HEVC + audio AAC) via libSceAvcap2 sur FW 4.00–14.42."
       },
       "ps5debug-mcp": {
-        "role": "Débogage Live",
+        "role": "Débogueur Natif + GDBServer + DWARF",
         "phase": "Phase 1 — Boucle Autonome",
-        "summary": "Connecte les agents IA au débogueur PS5 pour inspecter processus, mémoire, threads et breakpoints en temps réel."
+        "summary": "Débogueur Rust no_std autonome sur PS5 (25 outils MCP :9094 + GDBServer :2159 + DWARF :8794) avec désassemblage x86-64, breakpoints, tracepoints, crash dumps et gardes HV/XOM pour FW 14.00–14.42."
       },
       "ps5-input-mcp": {
         "role": "Contrôle & Automatisation",
@@ -961,12 +1177,12 @@
       "ps5-screen-mcp": {
         "role": "視覚・音声キャプチャ",
         "phase": "フェーズ 1 — 自律ループ",
-        "summary": "FW 4.xx–13.xx の libSceAvcap2 により、UI なしでライブ撮影・連写・音声付き MP4 録画（720p〜4K、H.264/HEVC）とクロップを実現。"
+        "summary": "FW 4.00–14.42 の libSceAvcap2 により、UI なしでライブ撮影・連写・音声付き MP4 録画（720p〜4K、H.264/HEVC）とクロップを実現。"
       },
       "ps5debug-mcp": {
-        "role": "リアルタイムデバッグ",
+        "role": "ネイティブデバッガ + GDBServer + DWARF",
         "phase": "フェーズ 1 — 自律ループ",
-        "summary": "AI エージェントを PS5 デバッガに直接接続し、プロセス・メモリ・スレッド・ブレークポイントをリアルタイム解析。"
+        "summary": "PS5 本体で単独動作する no_std Rust デバッガ（25 MCP ツール :9094 + GDBServer :2159 + DWARF :8794）。x86-64 逆アセンブル、ブレークポイント、クラッシュダンプ、FW 14.00–14.42 HV/XOM 保護を搭載。"
       },
       "ps5-input-mcp": {
         "role": "入力制御・自動化",
@@ -1018,12 +1234,12 @@
       "ps5-screen-mcp": {
         "role": "Зрение и аудио",
         "phase": "Фаза 1 — Автономный цикл",
-        "summary": "Скриншоты без UI, серии и запись MP4 (720p–4K, H.264/HEVC + AAC) через libSceAvcap2 для FW 4.xx–13.xx с кропом."
+        "summary": "Скриншоты без UI, серии и запись MP4 (720p–4K, H.264/HEVC + AAC) через libSceAvcap2 для FW 4.00–14.42 с кропом."
       },
       "ps5debug-mcp": {
-        "role": "Отладка в реальном времени",
+        "role": "Нативный отладчик + GDBServer + DWARF",
         "phase": "Фаза 1 — Автономный цикл",
-        "summary": "Подключает ИИ-агентов к отладчику PS5 для инспекции процессов, памяти, потоков, брейкпоинтов и klog."
+        "summary": "Автономный no_std Rust отладчик прямо на PS5 (25 MCP tools :9094 + GDBServer :2159 + DWARF :8794) с дизассемблером x86-64, брейкпоинтами, краш-дампами и защитами HV/XOM для FW 14.00–14.42."
       },
       "ps5-input-mcp": {
         "role": "Управление и автоматизация",

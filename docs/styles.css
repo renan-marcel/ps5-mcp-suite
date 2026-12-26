@@ -458,6 +458,167 @@ html[dir="rtl"] .card-list {
   border-radius: 8px;
 }
 
+.meta-chip-fw {
+  color: #bae6fd;
+  background: rgba(0, 112, 209, 0.18);
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.fw-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.fw-summary-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.fw-range {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ps-cyan);
+  margin-bottom: 0.35rem;
+}
+
+.fw-summary-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.02rem;
+}
+
+.fw-summary-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+
+.fw-table-wrap {
+  overflow-x: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.fw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 680px;
+}
+
+.fw-table th,
+.fw-table td {
+  padding: 0.78rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+html[dir="rtl"] .fw-table th,
+html[dir="rtl"] .fw-table td {
+  text-align: right;
+}
+
+.fw-table thead th {
+  background: rgba(13, 20, 36, 0.9);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fw-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.fw-table tbody tr:hover {
+  background: rgba(148, 163, 184, 0.05);
+}
+
+.fw-row-highlight {
+  background: rgba(0, 112, 209, 0.11);
+}
+
+.fw-row-highlight:hover {
+  background: rgba(0, 112, 209, 0.17) !important;
+}
+
+.fw-family-cell {
+  font-weight: 700;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.fw-new-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(0, 212, 255, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  text-transform: uppercase;
+}
+
+.fw-versions-cell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.fw-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.fw-pill-full {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.34);
+}
+
+.fw-pill-partial {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.34);
+}
+
+.fw-pill-na {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--muted);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.fw-note {
+  margin-top: 1.1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 212, 255, 0.28);
+  background: rgba(0, 112, 209, 0.1);
+  color: #cbd5e1;
+  font-size: 0.89rem;
+}
+
+.fw-note strong {
+  color: #bae6fd;
+}
+
 .card-list {
   margin: 0;
   padding-left: 1.15rem;

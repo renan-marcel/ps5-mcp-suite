@@ -2,8 +2,123 @@
   "suiteName": "PS5 MCP Suite",
   "owner": "renan-marcel",
   "tagline": "Ecossistema modular de servidores MCP e payloads nativos para desenvolvimento, debug e automação assistida por IA no PS5.",
-  "updatedAt": "2026-04",
+  "updatedAt": "2026-12",
   "sdkUrl": "https://github.com/renan-marcel/PS5_PayloadSDK",
+  "firmwareMatrix": [
+    {
+      "family": "1.xx",
+      "versions": "1.00, 1.01, 1.02, 1.05, 1.10, 1.11, 1.12, 1.13, 1.14",
+      "payloads": "full",
+      "screen": "na",
+      "screenNote": "4.00+",
+      "debug": "na"
+    },
+    {
+      "family": "2.xx",
+      "versions": "2.00, 2.20, 2.25, 2.26, 2.30, 2.50, 2.70",
+      "payloads": "full",
+      "screen": "na",
+      "screenNote": "4.00+",
+      "debug": "na"
+    },
+    {
+      "family": "3.xx",
+      "versions": "3.00, 3.10, 3.20, 3.21",
+      "payloads": "full",
+      "screen": "na",
+      "screenNote": "4.00+",
+      "debug": "full"
+    },
+    {
+      "family": "4.xx",
+      "versions": "4.00, 4.02, 4.03, 4.50, 4.51",
+      "payloads": "full",
+      "screen": "full",
+      "screenNote": "0x230",
+      "debug": "full"
+    },
+    {
+      "family": "5.xx",
+      "versions": "5.00, 5.02, 5.10, 5.50",
+      "payloads": "full",
+      "screen": "full",
+      "screenNote": "0x298",
+      "debug": "full"
+    },
+    {
+      "family": "6.xx",
+      "versions": "6.00, 6.02, 6.50",
+      "payloads": "full",
+      "screen": "full",
+      "screenNote": "0x2a8",
+      "debug": "full"
+    },
+    {
+      "family": "7.xx",
+      "versions": "7.00, 7.01, 7.20, 7.40, 7.60, 7.61",
+      "payloads": "full",
+      "screen": "full",
+      "screenNote": "0x2a8",
+      "debug": "full"
+    },
+    {
+      "family": "8.xx",
+      "versions": "8.00, 8.20, 8.40, 8.60",
+      "payloads": "full",
+      "screen": "full",
+      "screenNote": "0x2a8",
+      "debug": "full"
+    },
+    {
+      "family": "9.xx",
+      "versions": "9.00, 9.05, 9.20, 9.40, 9.60",
+      "payloads": "full",
+      "screen": "full",
+      "screenNote": "0x2c0",
+      "debug": "full"
+    },
+    {
+      "family": "10.xx",
+      "versions": "10.00, 10.01, 10.20, 10.40, 10.60",
+      "payloads": "full",
+      "screen": "full",
+      "screenNote": "0x2c8",
+      "debug": "full"
+    },
+    {
+      "family": "11.xx",
+      "versions": "11.00, 11.20, 11.40, 11.60",
+      "payloads": "full",
+      "screen": "full",
+      "screenNote": "0x2e0",
+      "debug": "full"
+    },
+    {
+      "family": "12.xx",
+      "versions": "12.00, 12.02, 12.20, 12.40, 12.60, 12.70",
+      "payloads": "full",
+      "screen": "full",
+      "screenNote": "0x2e0",
+      "debug": "full"
+    },
+    {
+      "family": "13.xx",
+      "versions": "13.00, 13.20, 13.40, 13.42, 13.60",
+      "payloads": "full",
+      "screen": "full",
+      "screenNote": "0x2e0 / 0x2e8",
+      "debug": "full"
+    },
+    {
+      "family": "14.xx",
+      "versions": "14.00, 14.10, 14.20, 14.22, 14.23, 14.40, 14.42",
+      "payloads": "full",
+      "screen": "full",
+      "screenNote": "0x2e8",
+      "debug": "partial14",
+      "highlight": true
+    }
+  ],
   "projects": [
     {
       "id": "ps5-mcp-core",
@@ -14,13 +129,14 @@
       "version": "v0.1.0",
       "language": "Rust no_std (PS5_PayloadSDK)",
       "port": "Biblioteca compartilhada",
+      "firmware": "1.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5-mcp-core",
-      "summary": "Fundação reutilizável em Rust no_std para rodar servidores MCP Streamable HTTP (2025-03-26) diretamente no PS5, com HTTP/1.1, JSON-RPC zero-allocation, PIN + lockout 30s e suporte a TextContent e ImageContent.",
+      "summary": "Fundação reutilizável em Rust no_std para rodar servidores MCP Streamable HTTP (2025-03-26) diretamente no PS5 (FW 1.00–14.42), com HTTP/1.1, JSON-RPC zero-allocation, PIN + lockout 30s e suporte a TextContent e ImageContent.",
       "highlights": [
         "Motor MCP Streamable HTTP 2025-03-26 em Rust no_std (0 deps)",
         "Runtime PS5 com PIN, toast TV, --quiet e proteção anti-preconnect",
         "Suporte nativo a TextContent e ImageContent Base64 zero-copy",
-        "Base compartilhada de todos os novos servidores MCP em Rust da suíte"
+        "Base compartilhada de todos os servidores MCP em Rust (FW 1.00–14.42)"
       ]
     },
     {
@@ -29,11 +145,12 @@
       "role": "Execução & Ciclo de Vida",
       "phase": "Fase 1 — Loop Autônomo",
       "status": "shipped",
-      "version": "v0.3.0",
+      "version": "v0.3.1",
       "language": "C + Rust (ps5-mcp-core)",
       "port": "8744 (/mcp + Web UI)",
+      "firmware": "1.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5launcher",
-      "summary": "Inicia, encerra e monitora payloads ELF e títulos no PS5 com servidor MCP Streamable HTTP nativo direto no console (Rust ps5-mcp-core, zero instalação no PC) + interface web.",
+      "summary": "Inicia, encerra e monitora payloads ELF e títulos no PS5 (FW 1.00–14.42) com servidor MCP Streamable HTTP nativo direto no console (Rust ps5-mcp-core, zero instalação no PC) + interface web.",
       "highlights": [
         "MCP Streamable HTTP nativo no PS5 em http://<ip>:8744/mcp",
         "Start / stop de títulos e payloads + upload ELF pela web",
@@ -47,34 +164,36 @@
       "role": "Visão & Áudio",
       "phase": "Fase 1 — Loop Autônomo",
       "status": "shipped",
-      "version": "v0.3.0",
+      "version": "v0.3.1",
       "language": "C (libSceAvcap2) + Python",
       "port": "9095",
+      "firmware": "4.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5-screen-mcp",
-      "summary": "Captura screenshots live, bursts e vídeos MP4 (720p a 4K, H.264/HEVC + áudio AAC) sem exibir menus na TV, com suporte a FW 4.xx–13.xx e crop.",
+      "summary": "Captura screenshots live, bursts e vídeos MP4 (720p a 4K, H.264/HEVC + áudio AAC) sem exibir menus na TV, com suporte multi-layout para FW 4.00–14.42 e crop.",
       "highlights": [
         "Captura direta de keyframe via libSceAvcap2 (recurso 180)",
         "Gravação assíncrona MP4, burst 1–3s e inspeção temporal",
         "Perfis 720p / 1080p / 1440p / 4K + H.264 / HEVC + áudio",
-        "Crop opcional, modo --quiet e multi-console parametrizado"
+        "Multi-layout FW 4.00–14.42 (0x230–0x2e8), crop, --quiet e multi-console"
       ]
     },
     {
       "id": "ps5debug-mcp",
       "name": "ps5debug-mcp",
-      "role": "Debug em Tempo Real",
+      "role": "Debug Nativo + GDBServer + DWARF",
       "phase": "Fase 1 — Loop Autônomo",
       "status": "shipped",
-      "version": "v0.1.x",
-      "language": "C + Python",
-      "port": "ps5debug",
+      "version": "v0.2.1",
+      "language": "Rust no_std (ps5-mcp-core + GDBServer + DWARF)",
+      "port": "9094 (/mcp + Web) · 2159 (GDB) · 8794 (DWARF)",
+      "firmware": "3.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5debug-mcp",
-      "summary": "Conecta agentes de IA diretamente ao debugger do PS5 para inspecionar processos, memória, threads e estado de jogos em tempo real.",
+      "summary": "Debugger standalone em Rust no_std direto no PS5 (ps5debugd.elf, 25 tools MCP + GDBServer RSP :2159 + companion DWARF :8794) com disassembly x86-64, breakpoints, tracepoints, crash dumps e guardas HV/XOM para FW 14.00–14.42.",
       "highlights": [
-        "Inspeção de processos e mapeamentos de memória",
-        "Leitura e escrita de memória em tempo real",
-        "Análise assistida de bugs e estado interno do jogo",
-        "Integração direta com o fluxo de desenvolvimento"
+        "MCP Streamable HTTP nativo (:9094/mcp) + GDBServer RSP (:2159) + Web UI",
+        "Disassembly x86-64, SW/HW breakpoints, tracepoints, AOB, diffs e crash dumps",
+        "Companion puro em Rust (ps5debug-dwarf-mcp :8794) para debug source-level",
+        "FW 3.00–13.60 completo; FW 14.00–14.42 com guardas HV DR e XOM sigtramp_alias"
       ]
     },
     {
@@ -83,11 +202,12 @@
       "role": "Controle & Automação",
       "phase": "Fase 1 — Loop Autônomo",
       "status": "shipped",
-      "version": "v0.4.0",
+      "version": "v0.4.1",
       "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
       "port": "9096 (/mcp + Web UI + TCP)",
+      "firmware": "1.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5-input-mcp",
-      "summary": "O próprio PS5 roda o servidor MCP Streamable HTTP (/mcp) em Rust no_std sobre PS5_PayloadSDK — zero instalação no PC — além de DualSense Web no navegador e injeção direta via /dev/hid.",
+      "summary": "O próprio PS5 roda o servidor MCP Streamable HTTP (/mcp) em Rust no_std sobre PS5_PayloadSDK (FW 1.00–14.42) — zero instalação no PC — além de DualSense Web no navegador e injeção direta via /dev/hid.",
       "highlights": [
         "Servidor MCP Streamable HTTP nativo direto no PS5 (http://<ip>:9096/mcp)",
         "Payload no_std em Rust sobre renan-marcel/PS5_PayloadSDK (zero PC proxy)",
@@ -101,11 +221,12 @@
       "role": "Sistema de Arquivos",
       "phase": "Fase 2 — Observabilidade",
       "status": "shipped",
-      "version": "v0.1.0",
+      "version": "v0.1.1",
       "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
       "port": "9097 (/mcp + Web File Browser)",
+      "firmware": "1.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5-fs-mcp",
-      "summary": "Servidor MCP Streamable HTTP nativo no PS5 (ps5-fsd.elf) com raízes seguras (data/temp/homebrew/downloads), escrita atômica, SHA-256 em Rust puro, bloqueio de pin.txt/traversal e Web Browser.",
+      "summary": "Servidor MCP Streamable HTTP nativo no PS5 (ps5-fsd.elf, FW 1.00–14.42) com raízes seguras (data/temp/homebrew/downloads), escrita atômica, SHA-256 em Rust puro, bloqueio de pin.txt/traversal e Web Browser.",
       "highlights": [
         "MCP Streamable HTTP nativo no PS5 (http://<ip>:9097/mcp) + File Browser Web",
         "Escrita atômica (tmp + fsync + rename), leitura UTF-8/Base64 e SHA-256 puro",
@@ -119,14 +240,15 @@
       "role": "Simbolização DWARF & Crash Legacy",
       "phase": "Fase 2 — Observabilidade",
       "status": "shipped",
-      "version": "v0.2.0",
+      "version": "v0.2.1",
       "language": "Rust puro (Host Symbolizer) + ps5-crashd deprecated",
       "port": "8798 (/mcp + CLI) · PS5 unificado em :9100",
+      "firmware": "Host PC (All FWs) · :9100 1.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5-crash-mcp",
-      "summary": "Companion puro em Rust (ps5-crash-symbolizer) que simboliza endereços live dos relatórios gerados pelo ps5-log-mcp v0.2.0 contra ELFs DWARF locais (llvm-symbolizer/addr2line). ps5-crashd.elf marcado como deprecated.",
+      "summary": "Companion puro em Rust (ps5-crash-symbolizer) que simboliza endereços live dos relatórios gerados pelo ps5-log-mcp contra ELFs DWARF locais (llvm-symbolizer/addr2line). ps5-crashd.elf marcado como deprecated.",
       "highlights": [
         "Simbolizador DWARF puro em Rust (Windows/Linux, CLI + Streamable HTTP :8798)",
-        "100% compatível com ps5_crash_read_report do ps5-log-mcp v0.2.0 (:9100)",
+        "100% compatível com ps5_crash_read_report do ps5-log-mcp (:9100)",
         "Rebase ASLR automático (live_addr - load_base) para função/arquivo/linha",
         "ps5-crashd.elf legado detecta :9100/EBUSY, exibe toast e sai limpo"
       ]
@@ -140,6 +262,7 @@
       "version": "v0.1.0",
       "language": "Rust puro (ps5-mcp-core + image)",
       "port": "8797 (/mcp + Web UI + stdio)",
+      "firmware": "Host PC (All FWs)",
       "repo": "https://github.com/renan-marcel/ps5-visual-diff-mcp",
       "summary": "Motor 100% Rust de regressão visual (PSNR, SSIM 8x8, máscaras HUD ignore_rects, detecção de flicker em bursts e suíte de golden frames) retornando mapas de calor PNG via MCP ImageContent.",
       "highlights": [
@@ -155,11 +278,12 @@
       "role": "Performance & Telemetria",
       "phase": "Fase 3 — Telemetria & Build",
       "status": "shipped",
-      "version": "v0.1.0",
+      "version": "v0.1.1",
       "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
       "port": "9099 (/mcp + Web Dashboard)",
+      "firmware": "1.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5-perf-mcp",
-      "summary": "Payload Rust no_std nativo no PS5 (ps5-perfd.elf) servindo MCP Streamable HTTP com telemetria de RAM direta/flexível, temperatura CPU/SoC, top processos RSS, ring buffer e detector de leaks.",
+      "summary": "Payload Rust no_std nativo no PS5 (ps5-perfd.elf, FW 1.00–14.42) servindo MCP Streamable HTTP com telemetria de RAM direta/flexível, temperatura CPU/SoC, top processos RSS, ring buffer e detector de leaks.",
       "highlights": [
         "MCP Streamable HTTP nativo no PS5 (http://<ip>:9099/mcp) + Dashboard Web",
         "RAM direta/flexível via ps5_memory_info_query + temperatura CPU/SoC",
@@ -173,11 +297,12 @@
       "role": "Logs /dev/klog & Crash Detector",
       "phase": "Fase 3 — Telemetria & Build",
       "status": "shipped",
-      "version": "v0.2.0",
+      "version": "v0.2.1",
       "language": "Rust no_std (ps5-mcp-core + ps5-crash-parse)",
       "port": "9100 (/mcp 10 tools + Web UI)",
+      "firmware": "1.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5-log-mcp",
-      "summary": "Dono único de /dev/klog no PS5 (elimina conflito EBUSY): fan-out para LogRing (256 linhas BSS) + CrashDetector (16 crashes FIFO, 32+32 linhas de contexto, [MARK] e todas as 10 tools ps5_log_* + ps5_crash_*).",
+      "summary": "Dono único de /dev/klog no PS5 (FW 1.00–14.42, elimina conflito EBUSY): fan-out para LogRing (256 linhas BSS) + CrashDetector (16 crashes FIFO, 32+32 linhas de contexto, [MARK] e todas as 10 tools ps5_log_* + ps5_crash_*).",
       "highlights": [
         "Único leitor de /dev/klog no PS5 (10 tools: 5 ps5_log_* + 5 ps5_crash_*)",
         "CrashDetector em BSS (~220 KiB total, zero heap, zero SSD por padrão)",
@@ -194,6 +319,7 @@
       "version": "v0.1.0",
       "language": "Rust puro (ps5-mcp-core)",
       "port": "8799 (/mcp + Web UI + stdio)",
+      "firmware": "Host PC (All FWs)",
       "repo": "https://github.com/renan-marcel/ps5-pkg-mcp",
       "summary": "Servidor MCP 100% Rust para validar param.json, auditar eboot.bin (ELF64/x86_64) e ícones PNG, empacotar builds reprodutíveis com MANIFEST.sha256, comparar builds e enviar via FTP ao PS5.",
       "highlights": [

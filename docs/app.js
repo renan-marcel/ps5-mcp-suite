@@ -1,6 +1,7 @@
 (async function () {
   const STORAGE_KEY = "ps5_mcp_suite_lang";
   const grid = document.getElementById("cards-grid");
+  const fwTableBody = document.getElementById("fw-table-body");
   const statShipped = document.getElementById("stat-shipped");
   const statPlanned = document.getElementById("stat-planned");
   const footerUpdated = document.getElementById("footer-updated");
@@ -89,6 +90,42 @@
     }
   }
 
+  function renderFwPill(status, note) {
+    let cls = "fw-pill-na";
+    let label = t("fwStatusNa");
+    if (status === "full") {
+      cls = "fw-pill-full";
+      label = t("fwStatusFull");
+    } else if (status === "partial14") {
+      cls = "fw-pill-partial";
+      label = t("fwStatusPartial14");
+    }
+    const suffix = note ? ` (${escapeHtml(note)})` : "";
+    return `<span class="fw-pill ${cls}">${escapeHtml(label)}${suffix}</span>`;
+  }
+
+  function renderFirmwareMatrix() {
+    if (!fwTableBody) return;
+    const rows = suiteData?.firmwareMatrix || [];
+    fwTableBody.innerHTML = rows
+      .map((row) => {
+        const rowClass = row.highlight ? ' class="fw-row-highlight"' : "";
+        const newTag = row.highlight
+          ? `<span class="fw-new-tag">${escapeHtml(t("fwBadgeNew"))}</span>`
+          : "";
+        return `
+          <tr${rowClass}>
+            <td><div class="fw-family-cell"><span>${escapeHtml(row.family)}</span>${newTag}</div></td>
+            <td class="fw-versions-cell">${escapeHtml(row.versions)}</td>
+            <td>${renderFwPill(row.payloads, "")}</td>
+            <td>${renderFwPill(row.screen, row.screenNote || "")}</td>
+            <td>${renderFwPill(row.debug, "")}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
   function renderCards() {
     const projects = suiteData?.projects || [];
     const visible = projects.filter((p) =>
@@ -110,6 +147,10 @@
           ? `<a class="repo-link" href="${escapeHtml(p.repo)}" target="_blank" rel="noopener">${escapeHtml(t("openRepo"))}</a>`
           : `<span class="repo-soon">${escapeHtml(t("inPlanning"))}</span>`;
 
+        const fwChip = p.firmware
+          ? `<span class="meta-chip meta-chip-fw">${escapeHtml(t("fwLabel"))}: ${escapeHtml(p.firmware)}</span>`
+          : "";
+
         return `
           <article class="project-card" data-status="${escapeHtml(p.status)}">
             <div class="card-top">
@@ -123,6 +164,7 @@
             <div class="card-meta">
               <span class="meta-chip">${escapeHtml(p.language)}</span>
               <span class="meta-chip">${escapeHtml(t("portLabel"))}: ${escapeHtml(p.port)}</span>
+              ${fwChip}
             </div>
             <ul class="card-list">${highlights}</ul>
             <div class="card-footer">
@@ -150,6 +192,7 @@
       window.history.replaceState({}, "", url);
     }
     applyStaticTranslations();
+    renderFirmwareMatrix();
     renderCards();
   }
 
