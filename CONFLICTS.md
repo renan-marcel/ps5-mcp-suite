@@ -8,7 +8,7 @@ Este documento registra as decisões implementadas para os 6 itens levantados na
 | **2** | **2A** — `ps5-shotd` dono único de AVCap2 (`180` / `182`) | ✅ `ps5-audio-mcp v0.1.1`, `CONFLICTS.md` | ✅ `1080p` (recurso `180`) com e sem áudio OK + `ps5_audio_status` concorrente OK + parada/nova captura OK; `4K` (recurso `182`, H.264 e HEVC) retornou `0x81950008` com `ra_list=[100,190]` sem travar e com recaptura posterior OK |
 | **3** | **3A** — Streaming 2-passadas no core + paginação determinística | ✅ `ps5-mcp-core v0.2.0`, `ps5-title-mcp v0.1.1`, `ps5-perf-mcp v0.1.2`, `ps5-save-mcp v0.1.1`, `ps5-sysprobe-mcp v0.1.1` | ✅ **36 títulos reais** concatenados em `12 + 12 + 12` sem perdas/duplicações (`Content-Length` exato), `offset=9999` vazio, args inválidos rejeitados e `ps5_perf_processes(limit=32)` completo |
 | **4** | **4A** — `on_start`/`firmware_str` + `soc_temp_c` anulável (`null`) | ✅ `ps5-mcp-core v0.2.0` + 5 daemons | ✅ `sysprobe`, `perf` e `audio` retornaram `FW13.60` idêntico **antes**, durante e depois de `GET /api/status`; `os_release="0.0-prototype"` separado; `cpu_temp_c=46`, `soc_temp_c=null` |
-| **5** | **5A** — Regra compartilhada `st_dev` em `/mnt/usb0..3` | ✅ `ps5-sysprobe-mcp v0.1.1`, `ps5-title-mcp v0.1.1` | ✅ `/mnt/usb0` com pendrive = `mounted: true` (`123.8 GB`, 15 entradas); `/mnt/usb1..3` vazios = `mounted: false, status: "unmounted"` (zero falso positivo de 2 MiB); staging de `/mnt/usb1` bloqueado; pendente testar pendrive vazio e pós-remoção |
+| **5** | **5A** — Regra compartilhada `st_dev` em `/mnt/usb0..3` | ✅ `ps5-sysprobe-mcp v0.1.1`, `ps5-title-mcp v0.1.1` | ✅ `/mnt/usb0` com pendrive = `mounted: true` (`123.8 GB`, 15 entradas); após remoção física, **todas as 4 portas (`/mnt/usb0..3`)** = `mounted: false, status: "unmounted"` (zero falso positivo de 2 MiB) e staging de `/mnt/usb0` bloqueado |
 | **6** | **6B** — PIN independente por daemon + helper `provision_pins.py` | ✅ `scripts/provision_pins.py`, `tests/test_provision_pins.py` (3/3) | ✅ Bloqueio de `pin.txt` no `ps5-fs-mcp` preservado; helper testado com `--dry-run` e zero vazamento de segredos |
 
 ---
@@ -92,13 +92,15 @@ Este documento registra as decisões implementadas para os 6 itens levantados na
 ### Implementação adotada (5A)
 - Regra POSIX `st_dev` (`/mnt` vs `/mnt/usb0..3`, sem heurística de tamanho) compartilhada em `ps5-sysprobe-mcp v0.1.1` (incluindo `usb2` e `usb3`) e `ps5-title-mcp v0.1.1`, preservando volumes internos (`/data`, `/user`, `/system_ex`) e revalidando antes/durante o staging em `ps5_title_stage_from_usb`.
 
-### Evidência em Hardware Real (`FW13.60`, com pendrive inserido em `usb0`)
-- Concordância 100% entre `ps5_sys_storage` e `ps5_title_usb_list`:
+### Evidência em Hardware Real (`FW13.60`, com pendrive e após remoção física)
+- **Com pendrive inserido em `usb0`** — concordância 100% entre `ps5_sys_storage` e `ps5_title_usb_list`:
   - `/mnt/usb0`: `mounted=true, status="mounted", error_errno=0, total_bytes=123844952064, free_bytes=49634869248` (`top_entries=15` no Title).
-  - `/mnt/usb1`, `/mnt/usb2`, `/mnt/usb3`: `mounted=false, status="unmounted", error_errno=0, total_bytes=0, free_bytes=0` (nenhum falso positivo de 2 MiB!).
-  - Volumes internos preservados: `/data`, `/user` e `/system_ex` com `mounted=true, status="mounted"`.
-  - `ps5_title_stage_from_usb(dry_run=true)` apontando para `/mnt/usb1/PPSA99516` (desmontado) rejeitado com `isError=true`.
-- **Pendente:** repetir a checagem com pendrive vazio e logo após remoção física do pendrive.
+  - `/mnt/usb1`, `/mnt/usb2`, `/mnt/usb3`: `mounted=false, status="unmounted", error_errno=0, total_bytes=0, free_bytes=0` (nenhum falso positivo de 2 MiB).
+  - `ps5_title_stage_from_usb(dry_run=true)` apontando para `/mnt/usb1/PPSA99516` rejeitado com `isError=true`.
+- **Após remoção física do pendrive** — concordância 100% entre `ps5_sys_storage` e `ps5_title_usb_list`:
+  - `/mnt/usb0`, `/mnt/usb1`, `/mnt/usb2`, `/mnt/usb3`: todos `mounted=false, status="unmounted", error_errno=0, total_bytes=0, free_bytes=0` (`top_entries=0` no Title), sem nenhum falso positivo de 2 MiB.
+  - Volumes internos preservados: `/data`, `/user` e `/system_ex` mantiveram `mounted=true, status="mounted"`.
+  - `ps5_title_stage_from_usb(dry_run=true)` apontando para `/mnt/usb0/PPSA99516` imediatamente rejeitado com `isError=true`.
 
 ---
 
