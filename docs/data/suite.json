@@ -126,16 +126,16 @@
       "role": "SDK Base MCP em Rust no_std",
       "phase": "Fase 1 — Loop Autônomo",
       "status": "shipped",
-      "version": "v0.1.0",
+      "version": "v0.2.0",
       "language": "Rust no_std (PS5_PayloadSDK)",
       "port": "Biblioteca compartilhada",
       "firmware": "1.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5-mcp-core",
-      "summary": "Fundação reutilizável em Rust no_std para rodar servidores MCP Streamable HTTP (2025-03-26) diretamente no PS5 (FW 1.00–14.42), com HTTP/1.1, JSON-RPC zero-allocation, PIN + lockout 30s e suporte a TextContent e ImageContent.",
+      "summary": "Fundação reutilizável em Rust no_std para rodar servidores MCP Streamable HTTP (2025-03-26) diretamente no PS5 (FW 1.00–14.42), com streaming JSON 2-passadas zero-heap, escape UTF-8 multibyte, ciclo de vida on_start/firmware_str, PIN + lockout 30s e TextContent/ImageContent.",
       "highlights": [
-        "Motor MCP Streamable HTTP 2025-03-26 em Rust no_std (0 deps)",
-        "Runtime PS5 com PIN, toast TV, --quiet e proteção anti-preconnect",
-        "Suporte nativo a TextContent e ImageContent Base64 zero-copy",
+        "Motor MCP Streamable HTTP 2025-03-26 com streaming 2-passadas zero-heap",
+        "StackBuf com detecção de overflow e escape JSON UTF-8 multibyte seguro",
+        "Runtime PS5 com on_start/firmware_str, PIN, toast TV, --quiet e anti-preconnect",
         "Base compartilhada de todos os servidores MCP em Rust (FW 1.00–14.42)"
       ]
     },
@@ -278,12 +278,12 @@
       "role": "Performance & Telemetria",
       "phase": "Fase 3 — Telemetria & Build",
       "status": "shipped",
-      "version": "v0.1.1",
+      "version": "v0.1.2",
       "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
       "port": "9099 (/mcp + Web Dashboard)",
       "firmware": "1.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5-perf-mcp",
-      "summary": "Payload Rust no_std nativo no PS5 (ps5-perfd.elf, FW 1.00–14.42) servindo MCP Streamable HTTP com telemetria de RAM direta/flexível, temperatura CPU/SoC, top processos RSS, ring buffer e detector de leaks.",
+      "summary": "Payload Rust no_std nativo no PS5 (ps5-perfd.elf, FW 1.00–14.42) servindo MCP Streamable HTTP com telemetria de RAM direta/flexível, temperatura CPU/SoC anulável (null), top processos RSS em streaming, ring buffer e detector de leaks.",
       "highlights": [
         "MCP Streamable HTTP nativo no PS5 (http://<ip>:9099/mcp) + Dashboard Web",
         "RAM direta/flexível via ps5_memory_info_query + temperatura CPU/SoC",
@@ -392,17 +392,17 @@
       "role": "Análise de Áudio & Microfone DualSense",
       "phase": "Fase 4 — Gráficos, Profiling & QA",
       "status": "shipped",
-      "version": "v0.1.0",
+      "version": "v0.1.1",
       "language": "Rust no_std (PS5) + Host PC",
       "port": "9101 (/mcp) + 8803 (Host)",
       "firmware": "4.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5-audio-mcp",
-      "summary": "Dá 'ouvidos' ao agente: captura PCM de saída (recurso 182 / libSceAvcap2) e microfone do DualSense, detectando mudo, clipping e crackling e gerando espectrogramas PNG em MCP ImageContent.",
+      "summary": "Dá 'ouvidos' ao agente: microfone do DualSense/sistema sob demanda (UserService + libSceAudioIn com respeito a mute e diagnóstico por etapa) e analisador FFT/espectrograma PNG (MCP ImageContent) no host reutilizando áudio do ps5-screen-mcp (dono único de AVCap2).",
       "highlights": [
-        "Captura PCM de saída via recurso 182 com teardown garantido",
-        "Detecção automática de silêncio, clipping, peak dBFS e dropouts",
-        "Espectrogramas PNG retornados como MCP ImageContent para visão do agente",
-        "Probe e validação do microfone integrado do DualSense"
+        "AVCap2 (180/182) gerido exclusivamente pelo ps5-shotd (decisão 2A, zero contenção)",
+        "Carregamento sob demanda de UserService + libSceAudioIn com wipe volátil do PCM",
+        "Detecção automática de silêncio, clipping, peak dBFS e dropouts em WAV/PCM",
+        "Espectrogramas PNG retornados como MCP ImageContent para visão do agente"
       ]
     },
     {
@@ -430,17 +430,17 @@
       "role": "Gestão On-Console de Títulos & USB",
       "phase": "Fase 5 — Binários, Títulos & Ambiente",
       "status": "shipped",
-      "version": "v0.1.0",
+      "version": "v0.1.1",
       "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
       "port": "9102 (/mcp + Web UI)",
       "firmware": "1.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5-title-mcp",
-      "summary": "Daemon on-console complementar ao ps5-pkg-mcp para gerenciar títulos nativos (PPSAxxxxx), listar dispositivos USB (/mnt/usb0), checar espaço livre, validar checksums e preparar montagens ShadowMountPlus.",
+      "summary": "Daemon on-console complementar ao ps5-pkg-mcp para gerenciar títulos nativos (PPSAxxxxx) com paginação determinística (offset/limit), detecção USB via st_dev (/mnt/usb0..3), checksums SHA-256 e staging seguro para ShadowMountPlus.",
       "highlights": [
-        "Listagem e inspeção de títulos nativos instalados e montados (PPSAxxxxx)",
-        "Monitoramento de dispositivos USB (/mnt/usb0) e espaço em /data e /user",
-        "Validação on-console de eboot.bin, libc.prx, param.json e icon0.png",
-        "Preparação rápida de pastas para ShadowMountPlus e loaders homebrew"
+        "Listagem paginada determinística (offset/limit, O(limit) stack, sem truncamento)",
+        "Detecção USB via st_dev em /mnt/usb0..3 e revalidação antes/durante staging",
+        "Validação on-console de eboot.bin, libc.prx, param.json e icon0.png (SHA-256)",
+        "Preparação atômica de pastas para ShadowMountPlus e loaders homebrew"
       ]
     },
     {
@@ -449,7 +449,7 @@
       "role": "Snapshots & Rollback de Savegames",
       "phase": "Fase 5 — Binários, Títulos & Ambiente",
       "status": "shipped",
-      "version": "v0.1.0",
+      "version": "v0.1.1",
       "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
       "port": "9103 (/mcp)",
       "firmware": "1.00–14.42",
@@ -468,17 +468,17 @@
       "role": "Hardware Probe, HDR/VRR & Multi-FW",
       "phase": "Fase 5 — Binários, Títulos & Ambiente",
       "status": "shipped",
-      "version": "v0.1.0",
+      "version": "v0.1.1",
       "language": "Rust no_std (ps5-mcp-core + PS5_PayloadSDK)",
       "port": "9104 (/mcp + Web UI)",
       "firmware": "1.00–14.42",
       "repo": "https://github.com/renan-marcel/ps5-sysprobe-mcp",
-      "summary": "Expõe via MCP a camada de probe do PS5_PayloadSDK: consulta firmware exato, modo VideoOut (resolução, HDR, VRR, 120Hz), módulos .sprx carregados e limites reais de memória direta/flexível.",
+      "summary": "Expõe via MCP a camada de probe do PS5_PayloadSDK: consulta firmware exato, temperatura CPU/SoC anulável, VideoOut sob demanda (4K60/HDR/VRR), armazenamento /mnt/usb0..3 via st_dev, módulos .sprx sem efeitos colaterais e limites reais de memória.",
       "highlights": [
-        "Diagnóstico completo de firmware, capacidades do kernel e módulos .sprx",
-        "Inspeção da saída de vídeo VideoOut (resolução, HDR, VRR, taxa de quadros)",
-        "Medição real de limites de memória direta e flexível por contexto",
-        "Relatório comparável entre firmwares (ex.: FW 4.03 vs 13.60 vs 14.42)"
+        "Firmware inicializado no boot (on_start) e temperatura SoC anulável (null)",
+        "VideoOut sob demanda via rtld_sprx do SDK (validado 3840x2160@60Hz)",
+        "Armazenamento /data, /user, /system_ex e /mnt/usb0..3 com regra st_dev",
+        "Inspeção read-only de módulos .sprx carregados sem efeitos colaterais"
       ]
     }
   ]
