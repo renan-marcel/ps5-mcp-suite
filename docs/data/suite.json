@@ -480,6 +480,25 @@
         "Armazenamento /data, /user, /system_ex e /mnt/usb0..3 com regra st_dev",
         "Inspeção read-only de módulos .sprx carregados sem efeitos colaterais"
       ]
+    },
+    {
+      "id": "ps5-net-mcp",
+      "name": "ps5-net-mcp",
+      "role": "Monitor de Rede, Proxy & Dissector PCAP",
+      "phase": "Fase 5 — Binários, Títulos & Ambiente",
+      "status": "shipped",
+      "version": "v0.1.0",
+      "language": "Rust no_std (PS5) + Rust puro (Host PC)",
+      "port": "9106 (/mcp + Web) · 8805 (Host) · 8808 (Proxy)",
+      "firmware": "1.00–14.42",
+      "repo": "https://github.com/renan-marcel/ps5-net-mcp",
+      "summary": "Monitor de rede híbrido estilo Wireshark para PS5: daemon Rust no_std no console (ps5-netd.elf, :9106) com contadores calibrados de interfaces, NetCtl (Wi-Fi RSSI, DNS, Proxy), rotas, ARP e probe TCP RTT + servidor Rust puro no PC (:8805) com Proxy HTTP/HTTPS CONNECT (SNI) sem hardware extra, dissector .pcap/.pcapng L2–L7, jitter UDP de jogos e captura Npcap/libpcap sob demanda.",
+      "highlights": [
+        "On-console ps5-netd.elf (:9106): interfaces + TX/RX calibrado, NetCtl RSSI/DNS/Proxy, rotas, ARP e RTT TCP",
+        "Proxy HTTP + HTTPS CONNECT (TLS SNI) embutido (:8808) — funciona sem switch SPAN nem hardware extra",
+        "Dissector Wireshark .pcap/.pcapng 100% Rust (DNS, HTTP, TLS SNI, retransmissões TCP e jitter UDP p50/p95/p99)",
+        "Captura live dinâmica via Npcap/libpcap (zero dependência de build) + correlação ao vivo com o PS5"
+      ]
     }
   ]
 }

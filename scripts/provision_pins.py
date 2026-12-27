@@ -36,6 +36,7 @@ DAEMON_PIN_PATHS: dict[str, str] = {
     "ps5-title-mcp": "/data/ps5-title-mcp/pin.txt",
     "ps5-save-mcp": "/data/ps5-save-mcp/pin.txt",
     "ps5-audio-mcp": "/data/ps5-audio-mcp/pin.txt",
+    "ps5-net-mcp": "/data/ps5-net-mcp/pin.txt",
 }
 
 

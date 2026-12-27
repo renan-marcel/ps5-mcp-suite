@@ -451,6 +451,30 @@
         "ps5_save_restore"
       ],
       "output": "Attempt 1: dodge 120ms early -> hit (-35% HP) -> restored 'pre_boss'\nAttempt 2: delay +140ms -> perfect dodge + 3-hit combo (Boss HP -42%)\nAttempt 3: refined macro loop -> Boss defeated! Final macro saved."
+    },
+    {
+      "id": "pb-net-wireshark",
+      "category": "debug",
+      "badge": "Network & PCAP",
+      "duration": "~1 min",
+      "title": {
+        "en": "Monitor PS5 game/OS traffic with built-in Proxy, PCAP dissector & UDP jitter",
+        "pt": "Monitorar tráfego de rede do jogo/OS com Proxy, dissector PCAP e jitter UDP"
+      },
+      "prompt": {
+        "en": "Audit the network health and endpoints of my PS5 using ps5-net-mcp. First, query ps5_net_info, ps5_net_interfaces, ps5_net_routes, and ps5_net_arp on the console (:9106) and measure TCP RTT to the default gateway with ps5_net_probe_tcp. Then start the built-in proxy on port 8808 with ps5_net_proxy_start so I can route PS5 traffic (or inspect ./capture.pcap with ps5_net_inspect_pcap filtered by the PS5 IP), list all HTTP hosts, TLS SNI domains, DNS queries, TCP retransmissions, and UDP game tick-rate/jitter p95/p99.",
+        "pt": "Audite a saúde de rede e os endpoints do meu PS5 usando ps5-net-mcp. Primeiro consulte ps5_net_info, ps5_net_interfaces, ps5_net_routes e ps5_net_arp no console (:9106) e meça o RTT TCP até o gateway padrão com ps5_net_probe_tcp. Depois inicie o proxy embutido na porta 8808 com ps5_net_proxy_start (ou inspecione ./capture.pcap com ps5_net_inspect_pcap filtrado pelo IP do PS5) e liste todos os hosts HTTP, domínios TLS SNI, consultas DNS, retransmissões TCP e tick-rate/jitter UDP p95/p99."
+      },
+      "tools": [
+        "ps5_net_info",
+        "ps5_net_interfaces",
+        "ps5_net_probe_tcp",
+        "ps5_net_proxy_start",
+        "ps5_net_proxy_log",
+        "ps5_net_inspect_pcap",
+        "ps5_net_follow_stream"
+      ],
+      "output": "wlan0: 100% RSSI | GW RTT: 1.42 ms | DNS: 45.56.67.85\nTLS SNI: api.game.example, telemetry.game.example\nTCP retransmissions: 1 | UDP 7777: 60.0 Hz (p95: 17.1 ms, p99: 19.4 ms)"
     }
   ],
   "quickstart": [
