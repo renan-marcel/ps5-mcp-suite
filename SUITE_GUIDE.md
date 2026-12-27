@@ -158,5 +158,6 @@ A suíte é composta por **19 projetos modulares** (1 biblioteca base compartilh
 | 16 | **`ps5-title-mcp`** | Fase 5 | PS5 (`:9102`) | Gestão on-console de títulos nativos (`PPSAxxxxx`), USB (`/mnt/usb0`) e `ShadowMountPlus` |
 | 17 | **`ps5-save-mcp`** | Fase 5 | PS5 (`:9103`) | Snapshots, diff e rollback determinístico de savegames, configs e caches de teste |
 | 18 | **`ps5-sysprobe-mcp`** | Fase 5 | PS5 (`:9104`) | Probe de capacidades (`PS5_PayloadSDK`), saída HDR/VRR/120Hz e módulos `.sprx` multi-FW |
+| 19 | **`ps5-net-mcp`** | Fase 5 | PS5 (`:9106`) + PC (`:8805` / Proxy `:8808`) | Monitor de rede híbrido estilo Wireshark: interfaces calibradas, NetCtl, rotas/ARP, Proxy HTTP/HTTPS SNI e dissector `.pcap`/`.pcapng` |
 
 Detalhes completos no [ROADMAP.md](ROADMAP.md) e no portal interativo em https://renan-marcel.github.io/ps5-mcp-suite/#catalogo.
